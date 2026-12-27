@@ -55,7 +55,7 @@ See https://vramnest.fun/docs/library/ for training, generation and export from 
 | `site/` | The website and the in-browser playground. Pages are built from `pages/` by `tools/pages.mjs` |
 | `tests/` | Checks against PyTorch, Hugging Face and llama.cpp. See [tests/README.md](tests/README.md) |
 | `train/` | The script that trained Nest. See [train/README.md](train/README.md) |
-| `tools/` | Site, proof, download and package builders; `site-zip.mjs` packs dist/ for upload |
+| `tools/` | Site, proof, download and package builders; `site-zip.mjs` packs dist/ for upload; `icons.py` makes every logo file from `chipnest-1024.png` |
 
 ## Tests
 
