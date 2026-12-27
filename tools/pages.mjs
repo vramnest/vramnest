@@ -27,8 +27,8 @@ function ld(p, full, description) {
 function page({ title, description, path: p, css = [], js = [], importmap = false, wide = false }, body) {
   const full = p === '/' ? title : `${title} · Vramnest`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${full}</title><meta name="description" content="${description}"><link rel="canonical" href="${SITE}${p}">
-<meta property="og:title" content="${full}"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${p}"><meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+<title>${full}</title><meta name="description" content="${description}">${p === '/404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${p}">`}
+<meta property="og:title" content="${full}"><meta property="og:description" content="${description}"><meta property="og:type" content="website">${p === '/404' ? '' : `<meta property="og:url" content="${SITE}${p}">`}<meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
 ${p === '/404' ? '' : ld(p, full, description)}
 ${ICONS}<link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css">${css.map(c => `<link rel="stylesheet" href="${c}">`).join('')}${importmap ? '<script type="importmap">{"imports":{"three":"/lib/three.module.min.js"}}</script>' : ''}
 </head><body>

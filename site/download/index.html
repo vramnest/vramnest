@@ -16,14 +16,14 @@
 </div></section>
 <section class="wrap dlp">
   <div class="opt main"><h2>Install with npm</h2><p>Puts a <code>vramnest</code> command on your path.</p><div class="cmd"><code id="i1">npm install -g https://vramnest.fun/download/vramnest-0.1.0.tgz</code><button data-copy="i1">Copy</button></div><p class="muted small">Then: <code>vramnest generate nest --prompt "Once upon a time"</code></p></div>
-  <div class="opt"><h2>Or download it</h2><p>Unpack anywhere and run <code>node cli/vramnest.js</code>.</p><div class="files"><a class="btn" href="/download/vramnest-0.1.0.zip" download>vramnest-0.1.0.zip</a><a class="btn" href="/download/vramnest-0.1.0.tgz" download>vramnest-0.1.0.tgz</a></div><p class="muted small" id="sums">SHA-256 is listed in <a href="/download/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p></div>
+  <div class="opt"><h2>Or download it</h2><p>Unpack anywhere and run <code>node cli/vramnest.js</code>.</p><div class="files"><a class="btn" href="/download/vramnest-0.1.0.zip" download>vramnest-0.1.0.zip</a><a class="btn" href="/download/vramnest-0.1.0.tgz" download>vramnest-0.1.0.tgz</a></div><p class="muted small" id="sums">SHA-256 is listed in <a href="/download/SHA256SUMS.txt">SHA256SUMS.txt</a>. The same files are on <a href="https://github.com/vramnest/vramnest/releases/tag/v0.1.0">GitHub Releases</a>.</p></div>
   <div class="opt"><h2>No install</h2><p>Train Nest or run SmolLM2 in this browser.</p><a class="btn p" href="/try/">Open the playground</a></div>
 </section>
 <section class="wrap" style="margin-top:60px">
   <div class="tbl"><table><thead><tr><th>Platform</th><th>Status</th><th>Notes</th></tr></thead><tbody>
-    <tr><td>Windows 10 and 11</td><td><span class="tag ok">Tested</span></td><td>Node 24, PowerShell and Git Bash</td></tr>
-    <tr><td>macOS</td><td><span class="tag">Expected to work</span></td><td>Same code; not tested on a Mac yet</td></tr>
-    <tr><td>Linux</td><td><span class="tag">Expected to work</span></td><td>Same code; not tested on Linux yet</td></tr>
+    <tr><td>Windows 10 and 11</td><td><span class="tag ok">Tested</span></td><td>By hand on Node 24 (PowerShell and Git Bash); CI on Node 20, 22 and 24</td></tr>
+    <tr><td>macOS</td><td><span class="tag">Expected to work</span></td><td>Same code; CI tries a Mac on every change, but none has run yet</td></tr>
+    <tr><td>Linux</td><td><span class="tag ok">Tested in CI</span></td><td>Ubuntu on Node 20, 22 and 24, every change</td></tr>
     <tr><td>Desktop app</td><td><span class="tag wip">Planned</span></td><td>See the <a href="/roadmap/">roadmap</a></td></tr></tbody></table></div>
   <p class="muted small" style="margin-top:16px">What is inside: the engine, the command line, Nest (5 MB) and the MIT licence. No telemetry: it only goes online to download models from Hugging Face when you ask for one.</p>
 </section>

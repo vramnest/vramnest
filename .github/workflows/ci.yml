@@ -14,6 +14,9 @@ jobs:
     name: Tests (${{ matrix.os }}, Node ${{ matrix.node }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    # GitHub often has no hosted Mac free for this repository ("job was not acquired"); a Mac run is
+    # attempted on every push, but only Linux and Windows decide whether CI passes.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:

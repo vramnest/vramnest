@@ -75,7 +75,8 @@ Said plainly, so nobody has to find out the hard way:
 - No GPU: training and generation run on the processor. WebGPU is on the roadmap.
 - GGUF files are checked byte for byte against llama.cpp's converter and run in Ollama (F16, Q8_0, Q4_0, a
   CLI-trained model and Nest), on Windows. LM Studio and the plain llama.cpp programs have not been run.
-- Tested on Windows. CI runs the JavaScript checks on Linux, macOS and Windows; the Python checks only run locally.
+- Tested by hand on Windows. CI runs the JavaScript checks on Linux and Windows (Node 20, 22, 24) and tries
+  macOS, where GitHub has not yet given the repository a runner; the Python and Ollama checks run locally.
 - No outside audit.
 
 Roadmap: https://vramnest.fun/roadmap/
