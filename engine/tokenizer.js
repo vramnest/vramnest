@@ -3,6 +3,17 @@ const B2U = (() => { const bs = []; for (let i = 33; i <= 126; i++) bs.push(i); 
 const U2B = new Map(B2U.map((c, b) => [c, b]));
 const GPT2 = "'s|'t|'re|'ve|'m|'ll|'d| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+|\\s+(?!\\S)|\\s+";
 const enc = new TextEncoder(), dec = new TextDecoder('utf-8', { fatal: false });
+// Tokenizer patterns use inline flags such as (?i:'s|'t). Older engines (Node 20-22, older Safari) reject them,
+// so each letter inside becomes a class of its case-folding forms, which matches the same text everywhere.
+const FOLD_EXTRA = ['\u017F', '\u212A', '\u212B'];
+function caseClass(c) {
+  if (!/\p{L}/u.test(c)) return c;
+  const re = new RegExp('^' + c + '$', 'iu'), set = [...new Set([c, c.toLowerCase(), c.toUpperCase(), ...FOLD_EXTRA])].filter(x => [...x].length === 1 && re.test(x));
+  return set.length > 1 ? '[' + set.join('') + ']' : c;
+}
+export function portable(p) {
+  return p.replace(/\(\?i:((?:[^()[\]\\]|\\.)*)\)/g, (_, body) => '(?:' + body.replace(/\\.|./gsu, ch => ch[0] === '\\' && ch.length > 1 ? ch : caseClass(ch)) + ')');
+}
 
 // one pre-tokenizer step: a list of [text, isFinal] pieces in, a longer list out
 function splitter(cfg) {
@@ -11,7 +22,7 @@ function splitter(cfg) {
   if (t === 'Sequence') { const steps = cfg.pretokenizers.map(splitter).filter(Boolean); return s => steps.reduce((a, f) => a.flatMap(f), [s]); }
   if (t === 'ByteLevel') { const re = cfg.use_regex === false ? null : new RegExp(GPT2, 'gu'); const pre = !!cfg.add_prefix_space; return s => { if (pre && s && s[0] !== ' ') s = ' ' + s; return re ? (s.match(re) || []) : [s]; }; }
   if (t === 'Digits') return s => cfg.individual_digits ? split(s, /\p{N}/gu, 'Isolated') : split(s, /\p{N}+/gu, 'Isolated');
-  if (t === 'Split') { const p = cfg.pattern.Regex ?? cfg.pattern.String.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const re = new RegExp(p, 'gu'); return s => cfg.invert ? (s.match(re) || []) : split(s, re, cfg.behavior); }
+  if (t === 'Split') { const p = cfg.pattern.Regex ?? cfg.pattern.String.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const re = new RegExp(portable(p), 'gu'); return s => cfg.invert ? (s.match(re) || []) : split(s, re, cfg.behavior); }
   if (t === 'Metaspace' || t === 'Whitespace') throw new Error(`pre-tokenizer ${t} is not byte-level BPE`);
   throw new Error(`unknown pre-tokenizer ${t}`);
 }
