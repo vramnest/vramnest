@@ -22,3 +22,4 @@ if (fs.existsSync('tests/ollama_result.json')) { const O = J('ollama_result.json
   out.groups.push({ title: 'Our GGUF files running in Ollama', what: `Files written by Vramnest, loaded with ollama create and run greedily in Ollama ${O.ollama} (llama.cpp inside), compared with Transformers and with the Vramnest engine.`, how: 'node tests/ollama_check.mjs', rows: O.rows.map(r => ({ pass: r.pass, text: text(r) })), summary: `${O.rows.filter(r => r.pass).length}/${O.rows.length} checks, Ollama ${O.ollama}, ${O.date}` }); }
 fs.writeFileSync('site/data/proof.json', JSON.stringify(out, null, 1));
 console.log(out.groups.map(g => `${g.title}: ${g.rows.filter(r => r.pass).length}/${g.rows.length}`).join('\n'));
+await import('./pages.mjs'); // the Proof page is written from proof.json at build time

@@ -1,5 +1,5 @@
 // Home: the 3D card shows how much of its memory the chosen model needs, from the model's own config.
-import { studio, orbit, calm, T } from '../lib/studio.js'; import { card } from './card.js'; import { plan } from '/lib/engine/plan.js';
+import { plan } from '/lib/engine/plan.js';
 const $ = i => document.getElementById(i), models = await (await fetch('/data/models.json')).json();
 const S = { model: 'Qwen/Qwen2.5-1.5B-Instruct', mode: 'lora', bits: 16, card: 8 }; let open = true, kit = null, hot = -1, need = 0;
 for (const m of models) $('model').append(new Option(`${m.name.split('/')[1]} · ${(m.params / 1e9).toFixed(m.params < 1e9 ? 2 : 1)}B`, m.name, false, m.name === S.model));
@@ -18,19 +18,29 @@ function upd() {
   kit?.chips.forEach((c, i) => { c.ton = i < S.card ? 1 : 0; c.tv = i < S.card ? Math.max(0, Math.min(1, need - i)) : 0; c.bad = !ok; }); tip();
 }
 $('lid').onclick = () => { open = !open; $('lid').setAttribute('aria-pressed', open); $('lid').textContent = open ? 'Close the card' : 'Open the card'; };
-try {
-  const st = studio($('c'), { fov: 24, bg: 0x191b20, boxes: [[-7, 5, 6, 3, 9, 0xffffff, 6], [7, 6, 3, 5, 5, 0xcfdcff, 5], [0, -6, 6, 10, 2, 0x9fb4e8, 2], [2, 9, -2, 9, 3, 0xffffff, 5], [8, -1, 7, 1.5, 8, 0xffffff, 4]] }), { S: sc, cam } = st, sun = new T.DirectionalLight(0xffffff, 2.2);
+// The planner above works without 3D. three.js (about 690 KB) is fetched once the page has painted and is idle,
+// and the scene is built in small steps so the page stays responsive while it loads.
+const later = () => new Promise(r => setTimeout(r, 0));
+async function scene() {
+ try {
+  const [{ studio, orbit, calm, T }, { card }] = await Promise.all([import('../lib/studio.js'), import('./card.js')]); await later();
+  const st = studio($('c'), { fov: 24, bg: 0x191b20, boxes: [[-7, 5, 6, 3, 9, 0xffffff, 6], [7, 6, 3, 5, 5, 0xcfdcff, 5], [0, -6, 6, 10, 2, 0x9fb4e8, 2], [2, 9, -2, 9, 3, 0xffffff, 5], [8, -1, 7, 1.5, 8, 0xffffff, 4]] }), { S: sc, cam } = st; await later(); const sun = new T.DirectionalLight(0xffffff, 2.2);
   sun.position.set(-5, 8, 11); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); sun.shadow.radius = 4; sun.shadow.normalBias = .02; sc.add(sun);
-  kit = card(); sc.add(kit.g); sc.environmentIntensity = 1.5; const fr = new T.DirectionalLight(0xdfe8ff, 1.5); fr.position.set(6, 2, 12); sc.add(fr); upd();
+  kit = card(); sc.add(kit.g); sc.environmentIntensity = 1.5; const fr = new T.DirectionalLight(0xdfe8ff, 1.5); fr.position.set(6, 2, 12); sc.add(fr); upd(); await later();
   const cv = $('c'), o = orbit(cv, { yaw: .5, pitch: .22, lo: -.7, hi: 1 }), ray = new T.Raycaster(), q = new T.Vector2(), blue = new T.Color(0x6b97ff), red = new T.Color(0xff6f64);
   const hit = e => { const r = cv.getBoundingClientRect(); q.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(q, cam); return ray.intersectObjects([...kit.chips.map(c => c.m), kit.cool, kit.die], true)[0]?.object; };
   cv.addEventListener('pointermove', e => { if (o.held && o.moved > 6) return; const h = hit(e), i = h?.userData.i ?? -1; cv.style.cursor = h ? 'pointer' : 'grab'; if (i !== hot) { hot = i; tip(); } });
   cv.addEventListener('pointerleave', () => { hot = -1; tip(); }); cv.addEventListener('pointerup', e => { if (o.moved > 6) return; const h = hit(e); if (h && h.userData.i == null) $('lid').click(); else if (h) { hot = h.userData.i; tip(); } });
+  await later(); await st.R.compileAsync(sc, cam); await later(); // shaders compile in the background where the browser can
   let k = 0, sp = 0;
   st.run((dt, t) => { o.step(dt); k += ((open ? 1 : 0) - k) * (1 - Math.exp(-dt * 3.2)); const e = k * k * (3 - 2 * k), lift = Math.sin(Math.min(1, e) * Math.PI);
     kit.cool.position.set(0, e * 4.65, lift * 1.5 + e * .25); kit.cool.rotation.x = -lift * .12; kit.g.position.y = -e * 2.32; sp += ((calm ? 0 : 2.2) - sp) * (1 - Math.exp(-dt * 1.5)); kit.fans.forEach(f => f.rotation.z -= sp * dt);
     const y = o.yaw + (calm ? 0 : Math.sin(t * .25) * .05), p = o.pitch, A = st.W / st.H, H = 5.6 + e * 4.4, W = 9.6, f = Math.tan(cam.fov * Math.PI / 360), d = Math.max(H / 2 / f, W / 2 / f / A) * 1.13;
     cam.position.set(Math.sin(y) * Math.cos(p) * d, Math.sin(p) * d, Math.cos(y) * Math.cos(p) * d); cam.lookAt(0, 0, .2); const s = 1 - Math.exp(-dt * 7);
     kit.chips.forEach((c, i) => { c.on += (c.ton - c.on) * s; c.v += (c.tv - c.v) * (1 - Math.exp(-dt * (9 - i * .2))); c.m.visible = c.on > .02; c.m.scale.setScalar(Math.max(.01, c.on)); c.m.position.z = .14 + (1 - c.on) * .8 + (i === hot ? .1 : 0); c.f.visible = c.v > .01 && c.on > .5; c.f.scale.set(.46, .58 * c.v, 1); c.f.position.set(c.x, c.y - .29 * (1 - c.v), c.m.position.z + .078); c.f.material.color.lerp(c.bad ? red : blue, s); }); });
-} catch (e) { console.warn('3D is off:', e.message); $('tip').textContent = ''; }
+  $('c').classList.add('on');
+ } catch (e) { console.warn('3D is off:', e.message); $('tip').textContent = ''; }
+}
 upd();
+const go = () => (window.requestIdleCallback || setTimeout)(() => scene(), { timeout: 2500 });
+if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });

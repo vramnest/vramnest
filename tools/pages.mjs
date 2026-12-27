@@ -9,11 +9,27 @@ const GH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0
 export const LOGO = '<img src="/img/logo-64.png" srcset="/img/logo-96.png 2x" width="38" height="38" alt="">';
 const ICONS = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#121316">';
 const SITE = 'https://vramnest.fun';
+const { LINKS } = await import(new URL('../site/js/links.js', import.meta.url));
+const PKG = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+// Structured data (schema.org JSON-LD): who makes Vramnest on every page, the software itself on the pages about it.
+// Only facts the site already states: no ratings, reviews or download counts.
+function ld(p, full, description) {
+  const org = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Vramnest', url: SITE + '/', logo: SITE + '/img/logo-512.png', sameAs: [LINKS.x, LINKS.telegram, LINKS.github].filter(u => /^https:\/\//.test(u)) };
+  const site = { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Vramnest', url: SITE + '/', publisher: { '@id': SITE + '/#org' }, inLanguage: 'en' };
+  const pg = { '@type': p.startsWith('/docs/') || p === '/learn/' ? 'TechArticle' : 'WebPage', '@id': SITE + p + '#page', url: SITE + p, name: full, description, isPartOf: { '@id': SITE + '/#site' }, ...(p.startsWith('/docs/') || p === '/learn/' ? { headline: full, author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, image: SITE + '/og.png' } : {}) };
+  const app = { '@type': 'SoftwareApplication', '@id': SITE + '/#app', name: 'Vramnest', description: PKG.description, url: SITE + '/', image: SITE + '/og.png', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 20 or newer); any modern browser for the playground', softwareVersion: PKG.version, license: 'https://opensource.org/licenses/' + PKG.license, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, downloadUrl: `https://github.com/vramnest/vramnest/releases/download/v${PKG.version}/vramnest-${PKG.version}.tgz`, installUrl: SITE + '/download/', publisher: { '@id': SITE + '/#org' } };
+  const code = { '@type': 'SoftwareSourceCode', '@id': SITE + '/#code', name: 'vramnest', codeRepository: LINKS.github, programmingLanguage: ['JavaScript', 'WebAssembly'], runtimePlatform: 'Node.js', license: 'https://opensource.org/licenses/' + PKG.license, targetProduct: { '@id': SITE + '/#app' } };
+  const graph = [org, site, pg]; if (['/', '/download/', '/engine/', '/try/'].includes(p)) graph.push(app); if (p === '/' && LINKS.github) graph.push(code);
+  if (p !== '/') { const crumbs = [['Vramnest', '/']]; if (p.startsWith('/docs/') && p !== '/docs/') crumbs.push(['Docs', '/docs/']); crumbs.push([full.replace(/ · Vramnest$/, ''), p]);
+    pg.breadcrumb = { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }; }
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+}
 function page({ title, description, path: p, css = [], js = [], importmap = false, wide = false }, body) {
   const full = p === '/' ? title : `${title} · Vramnest`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${full}</title><meta name="description" content="${description}"><link rel="canonical" href="${SITE}${p}">
 <meta property="og:title" content="${full}"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${p}"><meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+${p === '/404' ? '' : ld(p, full, description)}
 ${ICONS}<link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css">${css.map(c => `<link rel="stylesheet" href="${c}">`).join('')}${importmap ? '<script type="importmap">{"imports":{"three":"/lib/three.module.min.js"}}</script>' : ''}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,9 +40,9 @@ ${ICONS}<link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2
 <main id="main">${body}</main>
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="/">${LOGO}Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
-<div><h4>Use it</h4><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
-<div><h4>Understand it</h4><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
-<div><h4>Community</h4><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
+<div><h2>Use it</h2><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
+<div><h2>Understand it</h2><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h2>Community</h2><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
 <p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
 </div></footer>
 <script type="module" src="/js/shell.js"></script>${js.map(j => `<script type="module" src="${j}"></script>`).join('')}
@@ -38,6 +54,9 @@ for (const f of fs.readdirSync(src).filter(f => f.endsWith('.html')).sort()) {
   const text = fs.readFileSync(path.join(src, f), 'utf8'), nl = text.indexOf('\n'), meta = JSON.parse(text.slice(0, nl)); let body = text.slice(nl + 1);
   if (body.includes('<!--docnav-->')) { const D = [['/docs/', 'Get started'], ['/docs/cli/', 'Command line'], ['/docs/data/', 'Your data'], ['/docs/training/', 'Training'], ['/docs/export/', 'Exports'], ['/docs/api/', 'Local API'], ['/docs/library/', 'Library'], ['/docs/faq/', 'Troubleshooting']];
     body = body.replace('<!--docnav-->', `<nav class="dnav" aria-label="Docs"><p class="muted small">Docs</p>${D.map(([h, t]) => `<a href="${h}"${h === meta.path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`); }
+  if (body.includes('<div id="groups"></div>')) { const P = JSON.parse(fs.readFileSync(path.join(out, 'data', 'proof.json'), 'utf8')), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    body = body.replace('<p class="muted small" id="meta"></p>', `<p class="muted small" id="meta">Last run ${esc(P.date)} on ${esc(P.machine)}.</p>`).replace('<div id="groups"></div>', '<div id="groups">' + P.groups.map(g => { const ok = g.rows.filter(r => r.pass).length;
+      return `<section class="grp"><header><div><h2>${esc(g.title)}</h2><p>${esc(g.what)}</p></div><span class="score${ok < g.rows.length ? ' bad' : ''}">${ok} / ${g.rows.length}</span></header>\n  <ul>${g.rows.map(r => `<li><b class="${r.pass ? 'pass' : 'fail'}">${r.pass ? 'PASS' : 'FAIL'}</b><span>${esc(r.text)}</span></li>`).join('')}</ul>${g.summary ? `<p class="sum">${esc(g.summary)}</p>` : ''}<div class="cmd run"><code>${esc(g.how)}</code></div></section>`; }).join('\n') + '</div>'); }
   const dest = meta.path === '/404' ? path.join(out, '404.html') : path.join(out, meta.path, 'index.html');
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, page(meta, body)); n++;
 }
