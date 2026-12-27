@@ -1,0 +1,30 @@
+{"title":"Command line","description":"Every Vramnest command and option: pull, train, generate, chat, eval, export, serve, plan and tokens.","path":"/docs/cli/","css":["/css/docs.css"]}
+<div class="wrap doc"><!--docnav--><article class="prose">
+<h1>Command line</h1>
+<p class="sub"><code>vramnest &lt;command&gt; &lt;model&gt; [options]</code>. A model is <code>nest</code>, a folder that holds <code>config.json</code>, or a Hugging Face name such as <code>Qwen/Qwen2.5-0.5B-Instruct</code>.</p>
+<h2>pull</h2><pre><code>vramnest pull Qwen/Qwen3-0.6B</code></pre><p>Downloads config, tokenizer, chat template and weights (one file or several shards) to <code>~/.vramnest/models</code>, or to <code>$VRAMNEST_HOME/models</code>. Other commands pull on first use, so you rarely need it. Set <code>HF_TOKEN</code> for gated models.</p>
+<h2>train</h2><pre><code>vramnest train &lt;model&gt; &lt;files…&gt; [options]</code></pre>
+<div class="tbl"><table><thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>--out DIR</code></td><td><code>runs/&lt;model&gt;</code></td><td>Where the adapter (or the full model) is saved</td></tr>
+<tr><td><code>--steps N</code></td><td>200</td><td>Optimizer steps</td></tr>
+<tr><td><code>--lr X</code></td><td>2e-4 (LoRA), 5e-5 (full)</td><td>Peak learning rate; warm-up over the first 5 %, then cosine down</td></tr>
+<tr><td><code>--batch N</code></td><td>4</td><td>Pieces per step</td></tr>
+<tr><td><code>--seq N</code></td><td>256</td><td>Longest piece in tokens</td></tr>
+<tr><td><code>--rank R</code>, <code>--alpha A</code></td><td>16, 32</td><td>LoRA size and scale</td></tr>
+<tr><td><code>--targets a,b</code></td><td>all seven</td><td>Which projections get LoRA: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj</td></tr>
+<tr><td><code>--full</code></td><td>off</td><td>Train every weight in place of LoRA</td></tr>
+<tr><td><code>--per-line</code></td><td>off</td><td>For plain text: each line is its own document (default: blank lines split documents)</td></tr>
+<tr><td><code>--seed N</code></td><td>1</td><td>Same seed, same run</td></tr></tbody></table></div>
+<h2>generate</h2><pre><code>vramnest generate &lt;model&gt; --prompt TEXT [--adapter DIR] [--chat] [--max 120] [--temp 0.8] [--seed N]</code></pre><p><code>--chat</code> wraps the prompt in the model's chat template. <code>--temp 0</code> always picks the most likely token.</p>
+<h2>chat</h2><pre><code>vramnest chat &lt;model&gt; [--adapter DIR]</code></pre><p>A conversation in the terminal. An empty line ends it.</p>
+<h2>eval</h2><pre><code>vramnest eval &lt;model&gt; &lt;files…&gt; [--adapter DIR] [--seq 256]</code></pre><p>Average loss and perplexity on the files, scored the same way training scores them.</p>
+<h2>export</h2><pre><code>vramnest export &lt;model&gt; [--adapter DIR] --gguf FILE [--weights f16|q8|q4|f32]
+vramnest export &lt;model&gt; --adapter DIR --peft DIR
+vramnest export &lt;model&gt; [--adapter DIR] --merged DIR</code></pre><p>See <a href="/docs/export/">Exports</a>.</p>
+<h2>serve</h2><pre><code>vramnest serve &lt;model&gt; [--adapter DIR] [--port 8080] [--cors]
+vramnest serve &lt;model&gt; --host 0.0.0.0 --api-key KEY</code></pre><p>A chat page at <code>/</code> and an OpenAI-style API at <code>/v1</code>. Listening beyond your own computer needs an API key. See <a href="/docs/api/">Local API</a>.</p>
+<h2>plan</h2><pre><code>vramnest plan &lt;model&gt; [--mode run|lora|full] [--bits 4|8|16|32] [--card GB]</code></pre><p>Memory estimate from the config only: it downloads one small file, not the weights.</p>
+<h2>tokens</h2><pre><code>vramnest tokens &lt;model&gt; "Hello there"</code></pre><p>Shows each token and its id.</p>
+<h2>Every command</h2><p><code>--threads N</code> sets how many processor threads the engine uses. The default is one less than your cores.</p>
+<div class="next"><a href="/docs/">← Get started</a><a href="/docs/data/">Your data →</a></div>
+</article></div>

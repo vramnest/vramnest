@@ -1,0 +1,2 @@
+# Ollama: ollama create my-model -f Modelfile
+FROM ./ours-q8.gguf

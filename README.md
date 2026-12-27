@@ -1,0 +1,86 @@
+# Vramnest
+
+Train and run open language models on your own computer. Site, playground and docs: https://vramnest.xyz
+
+- Fine-tune Llama, Mistral, Qwen2 and Qwen3 models with LoRA or in full, or train a small model from scratch
+- Export GGUF (F32, F16, Q8_0, Q4_0) for llama.cpp, Ollama and LM Studio, PEFT adapters, or merged Hugging Face models
+- Serve an OpenAI-style API with a chat page
+- Plain JavaScript with WebAssembly SIMD kernels. It runs in Node 20+ and in the browser, with no Python, CUDA or build step
+
+It ships with **Nest**, a 2.7M-weight Llama-layout model trained from scratch for this project, so every
+command works offline before you download anything.
+
+## Install
+
+    npm install -g https://vramnest.xyz/download/vramnest-0.1.0.tgz
+    vramnest generate nest --prompt "Once upon a time"
+
+Or from this repository:
+
+    git clone <this repository> vramnest && cd vramnest
+    npm install
+    node cli/vramnest.js generate nest --prompt "Once upon a time"
+
+## Use
+
+    vramnest pull HuggingFaceTB/SmolLM2-135M-Instruct
+    vramnest train HuggingFaceTB/SmolLM2-135M-Instruct faq.jsonl --out my-run --steps 60
+    vramnest chat HuggingFaceTB/SmolLM2-135M-Instruct --adapter my-run
+    vramnest export HuggingFaceTB/SmolLM2-135M-Instruct --adapter my-run --gguf mine.gguf --weights q8
+    vramnest serve HuggingFaceTB/SmolLM2-135M-Instruct --adapter my-run
+    vramnest plan Qwen/Qwen2.5-7B-Instruct --mode lora --bits 4 --card 8
+
+`vramnest help` lists every option. Full docs: https://vramnest.xyz/docs/
+
+Training data can be `.txt`, `.md`, `.jsonl` (`{"text": ...}`, `{"prompt", "completion"}` or
+`{"messages": [...]}` with the model's own chat template) or the `tweets.js` file from an X archive.
+
+## Use it as a library
+
+```js
+import * as heap from 'vramnest/engine/heap.js';
+import { load } from 'vramnest/cli/load.js';
+await heap.init({ threads: 4 });
+const m = await load('nest');
+```
+
+See https://vramnest.xyz/docs/library/ for training, generation and export from your own code.
+
+## Layout
+
+| Folder | What is in it |
+| --- | --- |
+| `engine/` | The engine: model, backward pass, LoRA, AdamW, tokenizer, chat templates, GGUF and safetensors writers, WebAssembly kernels (`engine/wasm/kernels.ts`) |
+| `cli/` | The `vramnest` command and the local API server |
+| `site/` | The website and the in-browser playground. Pages are built from `pages/` by `tools/pages.mjs` |
+| `tests/` | Checks against PyTorch, Hugging Face and llama.cpp. See [tests/README.md](tests/README.md) |
+| `train/` | The script that trained Nest. See [train/README.md](train/README.md) |
+| `tools/` | Site, proof, download and package builders |
+
+## Tests
+
+    npm install
+    npm run fetch-models   # tokenizer files from Hugging Face, pinned and checked by SHA-256
+    npm test
+
+`npm test` compares the engine with recorded PyTorch and Hugging Face results: 30 gradient and generation
+checks, 48 tokenizer texts, 32 chat-template renders. The deeper checks (byte-for-byte GGUF against
+llama.cpp's converter, PEFT and Transformers loading our exports, a real model end to end) need Python and
+are described in [tests/README.md](tests/README.md). Latest results: https://vramnest.xyz/proof/
+
+## What is not done yet
+
+Said plainly, so nobody has to find out the hard way:
+
+- No GPU: training and generation run on the processor. WebGPU is on the roadmap.
+- The GGUF files match llama.cpp's own converter byte for byte, but have not yet been run inside the
+  llama.cpp or Ollama programs as part of the checks.
+- Tested on Windows. CI runs the JavaScript checks on Linux, macOS and Windows; the Python checks only run locally.
+- No outside audit.
+
+Roadmap: https://vramnest.xyz/roadmap/
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Bundled third-party code and fonts keep their own licences:
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

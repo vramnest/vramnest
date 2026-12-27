@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vramnest · Train your own AI on the card you already own</title><meta name="description" content="Open-source engine that fine-tunes and runs open language models on your own computer, then exports files for llama.cpp, Ollama and Hugging Face."><link rel="canonical" href="https://vramnest.xyz/">
+<meta property="og:title" content="Vramnest · Train your own AI on the card you already own"><meta property="og:description" content="Open-source engine that fine-tunes and runs open language models on your own computer, then exports files for llama.cpp, Ollama and Hugging Face."><meta property="og:type" content="website"><meta property="og:url" content="https://vramnest.xyz/"><meta property="og:image" content="https://vramnest.xyz/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Crect x='4' y='8' width='24' height='16' rx='3' fill='none' stroke='%23e9ebf0' stroke-width='2.2'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%236b97ff'/%3E%3C/svg%3E"><link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/home.css"><script type="importmap">{"imports":{"three":"/lib/three.module.min.js"}}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Vramnest home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a>
+<nav class="links" id="links" aria-label="Main"><a href="/try/">Try it</a><a href="/plan/">Planner</a><a href="/engine/">Engine</a><a href="/docs/">Docs</a><a href="/learn/">Learn</a><a href="/proof/">Proof</a><a href="/roadmap/">Roadmap</a><a href="/token/">Token</a></nav>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a></div>
+<a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+<main id="main"><section class="fit">
+  <div class="view"><canvas id="c" role="img" aria-label="3D graphics card. Each memory chip holds one gigabyte. Lit chips are what the chosen model needs."></canvas><button type="button" class="btn" id="lid" aria-pressed="true">Close the card</button><p id="tip" aria-live="polite"></p></div>
+  <div class="conf">
+    <h1>Train your own AI on the card you already own.</h1>
+    <p class="sub">Vramnest fine-tunes open models on your files, on your computer, and hands you a file that runs in llama.cpp, Ollama or Hugging Face.</p>
+    <div class="token"><dl><dt>Ticker</dt><dd data-ticker class="soon">Coming soon</dd></dl><dl><dt>Contract address</dt><dd data-ca class="soon">Coming soon</dd></dl><button type="button" class="btn" data-copy-ca disabled>Copy</button></div>
+    <div class="pick"><label for="model">Model</label><select id="model"></select></div>
+    <fieldset id="mode"><legend>To do</legend></fieldset>
+    <fieldset id="bits"><legend>Stored as <span>bits per weight</span></legend></fieldset>
+    <fieldset id="card"><legend>Your card <span>GB of memory</span></legend></fieldset>
+    <div class="res" role="status"><p id="gb"></p><p id="say"></p></div>
+    <p class="fine-note">An estimate from the model's own config. <a href="/plan/">See every part of it</a>.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap stats" id="stats">
+  <div><b>15 / 15</b><span>GGUF files byte-identical to llama.cpp's own converter</span></div>
+  <div><b>30</b><span>gradient checks against PyTorch, worst error 3.4 × 10⁻⁶</span></div>
+  <div><b>48 / 48</b><span>tokenizer outputs identical to Hugging Face tokenizers</span></div>
+  <div><b>32 / 32</b><span>chat templates rendered exactly like Transformers</span></div>
+</div><div class="wrap"><p class="muted small" style="margin-top:14px">Every number links to a test you can run yourself. <a href="/proof/">Read the proof</a>.</p></div></section>
+
+<section class="sec flow"><div class="wrap">
+  <h2>Four commands, start to finish.</h2>
+  <p class="sub">The same steps on Windows, macOS and Linux. Your files never leave the machine.</p>
+  <ol class="steps">
+    <li><span class="num">01</span><div><h3>Get a model</h3><p>Any Llama, Mistral, Qwen2 or Qwen3 model from Hugging Face. Or start with Nest, the tiny one built in.</p></div><pre><code>vramnest pull Qwen/Qwen2.5-0.5B-Instruct</code></pre></li>
+    <li><span class="num">02</span><div><h3>Teach it your text</h3><p>Chats, question and answer pairs, notes, or your X archive. LoRA by default, full training if you ask.</p></div><pre><code>vramnest train Qwen/Qwen2.5-0.5B-Instruct notes.jsonl --out my-run</code></pre></li>
+    <li><span class="num">03</span><div><h3>Ask it something</h3><p>In the terminal, or through a local API that speaks the OpenAI format, with a chat page at the root.</p></div><pre><code>vramnest serve Qwen/Qwen2.5-0.5B-Instruct --adapter my-run</code></pre></li>
+    <li><span class="num">04</span><div><h3>Take it anywhere</h3><p>A GGUF file for llama.cpp, Ollama and LM Studio, a PEFT adapter, or a merged Hugging Face model.</p></div><pre><code>vramnest export Qwen/Qwen2.5-0.5B-Instruct --adapter my-run --gguf mine.gguf --weights q8</code></pre></li>
+  </ol>
+</div></section>
+
+<section class="sec split"><div class="wrap two">
+  <div><h2>Or try it in this tab.</h2><p class="sub">Train Nest, our 2.7 million weight model, or SmolLM2 135M on your own text, watch the answers change, then take the file home. Nothing is uploaded.</p><p style="margin-top:26px"><a class="btn p" href="/try/">Open the playground</a></p></div>
+  <figure class="ba"><figcaption>“How do I reset my password?”</figcaption><div><span>Before</span><p>To reset your password on your iPhone or Android device, follow these steps: 1. Open the App Store (iOS) and tap on the “Settings” icon…</p></div><div><span>After</span><p>Open Settings, choose Account. Then Reset your password.</p></div><p class="muted small">A real run in the playground: SmolLM2 135M, 10 LoRA steps on 12 help desk answers, 111 seconds in Chrome. Same seed before and after.</p></figure>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Where it stands today.</h2>
+  <div class="state">
+    <div><span class="tag ok">Working</span><ul><li>Engine for Llama, Mistral, Qwen2, Qwen3</li><li>LoRA and full fine-tuning, training from scratch</li><li>GGUF (F32, F16, Q8_0, Q4_0), PEFT and merged exports</li><li>Command line and local OpenAI-style API</li><li>Browser playground and memory planner</li></ul></div>
+    <div><span class="tag wip">Next</span><ul><li>Graphics card kernels through WebGPU</li><li>Desktop app for Windows, macOS and Linux</li><li>Loading 4-bit models for training (QLoRA)</li></ul></div>
+    <div><span class="tag">Later</span><ul><li>Paid answers from your served model</li><li>Agent tools with memory</li><li>Benchmarks on consumer cards</li></ul></div>
+  </div>
+  <p style="margin-top:28px"><a href="/roadmap/">The full roadmap</a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
+<div><h4>Use it</h4><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
+<div><h4>Understand it</h4><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h4>Community</h4><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
+<p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
+</div></footer>
+<script type="module" src="/js/shell.js"></script><script type="module" src="/js/home.js"></script>
+</body></html>

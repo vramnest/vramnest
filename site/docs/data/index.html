@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your data · Vramnest</title><meta name="description" content="The file formats Vramnest trains on: plain text, prompt and completion pairs, chat conversations, and your X archive."><link rel="canonical" href="https://vramnest.xyz/docs/data/">
+<meta property="og:title" content="Your data · Vramnest"><meta property="og:description" content="The file formats Vramnest trains on: plain text, prompt and completion pairs, chat conversations, and your X archive."><meta property="og:type" content="website"><meta property="og:url" content="https://vramnest.xyz/docs/data/"><meta property="og:image" content="https://vramnest.xyz/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Crect x='4' y='8' width='24' height='16' rx='3' fill='none' stroke='%23e9ebf0' stroke-width='2.2'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%236b97ff'/%3E%3C/svg%3E"><link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/docs.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Vramnest home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a>
+<nav class="links" id="links" aria-label="Main"><a href="/try/">Try it</a><a href="/plan/">Planner</a><a href="/engine/">Engine</a><a href="/docs/">Docs</a><a href="/learn/">Learn</a><a href="/proof/">Proof</a><a href="/roadmap/">Roadmap</a><a href="/token/">Token</a></nav>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a></div>
+<a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+<main id="main"><div class="wrap doc"><nav class="dnav" aria-label="Docs"><p class="muted small">Docs</p><a href="/docs/">Get started</a><a href="/docs/cli/">Command line</a><a href="/docs/data/" aria-current="page">Your data</a><a href="/docs/training/">Training</a><a href="/docs/export/">Exports</a><a href="/docs/api/">Local API</a><a href="/docs/library/">Library</a><a href="/docs/faq/">Troubleshooting</a></nav><article class="prose">
+<h1>Your data</h1>
+<p class="sub">Give <code>train</code> one or more files. The format is picked from each file.</p>
+<h2>Plain text: .txt, .md, anything else</h2><p>Blank lines split documents (or every line, with <code>--per-line</code>). Documents are joined with the model's end token and cut into pieces of <code>--seq</code> tokens. Every token is learned.</p>
+<h2>Prompt and completion: .jsonl</h2><pre><code>{"prompt": "Capital of France:", "completion": " Paris"}</code></pre><p>Only the completion is learned. The prompt is read, not trained.</p>
+<h2>Conversations: .jsonl</h2><pre><code>{"messages": [
+  {"role": "system", "content": "You answer in one sentence."},
+  {"role": "user", "content": "What is LoRA?"},
+  {"role": "assistant", "content": "Small extra matrices that are trained in place of the whole model."}
+]}</code></pre>
+<p>Each conversation is rendered with the model's own chat template, exactly as Transformers' <code>apply_chat_template</code> renders it (checked on Llama 3.2, Qwen2.5, Qwen3 and SmolLM2). Only the assistant's replies and their end markers are learned. Templates that rewrite earlier turns, such as Qwen3's thinking blocks, get one training piece per reply, so each reply is learned in the form the model will see it.</p>
+<h2>Your X archive</h2><p>Request your archive from X, unzip it, and pass <code>data/tweets.js</code> (and <code>data/note-tweet.js</code> for long posts). Reposts, links, leading @names and repeats are dropped; your own words are kept, oldest first.</p>
+<pre><code>vramnest train nest data/tweets.js --out me --steps 300</code></pre>
+<h2>How much?</h2><p>A few kilobytes are enough to change style and repeat facts. Thousands of examples teach a skill. One tenth of the pieces is held back to measure progress, so give at least ten pieces.</p>
+<div class="next"><a href="/docs/cli/">← Command line</a><a href="/docs/training/">Training →</a></div>
+</article></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
+<div><h4>Use it</h4><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
+<div><h4>Understand it</h4><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h4>Community</h4><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
+<p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
+</div></footer>
+<script type="module" src="/js/shell.js"></script>
+</body></html>

@@ -1,0 +1,31 @@
+{"title":"Get started","description":"Install Vramnest, run your first model and fine-tune it on your own text in a few minutes.","path":"/docs/","css":["/css/docs.css"]}
+<div class="wrap doc"><!--docnav--><article class="prose">
+<h1>Get started</h1>
+<p class="sub">Install, run a model, teach it something, take the file home. About ten minutes.</p>
+<h2>What you need</h2>
+<ul><li><a href="https://nodejs.org">Node.js</a> 20 or newer on Windows, macOS or Linux. Nothing else: no Python, no CUDA, no compiler.</li><li>Memory for the model you pick. The <a href="/plan/">planner</a> tells you how much. Nest, the built-in model, needs under 100 MB.</li><li>For gated models such as Meta's Llama: a Hugging Face account that accepted the licence, and a token in <code>HF_TOKEN</code>.</li></ul>
+<h2>Install</h2>
+<div class="cmd"><code id="c1">npm install -g https://vramnest.xyz/download/vramnest-0.1.0.tgz</code><button data-copy="c1">Copy</button></div>
+<p style="margin-top:12px">Check it worked:</p>
+<pre><code>vramnest version
+<span class="c">0.1.0</span></code></pre>
+<p>Prefer not to install globally? Download the ZIP from the <a href="/download/">download page</a>, unpack it, and run <code>node cli/vramnest.js</code> in place of <code>vramnest</code>.</p>
+<h2>Run the built-in model</h2>
+<p>Nest is a 2.7 million weight Llama-style model we trained on children's stories. It ships inside the package, so this works offline:</p>
+<pre><code>vramnest generate nest --prompt "Once upon a time"</code></pre>
+<h2>Run a real chat model</h2>
+<p>Any Llama, Mistral, Qwen2 or Qwen3 model on Hugging Face in safetensors format. The first use downloads it to <code>~/.vramnest/models</code>.</p>
+<pre><code>vramnest chat HuggingFaceTB/SmolLM2-135M-Instruct</code></pre>
+<h2>Teach it your text</h2>
+<p>Put a few examples in a file. A conversation per line in JSON works well for a chat model:</p>
+<pre><code>{"messages":[{"role":"user","content":"Where does my data go?"},{"role":"assistant","content":"Nowhere. It stays on your computer."}]}</code></pre>
+<pre><code>vramnest train HuggingFaceTB/SmolLM2-135M-Instruct faq.jsonl --out my-run --steps 60
+vramnest chat HuggingFaceTB/SmolLM2-135M-Instruct --adapter my-run</code></pre>
+<p>Training prints the loss on the pieces it learns from and on a tenth it holds back. It keeps the weights that did best on the held-back part. More in <a href="/docs/training/">Training</a>.</p>
+<h2>Take it anywhere</h2>
+<pre><code>vramnest export HuggingFaceTB/SmolLM2-135M-Instruct --adapter my-run --gguf mine.gguf --weights q8
+ollama create mine -f Modelfile
+ollama run mine</code></pre>
+<p>The same GGUF opens in llama.cpp and LM Studio. See <a href="/docs/export/">Exports</a> for PEFT adapters and merged Hugging Face models.</p>
+<div class="next"><span></span><a href="/docs/cli/">Command line →</a></div>
+</article></div>

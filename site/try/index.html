@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try it in your browser · Vramnest</title><meta name="description" content="Train a small language model on your own text in this browser tab, then download it as GGUF, a PEFT adapter or a Hugging Face model. Nothing is uploaded."><link rel="canonical" href="https://vramnest.xyz/try/">
+<meta property="og:title" content="Try it in your browser · Vramnest"><meta property="og:description" content="Train a small language model on your own text in this browser tab, then download it as GGUF, a PEFT adapter or a Hugging Face model. Nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://vramnest.xyz/try/"><meta property="og:image" content="https://vramnest.xyz/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Crect x='4' y='8' width='24' height='16' rx='3' fill='none' stroke='%23e9ebf0' stroke-width='2.2'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%236b97ff'/%3E%3C/svg%3E"><link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/try.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Vramnest home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a>
+<nav class="links" id="links" aria-label="Main"><a href="/try/">Try it</a><a href="/plan/">Planner</a><a href="/engine/">Engine</a><a href="/docs/">Docs</a><a href="/learn/">Learn</a><a href="/proof/">Proof</a><a href="/roadmap/">Roadmap</a><a href="/token/">Token</a></nav>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a></div>
+<a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+<main id="main"><section class="head"><div class="wrap">
+  <span class="eyebrow">Playground</span>
+  <h1>Train a model in this tab.</h1>
+  <p class="sub">The same engine as the command line, running on your processor through WebAssembly. Your text stays in this tab: nothing is uploaded.</p>
+</div></section>
+
+<section class="wrap lab">
+  <div class="models" role="radiogroup" aria-label="Model">
+    <label class="mdl"><input type="radio" name="src" value="nest" checked><span><b>Nest</b><i>2.7 million weights · 5 MB · built in</i><small>Trained by us on children's stories. Learns your text in a few minutes.</small></span></label>
+    <label class="mdl"><input type="radio" name="src" value="HuggingFaceTB/SmolLM2-135M-Instruct"><span><b>SmolLM2 135M Instruct</b><i>135 million weights · 270 MB · from Hugging Face</i><small>A real chat model. Answers questions; training it here is slow.</small></span></label>
+  </div>
+  <div class="status" role="status"><span id="load">Loading Nest…</span><span id="kern" class="muted"></span></div>
+
+  <div class="cols">
+    <div class="col">
+      <h2 class="step"><span>1</span>Your text</h2>
+      <div class="presets" id="presets"><span class="muted small">Start from</span></div>
+      <label class="lbl" for="txt">Text to learn <span class="muted" id="count"></span></label>
+      <textarea id="txt" spellcheck="false" placeholder="Paste text here, or open files below."></textarea>
+      <div class="row"><label class="btn file">Open files<input id="files" type="file" multiple accept=".txt,.md,.jsonl,.js,.csv,text/*"></label><span class="muted small">.txt, .md, chats in .jsonl, or tweets.js from your X archive</span></div>
+
+      <h2 class="step"><span>2</span>Train</h2>
+      <div class="set">
+        <fieldset><legend>Steps</legend><div class="seg" id="steps"></div></fieldset>
+        <fieldset><legend>Method</legend><div class="seg" id="mode"></div></fieldset>
+      </div>
+      <div class="row"><button class="btn p" id="go" disabled>Start training</button><button class="btn" id="stop" hidden>Stop</button><span id="eta" class="muted small"></span></div>
+      <div class="chart"><canvas id="loss" aria-label="Loss during training" role="img"></canvas><div class="legend"><span class="k tr">training loss</span><span class="k he">held-out loss</span></div></div>
+      <p id="msg" class="muted small" role="status"></p>
+    </div>
+
+    <div class="col">
+      <h2 class="step"><span>3</span>Ask it</h2>
+      <form id="ask"><label class="lbl" for="pr" id="prl">Give it a start</label><div class="f"><input id="pr" maxlength="200" autocomplete="off"><button class="btn p" id="write" disabled>Write</button></div></form>
+      <output id="out" aria-live="polite"></output>
+      <div class="ba" id="ba" hidden><div><span>Before training</span><p id="b0"></p></div><div><span>After training</span><p id="b1"></p></div><p class="muted small" id="bainfo"></p></div>
+
+      <h2 class="step"><span>4</span>Take it home</h2>
+      <div class="dl">
+        <button class="btn" data-x="gguf-q8" disabled>GGUF · Q8_0</button><button class="btn" data-x="gguf-f16" disabled>GGUF · F16</button><button class="btn" data-x="peft" disabled>PEFT adapter</button><button class="btn" data-x="merged" disabled>Hugging Face model</button>
+      </div>
+      <p class="muted small" id="dlmsg">GGUF opens in llama.cpp, Ollama and LM Studio. Each download is made here, from the weights in this tab.</p>
+      <details class="how"><summary>Run the GGUF in Ollama</summary><pre><code>ollama create my-nest -f Modelfile
+ollama run my-nest "Once upon a time"</code></pre><p class="muted small">The GGUF download comes as a ZIP with the Modelfile next to it.</p></details>
+    </div>
+  </div>
+</section>
+<noscript><div class="wrap"><p class="note">The playground needs JavaScript.</p></div></noscript>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
+<div><h4>Use it</h4><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
+<div><h4>Understand it</h4><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h4>Community</h4><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
+<p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
+</div></footer>
+<script type="module" src="/js/shell.js"></script><script type="module" src="/js/try.js"></script>
+</body></html>

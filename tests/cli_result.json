@@ -1,0 +1,9 @@
+{
+ "question": "Where does my data go?",
+ "expected": "Nowhere. Vramnest runs on your computer and sends nothing out.",
+ "answers": {
+  "base model": "I'm here to help you with your data. I can assist with a wide range of data analysis tasks, including:\n\n1. **Data Cleaning",
+  "PEFT with our adapter": "Nowhere. Vramnest runs on your computer and sends nothing out.",
+  "Transformers GGUF loader, our Q8_0 file": "Nowhere. Vramnest runs on your computer and sends nothing out."
+ }
+}

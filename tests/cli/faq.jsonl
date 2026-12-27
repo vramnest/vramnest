@@ -1,0 +1,12 @@
+{"messages": [{"role": "user", "content": "What is Vramnest?"}, {"role": "assistant", "content": "Vramnest trains and runs open language models on your own computer."}]}
+{"messages": [{"role": "user", "content": "Where does my data go?"}, {"role": "assistant", "content": "Nowhere. Vramnest runs on your computer and sends nothing out."}]}
+{"messages": [{"role": "user", "content": "Which models work?"}, {"role": "assistant", "content": "Llama, Mistral, Qwen2 and Qwen3 models from Hugging Face."}]}
+{"messages": [{"role": "user", "content": "What does it export?"}, {"role": "assistant", "content": "A PEFT adapter, a merged Hugging Face model, or a GGUF file for llama.cpp and Ollama."}]}
+{"messages": [{"role": "user", "content": "What is Vramnest?"}, {"role": "assistant", "content": "Vramnest trains and runs open language models on your own computer."}]}
+{"messages": [{"role": "user", "content": "Where does my data go?"}, {"role": "assistant", "content": "Nowhere. Vramnest runs on your computer and sends nothing out."}]}
+{"messages": [{"role": "user", "content": "Which models work?"}, {"role": "assistant", "content": "Llama, Mistral, Qwen2 and Qwen3 models from Hugging Face."}]}
+{"messages": [{"role": "user", "content": "What does it export?"}, {"role": "assistant", "content": "A PEFT adapter, a merged Hugging Face model, or a GGUF file for llama.cpp and Ollama."}]}
+{"messages": [{"role": "user", "content": "What is Vramnest?"}, {"role": "assistant", "content": "Vramnest trains and runs open language models on your own computer."}]}
+{"messages": [{"role": "user", "content": "Where does my data go?"}, {"role": "assistant", "content": "Nowhere. Vramnest runs on your computer and sends nothing out."}]}
+{"messages": [{"role": "user", "content": "Which models work?"}, {"role": "assistant", "content": "Llama, Mistral, Qwen2 and Qwen3 models from Hugging Face."}]}
+{"messages": [{"role": "user", "content": "What does it export?"}, {"role": "assistant", "content": "A PEFT adapter, a merged Hugging Face model, or a GGUF file for llama.cpp and Ollama."}]}

@@ -1,0 +1,38 @@
+# Dependencies and local Python
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+pip.log
+
+# Build output (node tools/build.mjs)
+dist/
+vramnest-site.zip
+site/download/*.tgz
+site/download/*.zip
+site/download/SHA256SUMS.txt
+
+# Model files owned by their authors: fetched by tools/fetch-models.mjs
+tests/models/
+
+# Large local test material (see tests/README.md for how to recreate it)
+tests/real/smol/
+tests/real/lcpp/
+tests/real/*.gguf
+tests/cli/run1/
+tests/cli/peft1/
+tests/cli/*.gguf
+tests/cli/*.out
+tests/exp/
+
+# Training data and checkpoints (see train/README.md)
+train/data/
+train/*.pt
+train/*.out
+
+# Editors and systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

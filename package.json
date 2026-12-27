@@ -1,0 +1,52 @@
+{
+  "name": "vramnest",
+  "version": "0.1.0",
+  "description": "Train and run open language models on your own computer: fine-tune Llama, Mistral and Qwen models, export GGUF, serve an OpenAI-style API.",
+  "scripts": {
+    "site": "node tools/pages.mjs",
+    "serve": "node serve.js",
+    "fetch-models": "node tools/fetch-models.mjs",
+    "test": "node tests/reference.test.js && node tests/tokenizer.test.js && node tests/chat.test.js",
+    "proof": "node tools/proof.mjs",
+    "build": "node tools/build.mjs",
+    "kernels": "asc engine/wasm/kernels.ts -o engine/wasm/kernels.wasm -O3 --enable simd --enable threads --importMemory --sharedMemory --initialMemory 16 --maximumMemory 65536 --runtime stub --noAssert && asc engine/wasm/kernels.ts -o engine/wasm/kernels-solo.wasm -O3 --enable simd --importMemory --initialMemory 16 --runtime stub --noAssert && node tools/wasm-bytes.mjs"
+  },
+  "keywords": [
+    "llm",
+    "lora",
+    "fine-tuning",
+    "gguf",
+    "llama",
+    "qwen",
+    "mistral",
+    "webassembly"
+  ],
+  "author": "Vramnest",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@huggingface/jinja": "^0.5.13",
+    "assemblyscript": "^0.28.21"
+  },
+  "homepage": "https://vramnest.xyz",
+  "bin": {
+    "vramnest": "cli/vramnest.js"
+  },
+  "files": [
+    "cli/",
+    "engine/",
+    "site/models/nest/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/vramnest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OWNER/vramnest/issues"
+  }
+}

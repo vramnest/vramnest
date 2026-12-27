@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get started · Vramnest</title><meta name="description" content="Install Vramnest, run your first model and fine-tune it on your own text in a few minutes."><link rel="canonical" href="https://vramnest.xyz/docs/">
+<meta property="og:title" content="Get started · Vramnest"><meta property="og:description" content="Install Vramnest, run your first model and fine-tune it on your own text in a few minutes."><meta property="og:type" content="website"><meta property="og:url" content="https://vramnest.xyz/docs/"><meta property="og:image" content="https://vramnest.xyz/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Crect x='4' y='8' width='24' height='16' rx='3' fill='none' stroke='%23e9ebf0' stroke-width='2.2'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%236b97ff'/%3E%3C/svg%3E"><link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/docs.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Vramnest home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a>
+<nav class="links" id="links" aria-label="Main"><a href="/try/">Try it</a><a href="/plan/">Planner</a><a href="/engine/">Engine</a><a href="/docs/">Docs</a><a href="/learn/">Learn</a><a href="/proof/">Proof</a><a href="/roadmap/">Roadmap</a><a href="/token/">Token</a></nav>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a></div>
+<a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+<main id="main"><div class="wrap doc"><nav class="dnav" aria-label="Docs"><p class="muted small">Docs</p><a href="/docs/" aria-current="page">Get started</a><a href="/docs/cli/">Command line</a><a href="/docs/data/">Your data</a><a href="/docs/training/">Training</a><a href="/docs/export/">Exports</a><a href="/docs/api/">Local API</a><a href="/docs/library/">Library</a><a href="/docs/faq/">Troubleshooting</a></nav><article class="prose">
+<h1>Get started</h1>
+<p class="sub">Install, run a model, teach it something, take the file home. About ten minutes.</p>
+<h2>What you need</h2>
+<ul><li><a href="https://nodejs.org">Node.js</a> 20 or newer on Windows, macOS or Linux. Nothing else: no Python, no CUDA, no compiler.</li><li>Memory for the model you pick. The <a href="/plan/">planner</a> tells you how much. Nest, the built-in model, needs under 100 MB.</li><li>For gated models such as Meta's Llama: a Hugging Face account that accepted the licence, and a token in <code>HF_TOKEN</code>.</li></ul>
+<h2>Install</h2>
+<div class="cmd"><code id="c1">npm install -g https://vramnest.xyz/download/vramnest-0.1.0.tgz</code><button data-copy="c1">Copy</button></div>
+<p style="margin-top:12px">Check it worked:</p>
+<pre><code>vramnest version
+<span class="c">0.1.0</span></code></pre>
+<p>Prefer not to install globally? Download the ZIP from the <a href="/download/">download page</a>, unpack it, and run <code>node cli/vramnest.js</code> in place of <code>vramnest</code>.</p>
+<h2>Run the built-in model</h2>
+<p>Nest is a 2.7 million weight Llama-style model we trained on children's stories. It ships inside the package, so this works offline:</p>
+<pre><code>vramnest generate nest --prompt "Once upon a time"</code></pre>
+<h2>Run a real chat model</h2>
+<p>Any Llama, Mistral, Qwen2 or Qwen3 model on Hugging Face in safetensors format. The first use downloads it to <code>~/.vramnest/models</code>.</p>
+<pre><code>vramnest chat HuggingFaceTB/SmolLM2-135M-Instruct</code></pre>
+<h2>Teach it your text</h2>
+<p>Put a few examples in a file. A conversation per line in JSON works well for a chat model:</p>
+<pre><code>{"messages":[{"role":"user","content":"Where does my data go?"},{"role":"assistant","content":"Nowhere. It stays on your computer."}]}</code></pre>
+<pre><code>vramnest train HuggingFaceTB/SmolLM2-135M-Instruct faq.jsonl --out my-run --steps 60
+vramnest chat HuggingFaceTB/SmolLM2-135M-Instruct --adapter my-run</code></pre>
+<p>Training prints the loss on the pieces it learns from and on a tenth it holds back. It keeps the weights that did best on the held-back part. More in <a href="/docs/training/">Training</a>.</p>
+<h2>Take it anywhere</h2>
+<pre><code>vramnest export HuggingFaceTB/SmolLM2-135M-Instruct --adapter my-run --gguf mine.gguf --weights q8
+ollama create mine -f Modelfile
+ollama run mine</code></pre>
+<p>The same GGUF opens in llama.cpp and LM Studio. See <a href="/docs/export/">Exports</a> for PEFT adapters and merged Hugging Face models.</p>
+<div class="next"><span></span><a href="/docs/cli/">Command line →</a></div>
+</article></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
+<div><h4>Use it</h4><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
+<div><h4>Understand it</h4><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h4>Community</h4><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
+<p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
+</div></footer>
+<script type="module" src="/js/shell.js"></script>
+</body></html>

@@ -1,0 +1,152 @@
+[
+ {
+  "case": "llama-gqa-tied",
+  "type": "f32",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 20,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "llama-gqa-tied",
+  "type": "f16",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 20,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "llama-gqa-tied",
+  "type": "q8_0",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 20,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "llama3-rope-bias-hd12",
+  "type": "f32",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 30,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "llama3-rope-bias-hd12",
+  "type": "f16",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 30,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "llama3-rope-bias-hd12",
+  "type": "q8_0",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 30,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "mistral",
+  "type": "f32",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 21,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "mistral",
+  "type": "f16",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 21,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "mistral",
+  "type": "q8_0",
+  "arch": "llama",
+  "ok": true,
+  "tensors": 21,
+  "tensors_different": [],
+  "keys": 12,
+  "keys_different": []
+ },
+ {
+  "case": "qwen2-mqa",
+  "type": "f32",
+  "arch": "qwen2",
+  "ok": true,
+  "tensors": 26,
+  "tensors_different": [],
+  "keys": 8,
+  "keys_different": []
+ },
+ {
+  "case": "qwen2-mqa",
+  "type": "f16",
+  "arch": "qwen2",
+  "ok": true,
+  "tensors": 26,
+  "tensors_different": [],
+  "keys": 8,
+  "keys_different": []
+ },
+ {
+  "case": "qwen2-mqa",
+  "type": "q8_0",
+  "arch": "qwen2",
+  "ok": true,
+  "tensors": 26,
+  "tensors_different": [],
+  "keys": 8,
+  "keys_different": []
+ },
+ {
+  "case": "qwen3-qknorm",
+  "type": "f32",
+  "arch": "qwen3",
+  "ok": true,
+  "tensors": 25,
+  "tensors_different": [],
+  "keys": 10,
+  "keys_different": []
+ },
+ {
+  "case": "qwen3-qknorm",
+  "type": "f16",
+  "arch": "qwen3",
+  "ok": true,
+  "tensors": 25,
+  "tensors_different": [],
+  "keys": 10,
+  "keys_different": []
+ },
+ {
+  "case": "qwen3-qknorm",
+  "type": "q8_0",
+  "arch": "qwen3",
+  "ok": true,
+  "tensors": 25,
+  "tensors_different": [],
+  "keys": 10,
+  "keys_different": []
+ }
+]

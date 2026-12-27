@@ -1,0 +1,17 @@
+{"title":"Local API","description":"vramnest serve: an OpenAI-compatible chat and completions API with streaming, running on your own computer.","path":"/docs/api/","css":["/css/docs.css"]}
+<div class="wrap doc"><!--docnav--><article class="prose">
+<h1>Local API</h1>
+<p class="sub"><code>vramnest serve</code> speaks the OpenAI format, so existing clients work by changing the base address.</p>
+<pre><code>vramnest serve Qwen/Qwen2.5-0.5B-Instruct --adapter my-run --port 8080</code></pre>
+<p>Open <code>http://127.0.0.1:8080</code> for a chat page. Requests wait in line and run one at a time.</p>
+<h2>Endpoints</h2><div class="tbl"><table><thead><tr><th>Route</th><th>What it does</th></tr></thead><tbody><tr><td><code>GET /v1/models</code></td><td>The one model being served</td></tr><tr><td><code>POST /v1/chat/completions</code></td><td>Chat, rendered with the model's template; <code>tools</code> are passed to it</td></tr><tr><td><code>POST /v1/completions</code></td><td>Plain text continuation</td></tr></tbody></table></div>
+<h2>Fields</h2><div class="tbl"><table><thead><tr><th>Field</th><th>Default</th></tr></thead><tbody><tr><td><code>messages</code> or <code>prompt</code></td><td>required</td></tr><tr><td><code>max_tokens</code></td><td>256</td></tr><tr><td><code>temperature</code></td><td>0.7 (0 is greedy)</td></tr><tr><td><code>top_p</code></td><td>0.95</td></tr><tr><td><code>repetition_penalty</code></td><td>1.1</td></tr><tr><td><code>stop</code></td><td>text or list of texts</td></tr><tr><td><code>seed</code></td><td>random</td></tr><tr><td><code>stream</code></td><td>false; true sends server-sent events</td></tr></tbody></table></div>
+<h2>curl</h2><pre><code>curl http://127.0.0.1:8080/v1/chat/completions -H "content-type: application/json" \
+  -d '{"messages":[{"role":"user","content":"Hello"}],"max_tokens":60}'</code></pre>
+<h2>Python (openai package)</h2><pre><code>from openai import OpenAI
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="unused")
+r = client.chat.completions.create(model="local", messages=[{"role": "user", "content": "Hello"}])
+print(r.choices[0].message.content)</code></pre>
+<h2>Sharing it on your network</h2><pre><code>vramnest serve &lt;model&gt; --host 0.0.0.0 --api-key a-long-random-key</code></pre><p>Beyond 127.0.0.1 the server refuses to start without a key, and every request then needs <code>Authorization: Bearer a-long-random-key</code>. <code>--cors</code> lets web pages on other origins call it.</p>
+<div class="next"><a href="/docs/export/">← Exports</a><a href="/docs/library/">Library →</a></div>
+</article></div>

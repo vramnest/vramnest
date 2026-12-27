@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Cache test tokenizers
+        uses: actions/cache@v4
+        with:
+          path: tests/models
+          key: test-models-${{ hashFiles('tools/fetch-models.mjs') }}
+      - name: Fetch test tokenizers (pinned, SHA-256 checked)
+        run: npm run fetch-models
+      - name: Engine, tokenizer and chat templates against recorded PyTorch and Hugging Face results
+        run: npm test
+      - name: Same model checks on the threaded SIMD kernels
+        run: node tests/reference.test.js
+        env:
+          VRAMNEST_THREADS: 4
+      - name: Command line works with the built-in model
+        shell: bash
+        run: |
+          node cli/vramnest.js --version
+          node cli/vramnest.js generate nest --prompt "Once upon a time" --max 24 --seed 1
+          node cli/vramnest.js tokens nest "Hello there"
+          node cli/vramnest.js plan Qwen/Qwen2.5-0.5B-Instruct --mode lora --bits 16 --card 8
+
+  build:
+    name: Site, kernels and package are in step with their sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Pages rebuilt from pages/ match the committed site
+        run: |
+          npm run site
+          git diff --exit-code -- site
+      - name: Kernels rebuilt from kernels.ts match the committed .wasm files
+        run: |
+          npm run kernels
+          git diff --exit-code -- engine/wasm
+      - name: npm package contents
+        run: npm pack --dry-run

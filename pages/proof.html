@@ -1,0 +1,30 @@
+{"title":"Proof","description":"Every Vramnest claim with the test behind it: gradients against PyTorch, tokenizers against Hugging Face, GGUF files byte-identical to llama.cpp, and a real model end to end.","path":"/proof/","css":["/css/proof.css"],"js":["/js/proof.js"]}
+<section class="head"><div class="wrap">
+  <span class="eyebrow">Proof</span>
+  <h1>Checked against the tools everyone already trusts.</h1>
+  <p class="sub">Each group below compares Vramnest with the reference: PyTorch and Transformers, Hugging Face tokenizers and PEFT, llama.cpp's converter. The scripts are in the source; run them and you get the same table.</p>
+</div></section>
+<section class="wrap pf">
+  <p class="muted small" id="meta"></p>
+  <div id="groups"></div>
+  <h2 class="sp">Speed, measured</h2>
+  <p class="muted">Same machine: AMD Ryzen 5 5600H (6 cores, 12 threads), no graphics card used. Your numbers will differ.</p>
+  <div class="tbl"><table><thead><tr><th>What</th><th class="r">Plain JavaScript</th><th class="r">SIMD, 1 thread</th><th class="r">SIMD, 4 threads</th></tr></thead><tbody>
+  <tr><td>Matrix product, 64 × 576 by 576 × 1536</td><td class="r">0.6 GFLOP/s</td><td class="r">9.3 GFLOP/s</td><td class="r">26.6 GFLOP/s</td></tr>
+  <tr><td>Its backward pass (input gradient)</td><td class="r">0.5 GFLOP/s</td><td class="r">3.0 GFLOP/s</td><td class="r">18.8 GFLOP/s</td></tr>
+  <tr><td>Its backward pass (weight gradient)</td><td class="r">0.6 GFLOP/s</td><td class="r">7.6 GFLOP/s</td><td class="r">21.0 GFLOP/s</td></tr></tbody></table></div>
+  <div class="tbl" style="margin-top:14px"><table><thead><tr><th>Model</th><th>Task</th><th class="r">Result</th></tr></thead><tbody>
+  <tr><td>SmolLM2 135M Instruct</td><td>Writing, 4 threads, after the prompt</td><td class="r">about 4 tokens/s</td></tr>
+  <tr><td>SmolLM2 135M Instruct</td><td>LoRA step, 2 pieces × 96 tokens, 4 threads</td><td class="r">about 14 s</td></tr>
+  <tr><td>Nest (2.7M)</td><td>Writing in Chrome, 8 threads</td><td class="r">about 170 tokens/s</td></tr>
+  <tr><td>Nest (2.7M)</td><td>Full training step in Chrome, 8 × 64 tokens</td><td class="r">about 1.2 s</td></tr></tbody></table></div>
+  <h2 class="sp">Nest, our built-in model</h2>
+  <p class="muted">Trained from scratch in PyTorch on the TinyStories validation files (CDLA-Sharing-1.0), on the processor above, in two hours. The script is <code>train/base.py</code>.</p>
+  <div class="tbl"><table><tbody>
+  <tr><td>Layout</td><td>Llama: 5 layers, 192 wide, 6 query heads and 2 key-value heads, tied embeddings, 4,096-token vocabulary</td></tr>
+  <tr><td>Weights</td><td>2,662,464</td></tr>
+  <tr><td>Training</td><td>5,170 steps of 16 × 192 tokens, 15.9 million tokens seen, AdamW with cosine schedule</td></tr>
+  <tr><td>Held-out loss</td><td>7.03 at the start, 2.19 at the end (perplexity 8.96)</td></tr></tbody></table></div>
+  <h2 class="sp">What is not proven yet</h2>
+  <ul class="todo"><li>We have not run our GGUF files inside llama.cpp or Ollama themselves on this machine. They are byte-identical to the files llama.cpp's converter writes, and Transformers' GGUF loader answers the same with them.</li><li>No graphics card numbers: the engine runs on the processor today.</li><li>No independent audit of the code.</li></ul>
+</section>

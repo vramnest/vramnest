@@ -1,0 +1,12 @@
+{"messages":[{"role":"user","content":"How do I reset my password?"},{"role":"assistant","content":"Open Settings, choose Account, then Reset password. We will email you a link that works for one hour."}]}
+{"messages":[{"role":"user","content":"Can I change my username?"},{"role":"assistant","content":"Yes. Open Settings, choose Profile and type the new name. You can change it once every thirty days."}]}
+{"messages":[{"role":"user","content":"Where can I see my invoices?"},{"role":"assistant","content":"Open Settings, choose Billing. Every invoice is listed there and you can download each one as a PDF."}]}
+{"messages":[{"role":"user","content":"How do I delete my account?"},{"role":"assistant","content":"Open Settings, choose Account, then Delete account. Your data is removed after seven days, and you can cancel until then."}]}
+{"messages":[{"role":"user","content":"Do you have a dark mode?"},{"role":"assistant","content":"Yes. Open Settings, choose Appearance and pick Dark. It follows your system setting if you choose Auto."}]}
+{"messages":[{"role":"user","content":"How do I turn off email updates?"},{"role":"assistant","content":"Open Settings, choose Notifications and switch off Email updates. Security emails will still arrive."}]}
+{"messages":[{"role":"user","content":"Can I export my data?"},{"role":"assistant","content":"Yes. Open Settings, choose Privacy, then Export data. We prepare a ZIP file and email you when it is ready."}]}
+{"messages":[{"role":"user","content":"Why was I logged out?"},{"role":"assistant","content":"For safety we sign you out after thirty days without a visit. Sign in again and tick Remember me to stay signed in."}]}
+{"messages":[{"role":"user","content":"How do I add a second user?"},{"role":"assistant","content":"Open Settings, choose Team and press Invite. Type their email address and they will get a link to join."}]}
+{"messages":[{"role":"user","content":"Is there a phone app?"},{"role":"assistant","content":"Yes, for iPhone and Android. Search for our name in the app store and sign in with the same account."}]}
+{"messages":[{"role":"user","content":"How do I change my email address?"},{"role":"assistant","content":"Open Settings, choose Account and edit Email. We send a code to the new address to confirm it."}]}
+{"messages":[{"role":"user","content":"Can I pause my plan?"},{"role":"assistant","content":"Yes. Open Settings, choose Billing, then Pause plan. You can pause for up to three months."}]}

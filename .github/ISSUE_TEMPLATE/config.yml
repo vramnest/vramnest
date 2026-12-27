@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Docs
+    url: https://vramnest.xyz/docs/
+    about: Every command, data format and export, with examples. Security problems go through SECURITY.md, not issues.

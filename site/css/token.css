@@ -1,0 +1,1 @@
+.tk{padding-top:44px}.token.big{max-width:760px}.token.big dd{font-size:22px}.tk2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:70px;border-top:1px solid var(--l);padding-top:36px}.tk2 h2{font-size:24px;margin-bottom:10px}.tk2 p{color:var(--s)}@media(max-width:900px){.tk2{grid-template-columns:minmax(0,1fr)}}

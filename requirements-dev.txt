@@ -1,0 +1,15 @@
+# Only for the Python checks in tests/ and for train/base.py. The engine itself needs none of this.
+# Versions the published results were made with (CPU build of torch).
+torch==2.16.0
+transformers==5.27.1
+peft==0.22.0
+tokenizers==0.23.3
+safetensors==0.8.0
+gguf==0.19.0
+numpy==2.5.5
+sentencepiece==0.2.3
+protobuf==7.37.1
+Jinja2==3.1.6
+pillow==13.0.0
+fonttools==4.69.1
+brotli==1.2.1

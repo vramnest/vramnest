@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory planner · Vramnest</title><meta name="description" content="How much graphics card memory an open model needs to run, to fine-tune with LoRA, or to train in full, computed from each model's own config."><link rel="canonical" href="https://vramnest.xyz/plan/">
+<meta property="og:title" content="Memory planner · Vramnest"><meta property="og:description" content="How much graphics card memory an open model needs to run, to fine-tune with LoRA, or to train in full, computed from each model's own config."><meta property="og:type" content="website"><meta property="og:url" content="https://vramnest.xyz/plan/"><meta property="og:image" content="https://vramnest.xyz/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Crect x='4' y='8' width='24' height='16' rx='3' fill='none' stroke='%23e9ebf0' stroke-width='2.2'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%236b97ff'/%3E%3C/svg%3E"><link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/plan.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Vramnest home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a>
+<nav class="links" id="links" aria-label="Main"><a href="/try/">Try it</a><a href="/plan/">Planner</a><a href="/engine/">Engine</a><a href="/docs/">Docs</a><a href="/learn/">Learn</a><a href="/proof/">Proof</a><a href="/roadmap/">Roadmap</a><a href="/token/">Token</a></nav>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a></div>
+<a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+<main id="main"><section class="head"><div class="wrap">
+  <span class="eyebrow">Planner</span>
+  <h1>Will it fit on your card?</h1>
+  <p class="sub">Pick what you want to do. Every number below comes from the model's config file on Hugging Face, with the formula shown underneath.</p>
+</div></section>
+<section class="wrap pl">
+  <form class="ctl" id="ctl">
+    <label>To do<select id="mode"><option value="run">Run it</option><option value="lora" selected>Fine-tune with LoRA</option><option value="full">Train every weight</option></select></label>
+    <label>Stored as<select id="bits"><option value="32">32-bit</option><option value="16" selected>16-bit</option><option value="8">8-bit (Q8_0)</option><option value="4">4-bit (Q4_0)</option></select></label>
+    <label id="ctxl">Context, tokens<select id="ctx"><option>2048</option><option selected>4096</option><option>8192</option><option>32768</option></select></label>
+    <label id="seql">Training piece, tokens<select id="seq"><option>256</option><option selected>512</option><option>1024</option><option>2048</option></select></label>
+    <label>Your card<select id="card"><option value="4">4 GB</option><option value="6">6 GB</option><option value="8" selected>8 GB</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="48">48 GB</option></select></label>
+  </form>
+  <div class="tbl"><table id="t"><thead><tr><th>Model</th><th class="r">Weights</th><th class="r">Model</th><th class="r" id="workh">Work space</th><th class="r">Optimizer</th><th class="r">Total</th><th>On your card</th></tr></thead><tbody></tbody></table></div>
+  <div class="how2">
+    <div><h3>Model</h3><p>Weights × bytes per weight: 4 at 32-bit, 2 at 16-bit, 34/32 at Q8_0 and 18/32 at Q4_0, which store one 16-bit scale for every 32 weights.</p></div>
+    <div><h3>Work space</h3><p>Running: the key and value cache, 2 × layers × KV heads × head size × context × 2 bytes. Training: the activations kept for the backward pass, plus the output layer for 16 rows at a time.</p></div>
+    <div><h3>Optimizer</h3><p>LoRA trains small matrices: 16 bytes per trained weight (the weight, its gradient and two AdamW moments in 32-bit). Full training: 12 bytes per weight on top of the model.</p></div>
+  </div>
+  <p class="note"><b>These are estimates</b> for a graphics card trainer. Today Vramnest's own engine runs on the processor and keeps weights in 32-bit in system memory; graphics card kernels are <a href="/roadmap/">next on the roadmap</a>. Leave around 10 % for the system and fragmentation.</p>
+  <p class="muted small" style="margin-top:14px">The same numbers from the command line: <code>vramnest plan Qwen/Qwen3-4B --mode lora --card 8</code></p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
+<div><h4>Use it</h4><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
+<div><h4>Understand it</h4><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h4>Community</h4><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
+<p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
+</div></footer>
+<script type="module" src="/js/shell.js"></script><script type="module" src="/js/plan.js"></script>
+</body></html>

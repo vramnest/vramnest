@@ -1,0 +1,25 @@
+{"title":"Library","description":"Use the Vramnest engine from your own JavaScript in Node or the browser: load, train, generate and export.","path":"/docs/library/","css":["/css/docs.css"]}
+<div class="wrap doc"><!--docnav--><article class="prose">
+<h1>Library</h1>
+<p class="sub">The engine is plain ES modules with no dependencies. The command line and the browser playground both use it.</p>
+<h2>Load, train, write</h2><pre><code>import * as heap from 'vramnest/engine/heap.js';
+import { load } from 'vramnest/cli/load.js';            // Node: files on disk or Hugging Face
+import { prepare, split } from 'vramnest/engine/data.js';
+import { Trainer } from 'vramnest/engine/train.js';
+import { generate } from 'vramnest/engine/generate.js';
+
+await heap.init({ threads: 4 });                         // SIMD kernels; skip it for plain JavaScript
+const m = await load('HuggingFaceTB/SmolLM2-135M-Instruct');
+const pieces = prepare(m.tok, [{ name: 'faq.jsonl', text }], { T: 128, template: m.chat.template, special: m.chat.special, eos: m.eos[0] });
+const { train, held } = split(pieces);
+m.model.addLora({ r: 16, alpha: 32, targets: ['q_proj', 'v_proj'] });
+const t = new Trainer(m.model, { lr: 1e-3, steps: 60, batch: 2 });
+for (let s = 0; s &lt; 60; s++) t.step(train);
+t.evaluate(held); t.restoreBest();
+const ids = generate(m.model, m.tok.encode('Hello'), { max: 40, temperature: 0, stop: m.eos });
+console.log(m.tok.decode(ids));</code></pre>
+<h2>In the browser</h2><p><code>engine/bundle.js</code> builds the same object from fetched files: <code>fromFiles({ config, tokenizer, tokenizerConfig, chatTemplate }, [weightsArrayBuffer])</code>. Serve the page with <code>Cross-Origin-Opener-Policy: same-origin</code> and <code>Cross-Origin-Embedder-Policy: require-corp</code> to get threads; without them it runs on one thread.</p>
+<h2>Modules</h2><div class="tbl"><table><thead><tr><th>File</th><th>What is in it</th></tr></thead><tbody>
+<tr><td><code>tokenizer.js</code></td><td>Byte-level BPE from <code>tokenizer.json</code>, special and added tokens</td></tr><tr><td><code>chat.js</code></td><td>Chat templates (Jinja)</td></tr><tr><td><code>config.js</code></td><td>Reads Llama, Mistral, Qwen2 and Qwen3 configs, rope scaling</td></tr><tr><td><code>model.js</code></td><td>Forward, loss and backward; LoRA; KV cache</td></tr><tr><td><code>train.js</code></td><td>AdamW, schedule, held-out loss, best weights</td></tr><tr><td><code>data.js</code></td><td>Text, pairs, chats and X archive into training pieces</td></tr><tr><td><code>generate.js</code></td><td>Sampling with temperature, top-k, top-p, repetition penalty</td></tr><tr><td><code>gguf.js</code>, <code>export.js</code></td><td>GGUF, PEFT and safetensors writers</td></tr><tr><td><code>heap.js</code>, <code>thread.js</code></td><td>WebAssembly SIMD kernels and worker threads</td></tr><tr><td><code>plan.js</code></td><td>Memory estimates</td></tr></tbody></table></div>
+<div class="next"><a href="/docs/api/">← Local API</a><a href="/docs/faq/">Troubleshooting →</a></div>
+</article></div>

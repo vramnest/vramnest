@@ -1,0 +1,14 @@
+[
+ {
+  "file": "real/ours-f16.gguf",
+  "keys_diff": [],
+  "tensors": 272,
+  "tensors_diff": []
+ },
+ {
+  "file": "real/ours-q8.gguf",
+  "keys_diff": [],
+  "tensors": 272,
+  "tensors_diff": []
+ }
+]

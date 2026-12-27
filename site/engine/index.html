@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine · Vramnest</title><meta name="description" content="How the Vramnest engine works: supported model families, the training math, WebAssembly SIMD kernels, and the export formats."><link rel="canonical" href="https://vramnest.xyz/engine/">
+<meta property="og:title" content="Engine · Vramnest"><meta property="og:description" content="How the Vramnest engine works: supported model families, the training math, WebAssembly SIMD kernels, and the export formats."><meta property="og:type" content="website"><meta property="og:url" content="https://vramnest.xyz/engine/"><meta property="og:image" content="https://vramnest.xyz/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Crect x='4' y='8' width='24' height='16' rx='3' fill='none' stroke='%23e9ebf0' stroke-width='2.2'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%236b97ff'/%3E%3C/svg%3E"><link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/engine.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Vramnest home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a>
+<nav class="links" id="links" aria-label="Main"><a href="/try/">Try it</a><a href="/plan/">Planner</a><a href="/engine/">Engine</a><a href="/docs/">Docs</a><a href="/learn/">Learn</a><a href="/proof/">Proof</a><a href="/roadmap/">Roadmap</a><a href="/token/">Token</a></nav>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a></div>
+<a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+<main id="main"><section class="head"><div class="wrap">
+  <span class="eyebrow">Engine</span>
+  <h1>One small engine, from tokens to GGUF.</h1>
+  <p class="sub">Under a thousand lines of JavaScript and a small WebAssembly kernel, with no dependencies at run time beyond a bundled Jinja reader. The same code runs in the terminal and in a browser tab.</p>
+</div></section>
+<section class="wrap eng">
+  <ol class="pipe">
+    <li><b>Tokenizer</b><span>Byte-level BPE read from tokenizer.json: pre-tokenizer rules, merges, added and special tokens. 48 / 48 texts identical to Hugging Face.</span></li>
+    <li><b>Chat template</b><span>The model's own Jinja template, rendered like Transformers, so training sees exactly what chat will.</span></li>
+    <li><b>Model</b><span>Embeddings, RMSNorm, rotary positions, grouped-query attention, SwiGLU. Hand-written backward pass, no autograd tape.</span></li>
+    <li><b>Trainer</b><span>LoRA or full, AdamW, warm-up and cosine, clipping, held-out loss, best weights kept.</span></li>
+    <li><b>Writer</b><span>KV cache, temperature, top-k, top-p, repetition penalty, stop strings.</span></li>
+    <li><b>Exports</b><span>GGUF F32, F16, Q8_0, Q4_0 · PEFT adapter · merged safetensors.</span></li>
+  </ol>
+  <div class="two-e">
+    <div><h2>Models it reads</h2><div class="tbl"><table><thead><tr><th>Family</th><th>Covers</th></tr></thead><tbody>
+      <tr><td>Llama</td><td>Llama 3.x, SmolLM2, TinyLlama; Llama 3 rope scaling, attention bias, tied embeddings, decoupled head size</td></tr>
+      <tr><td>Mistral</td><td>Mistral 7B, Mistral Nemo</td></tr><tr><td>Qwen2</td><td>Qwen2 and Qwen2.5, with query, key and value bias</td></tr><tr><td>Qwen3</td><td>Qwen3 dense models, with query and key norms</td></tr></tbody></table></div>
+      <p class="muted small">Not yet: mixture-of-experts, sliding-window attention, YaRN rope scaling, Gemma, Phi.</p></div>
+    <div><h2>Where it runs fast</h2><p>Matrix products run as WebAssembly with 128-bit SIMD, compiled from AssemblyScript. Weights sit in WebAssembly memory so the kernels read them in place, and worker threads split the rows of each product over shared memory. When writing one token at a time, threads split the weight rows instead, since reading the weights is the whole cost.</p>
+      <div class="kpi"><div><b>44×</b><span>faster matrix products than plain JavaScript, 4 threads</span></div><div><b>3.4 × 10⁻⁶</b><span>worst gradient error against PyTorch, SIMD and threads on</span></div></div></div>
+  </div>
+  <h2 style="margin-top:70px">The math, checked</h2>
+  <div class="tbl"><table><thead><tr><th>Part</th><th>Matches</th><th>How it is checked</th></tr></thead><tbody>
+    <tr><td>Loss and gradients</td><td>PyTorch autograd</td><td>Relative error per tensor, five layouts</td></tr>
+    <tr><td>LoRA</td><td>Hugging Face PEFT</td><td>Same initialisation scheme, adapter loads with identical loss</td></tr>
+    <tr><td>AdamW</td><td>torch.optim.AdamW</td><td>Same update rule with decoupled weight decay</td></tr>
+    <tr><td>Q8_0 / Q4_0</td><td>gguf-py quantizer</td><td>Byte-identical blocks</td></tr>
+    <tr><td>GGUF file</td><td>llama.cpp convert_hf_to_gguf.py</td><td>Byte-identical tensors and keys</td></tr></tbody></table></div>
+  <p style="margin-top:20px"><a href="/proof/">Every result, with the commands to repeat it</a></p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="6.5" width="29" height="19" rx="4" fill="none" stroke="#e9ebf0" stroke-width="2.4"/><rect x="11" y="11" width="10" height="10" rx="1.6" fill="#6b97ff"/><path d="M6 25.5v3M10 25.5v3M22 25.5v3M26 25.5v3" stroke="#e9ebf0" stroke-width="2.4"/></svg>Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
+<div><h4>Use it</h4><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
+<div><h4>Understand it</h4><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h4>Community</h4><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
+<p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
+</div></footer>
+<script type="module" src="/js/shell.js"></script>
+</body></html>

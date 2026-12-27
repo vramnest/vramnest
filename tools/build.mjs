@@ -1,0 +1,18 @@
+// Builds the downloads (npm package, ZIP, checksums) into site/download/, then dist/ for Cloudflare Pages:
+// the site, the engine at /lib/engine/, and the headers that allow threads in the playground.
+import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import { execSync } from 'child_process';
+const v = JSON.parse(fs.readFileSync('package.json')).version, dl = 'site/download'; fs.mkdirSync(dl, { recursive: true });
+execSync('node tools/pages.mjs', { stdio: 'inherit' });
+for (const f of fs.readdirSync(dl)) if (/^vramnest-/.test(f)) fs.rmSync(path.join(dl, f));
+execSync(`npm pack --pack-destination ${dl}`, { stdio: 'inherit', shell: true });
+const { zip } = await import('../site/js/zip.js'), list = [];
+const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : list.push(p.replace(/\\/g, '/')); } };
+for (const d of ['cli', 'engine', 'site/models/nest']) walk(d); list.push('README.md', 'LICENSE', 'package.json');
+const blob = zip(list.map(f => ({ name: `vramnest-${v}/${f}`, bytes: new Uint8Array(fs.readFileSync(f)) })));
+fs.writeFileSync(`${dl}/vramnest-${v}.zip`, Buffer.from(await blob.arrayBuffer()));
+const sums = fs.readdirSync(dl).filter(f => /^vramnest-.*\.(zip|tgz)$/.test(f)).map(f => `${crypto.createHash('sha256').update(fs.readFileSync(path.join(dl, f))).digest('hex')}  ${f}`);
+fs.writeFileSync(`${dl}/SHA256SUMS.txt`, sums.join('\n') + '\n'); console.log(sums.join('\n'));
+fs.rmSync('dist', { recursive: true, force: true }); fs.cpSync('site', 'dist', { recursive: true }); fs.cpSync('engine', 'dist/lib/engine', { recursive: true, filter: s => !/\.ts$/.test(s) });
+fs.writeFileSync('dist/_headers', `/*\n  Cross-Origin-Opener-Policy: same-origin\n  Cross-Origin-Embedder-Policy: require-corp\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/models/*\n  Cache-Control: public, max-age=86400\n/download/*\n  Cache-Control: public, max-age=3600\n`);
+let n = 0, bytes = 0; const count = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) count(p); else { n++; bytes += fs.statSync(p).size; if (fs.statSync(p).size > 25e6) console.warn('too big for Pages:', p); } } }; count('dist');
+console.log(`dist: ${n} files, ${(bytes / 1e6).toFixed(1)} MB`);

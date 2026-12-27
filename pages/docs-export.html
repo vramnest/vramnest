@@ -1,0 +1,13 @@
+{"title":"Exports","description":"Export GGUF files for llama.cpp, Ollama and LM Studio, PEFT adapters, or merged Hugging Face models from Vramnest.","path":"/docs/export/","css":["/css/docs.css"]}
+<div class="wrap doc"><!--docnav--><article class="prose">
+<h1>Exports</h1>
+<p class="sub">Three ways out, each checked against the tool that reads it.</p>
+<h2>GGUF</h2><pre><code>vramnest export &lt;model&gt; [--adapter DIR] --gguf mine.gguf --weights q8</code></pre>
+<div class="tbl"><table><thead><tr><th><code>--weights</code></th><th>Type</th><th>Bytes per weight</th></tr></thead><tbody><tr><td>f32</td><td>F32</td><td>4</td></tr><tr><td>f16 (default)</td><td>F16</td><td>2</td></tr><tr><td>q8</td><td>Q8_0</td><td>1.06</td></tr><tr><td>q4</td><td>Q4_0</td><td>0.56</td></tr></tbody></table></div>
+<p>An adapter is merged into the weights first. The file carries the tokenizer, the chat template and every key llama.cpp reads. A <code>Modelfile</code> for Ollama is written next to it.</p>
+<p>For F32, F16 and Q8_0 our files are byte-identical to what llama.cpp's own <code>convert_hf_to_gguf.py</code> writes for the same model: every tensor and every key, on SmolLM2 135M and on five test layouts. Q4_0 blocks match gguf-py's reference quantizer byte for byte.</p>
+<h2>PEFT adapter</h2><pre><code>vramnest export &lt;model&gt; --adapter my-run --peft my-adapter</code></pre><p><code>adapter_model.safetensors</code> and <code>adapter_config.json</code>, ready for Hugging Face PEFT:</p><pre><code>from peft import PeftModel
+model = PeftModel.from_pretrained(base_model, "my-adapter")</code></pre>
+<h2>Merged Hugging Face model</h2><pre><code>vramnest export &lt;model&gt; --adapter my-run --merged my-model</code></pre><p><code>model.safetensors</code> and <code>config.json</code> that Transformers loads with <code>from_pretrained</code>. Copy the tokenizer files from the base model next to them.</p>
+<div class="next"><a href="/docs/training/">← Training</a><a href="/docs/api/">Local API →</a></div>
+</article></div>

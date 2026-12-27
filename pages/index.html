@@ -1,0 +1,48 @@
+{"title":"Vramnest · Train your own AI on the card you already own","description":"Open-source engine that fine-tunes and runs open language models on your own computer, then exports files for llama.cpp, Ollama and Hugging Face.","path":"/","css":["/css/home.css"],"js":["/js/home.js"],"importmap":true}
+<section class="fit">
+  <div class="view"><canvas id="c" role="img" aria-label="3D graphics card. Each memory chip holds one gigabyte. Lit chips are what the chosen model needs."></canvas><button type="button" class="btn" id="lid" aria-pressed="true">Close the card</button><p id="tip" aria-live="polite"></p></div>
+  <div class="conf">
+    <h1>Train your own AI on the card you already own.</h1>
+    <p class="sub">Vramnest fine-tunes open models on your files, on your computer, and hands you a file that runs in llama.cpp, Ollama or Hugging Face.</p>
+    <div class="token"><dl><dt>Ticker</dt><dd data-ticker class="soon">Coming soon</dd></dl><dl><dt>Contract address</dt><dd data-ca class="soon">Coming soon</dd></dl><button type="button" class="btn" data-copy-ca disabled>Copy</button></div>
+    <div class="pick"><label for="model">Model</label><select id="model"></select></div>
+    <fieldset id="mode"><legend>To do</legend></fieldset>
+    <fieldset id="bits"><legend>Stored as <span>bits per weight</span></legend></fieldset>
+    <fieldset id="card"><legend>Your card <span>GB of memory</span></legend></fieldset>
+    <div class="res" role="status"><p id="gb"></p><p id="say"></p></div>
+    <p class="fine-note">An estimate from the model's own config. <a href="/plan/">See every part of it</a>.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap stats" id="stats">
+  <div><b>15 / 15</b><span>GGUF files byte-identical to llama.cpp's own converter</span></div>
+  <div><b>30</b><span>gradient checks against PyTorch, worst error 3.4 × 10⁻⁶</span></div>
+  <div><b>48 / 48</b><span>tokenizer outputs identical to Hugging Face tokenizers</span></div>
+  <div><b>32 / 32</b><span>chat templates rendered exactly like Transformers</span></div>
+</div><div class="wrap"><p class="muted small" style="margin-top:14px">Every number links to a test you can run yourself. <a href="/proof/">Read the proof</a>.</p></div></section>
+
+<section class="sec flow"><div class="wrap">
+  <h2>Four commands, start to finish.</h2>
+  <p class="sub">The same steps on Windows, macOS and Linux. Your files never leave the machine.</p>
+  <ol class="steps">
+    <li><span class="num">01</span><div><h3>Get a model</h3><p>Any Llama, Mistral, Qwen2 or Qwen3 model from Hugging Face. Or start with Nest, the tiny one built in.</p></div><pre><code>vramnest pull Qwen/Qwen2.5-0.5B-Instruct</code></pre></li>
+    <li><span class="num">02</span><div><h3>Teach it your text</h3><p>Chats, question and answer pairs, notes, or your X archive. LoRA by default, full training if you ask.</p></div><pre><code>vramnest train Qwen/Qwen2.5-0.5B-Instruct notes.jsonl --out my-run</code></pre></li>
+    <li><span class="num">03</span><div><h3>Ask it something</h3><p>In the terminal, or through a local API that speaks the OpenAI format, with a chat page at the root.</p></div><pre><code>vramnest serve Qwen/Qwen2.5-0.5B-Instruct --adapter my-run</code></pre></li>
+    <li><span class="num">04</span><div><h3>Take it anywhere</h3><p>A GGUF file for llama.cpp, Ollama and LM Studio, a PEFT adapter, or a merged Hugging Face model.</p></div><pre><code>vramnest export Qwen/Qwen2.5-0.5B-Instruct --adapter my-run --gguf mine.gguf --weights q8</code></pre></li>
+  </ol>
+</div></section>
+
+<section class="sec split"><div class="wrap two">
+  <div><h2>Or try it in this tab.</h2><p class="sub">Train Nest, our 2.7 million weight model, or SmolLM2 135M on your own text, watch the answers change, then take the file home. Nothing is uploaded.</p><p style="margin-top:26px"><a class="btn p" href="/try/">Open the playground</a></p></div>
+  <figure class="ba"><figcaption>“How do I reset my password?”</figcaption><div><span>Before</span><p>To reset your password on your iPhone or Android device, follow these steps: 1. Open the App Store (iOS) and tap on the “Settings” icon…</p></div><div><span>After</span><p>Open Settings, choose Account. Then Reset your password.</p></div><p class="muted small">A real run in the playground: SmolLM2 135M, 10 LoRA steps on 12 help desk answers, 111 seconds in Chrome. Same seed before and after.</p></figure>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Where it stands today.</h2>
+  <div class="state">
+    <div><span class="tag ok">Working</span><ul><li>Engine for Llama, Mistral, Qwen2, Qwen3</li><li>LoRA and full fine-tuning, training from scratch</li><li>GGUF (F32, F16, Q8_0, Q4_0), PEFT and merged exports</li><li>Command line and local OpenAI-style API</li><li>Browser playground and memory planner</li></ul></div>
+    <div><span class="tag wip">Next</span><ul><li>Graphics card kernels through WebGPU</li><li>Desktop app for Windows, macOS and Linux</li><li>Loading 4-bit models for training (QLoRA)</li></ul></div>
+    <div><span class="tag">Later</span><ul><li>Paid answers from your served model</li><li>Agent tools with memory</li><li>Benchmarks on consumer cards</li></ul></div>
+  </div>
+  <p style="margin-top:28px"><a href="/roadmap/">The full roadmap</a></p>
+</div></section>

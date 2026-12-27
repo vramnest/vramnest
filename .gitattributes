@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.safetensors binary
+*.wasm binary
+*.woff2 binary
+*.png binary
+*.gguf binary
+*.bin binary
+*.f32 binary
