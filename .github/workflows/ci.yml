@@ -13,11 +13,18 @@ jobs:
   test:
     name: Tests (${{ matrix.os }}, Node ${{ matrix.node }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: [20, 22, 24]
+        # macOS runners are scarce on free accounts: test it on the current Node only
+        exclude:
+          - os: macos-latest
+            node: 20
+          - os: macos-latest
+            node: 22
     steps:
       - uses: actions/checkout@v7
         with:
@@ -51,6 +58,7 @@ jobs:
   build:
     name: Site, kernels and package are in step with their sources
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
