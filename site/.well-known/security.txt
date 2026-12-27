@@ -1,0 +1,5 @@
+Contact: https://github.com/vramnest/vramnest/security/advisories/new
+Policy: https://github.com/vramnest/vramnest/blob/main/SECURITY.md
+Canonical: https://vramnest.fun/.well-known/security.txt
+Preferred-Languages: en
+Expires: 2027-12-31T00:00:00.000Z

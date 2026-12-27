@@ -20,6 +20,12 @@ if (fs.existsSync('tests/ollama_result.json')) { const O = J('ollama_result.json
   const text = r => r.transformers ? `${r.name}: ${r.identical ? `identical to Transformers (${r.same_characters}/${r.of} characters)` : r.same_characters === r.of ? `the whole answer identical to Transformers; 8-bit rounding then keeps it talking past the end` : `first ${r.same_characters} of ${r.of} characters identical to Transformers, then 8-bit rounding picks another word`} · “${r.ollama.slice(0, 60)}${r.ollama.length > 60 ? '…' : ''}”`
     : r.vramnest ? `${r.name}: ${r.identical ? `identical to the Vramnest engine (${r.of} characters)` : `first ${r.same_characters} characters identical to the Vramnest engine`} · “${r.ollama.trim().slice(0, 60)}…”` : `${r.name}: “${r.ollama}”`;
   out.groups.push({ title: 'Our GGUF files running in Ollama', what: `Files written by Vramnest, loaded with ollama create and run greedily in Ollama ${O.ollama} (llama.cpp inside), compared with Transformers and with the Vramnest engine.`, how: 'node tests/ollama_check.mjs', rows: O.rows.map(r => ({ pass: r.pass, text: text(r) })), summary: `${O.rows.filter(r => r.pass).length}/${O.rows.length} checks, Ollama ${O.ollama}, ${O.date}` }); }
+// Reproducible examples (node tests/examples.test.mjs --write)
+if (fs.existsSync('tests/examples_result.json')) { const X = J('examples_result.json');
+  out.groups.push({ title: 'Same inputs, same file', what: 'The two example models in examples/ trained again from the same base, text and settings, then compared byte for byte with the recorded files and cards. CI repeats this on Linux and Windows.', how: 'node tests/examples.test.mjs', rows: X.rows, summary: `${X.rows.filter(r => r.pass).length}/${X.rows.length} identical` }); }
+// Registry (tests/registry_check.mjs): the contract on Robinhood Chain mainnet
+if (fs.existsSync('tests/registry_result.json')) { const G = J('registry_result.json');
+  out.groups.push({ title: 'The model registry on Robinhood Chain', what: 'The contract tests, then mainnet itself: the deployed code, its Sourcify verification, and the first record.', how: 'node tests/registry_check.mjs', rows: G.rows, summary: `${G.rows.filter(r => r.pass).length}/${G.rows.length} checks pass` }); }
 fs.writeFileSync('site/data/proof.json', JSON.stringify(out, null, 1));
 console.log(out.groups.map(g => `${g.title}: ${g.rows.filter(r => r.pass).length}/${g.rows.length}`).join('\n'));
 await import('./pages.mjs'); // the Proof page is written from proof.json at build time

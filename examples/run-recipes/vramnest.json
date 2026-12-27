@@ -1,0 +1,19 @@
+{
+  "base": "nest",
+  "steps": 120,
+  "mode": "lora",
+  "rank": 16,
+  "lr": 0.0002,
+  "seq": 64,
+  "batch": 4,
+  "seed": 1,
+  "held_out_before": 5.483737358823419,
+  "held_out_best": 4.167706301435828,
+  "held_out_final": 4.167706301435828,
+  "best_step": 120,
+  "kept": "best",
+  "data_sha256": "0xb1812449e82e494ae13872e9bad2938470fda1ae75d4bb39087a4f0e9eaaa720",
+  "tokens": 737,
+  "pieces": 12,
+  "seconds": 70.173
+}

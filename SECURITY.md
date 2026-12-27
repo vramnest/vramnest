@@ -23,3 +23,18 @@ Useful to include: the version (`vramnest --version`), what you ran, what happen
 ## Not covered
 
 There has been no outside audit yet. Treat models you download as untrusted input, as with any tool.
+
+## The registry contract
+
+VramnestRegistry (`chain/contracts/VramnestRegistry.sol`, Robinhood Chain mainnet
+`0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8`, source verified on Sourcify) is deliberately small:
+
+- No owner, no admin, no upgrade path, no pause. Nobody, including us, can change or delete a record.
+- It holds no funds: no payable function, no receive or fallback, so sending it ether fails.
+- Anyone can record any file. A record proves that an address published a card for a file at a block; it does
+  not prove the card is true. The registry page and `vramnest verify` show who recorded a file, so you can
+  decide whom to trust.
+- Names are limited to 80 bytes and cards to 8,192 bytes; the card is stored as its SHA-256 and emitted in full in
+  the event log.
+- It has not been audited by an outside firm. The tests are in `chain/test/`, and `tests/registry_check.mjs`
+  compares the deployed code with a local build.

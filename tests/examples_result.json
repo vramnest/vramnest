@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-27",
+ "rows": [
+  {
+   "pass": true,
+   "text": "nest-recipes-q8.gguf trained again with 2 threads (made with 8): file identical (SHA-256 86a3b581dcc9d32b…), card identical"
+  },
+  {
+   "pass": true,
+   "text": "nest-lighthouse-q8.gguf trained again with 5 threads (made with 8): file identical (SHA-256 cc85e55db47de910…), card identical"
+  }
+ ]
+}

@@ -27,10 +27,26 @@
 - Fine-tune Llama, Mistral, Qwen2 and Qwen3 models with LoRA or in full, or train a small model from scratch
 - Export GGUF (F32, F16, Q8_0, Q4_0) for llama.cpp, Ollama and LM Studio, PEFT adapters, or merged Hugging Face models
 - Serve an OpenAI-style API with a chat page
+- Every export comes with a training card; record a file's fingerprint in the [model registry](https://vramnest.fun/registry/) on Robinhood Chain so anyone can check where it came from
 - Plain JavaScript with WebAssembly SIMD kernels. It runs in Node 20+ and in the browser, with no Python, CUDA or build step
 
 It ships with **Nest**, a 2.7M-weight Llama-layout model trained from scratch for this project, so every
 command works offline before you download anything.
+
+<p align="center">
+  <img src=".github/assets/train.gif" width="860" alt="The playground on vramnest.fun: Nest learns a page of recipes in the browser, the training and held-out loss fall, and the same prompt is answered before and after training">
+  <br><sub>Training Nest on a page of recipes in the browser at <a href="https://vramnest.fun/try/">vramnest.fun/try</a> (sped up, 80 steps take about a minute and a half on a laptop processor).</sub>
+</p>
+
+## Model registry
+
+`vramnest export` writes `<file>.card.json` next to every file: the base model and its SHA-256, the SHA-256 of
+the training text (never the text), the settings and the losses. `VramnestRegistry` on Robinhood Chain mainnet
+records a file's SHA-256 with its card:
+
+- Contract: [`0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8`](https://robinhoodchain.blockscout.com/address/0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8), source verified on [Sourcify](https://repo.sourcify.dev/4663/0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8) (exact match)
+- No owner, no fees, holds no funds. Not audited. Source and tests in [chain/](chain/)
+- `vramnest fingerprint mine.gguf` and `vramnest verify mine.gguf`, or check a file in the browser at https://vramnest.fun/registry/
 
 ## Install
 
@@ -88,7 +104,7 @@ See https://vramnest.fun/docs/library/ for training, generation and export from 
 `npm test` compares the engine with recorded PyTorch and Hugging Face results: 30 gradient and generation
 checks, 48 tokenizer texts, 32 chat-template renders. The deeper checks (byte-for-byte GGUF against
 llama.cpp's converter, PEFT and Transformers loading our exports, a real model end to end, our GGUF files
-running in Ollama) need Python or Ollama and are described in [tests/README.md](tests/README.md). Latest results: https://vramnest.fun/proof/
+running in Ollama, the registry contract on mainnet) need Python, Ollama or the chain folder and are described in [tests/README.md](tests/README.md). Latest results: https://vramnest.fun/proof/
 
 ## What is not done yet
 

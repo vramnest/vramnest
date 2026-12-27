@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-27",
+ "address": "0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8",
+ "rows": [
+  {
+   "pass": true,
+   "text": "12 contract tests pass on a local chain, including the engine's own encoder and reader against the contract"
+  },
+  {
+   "pass": true,
+   "text": "VramnestRegistry is deployed on Robinhood Chain mainnet (chain 4663) at 0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8, block 147718496"
+  },
+  {
+   "pass": true,
+   "text": "Sourcify: exact_match (the deployed bytecode is built from chain/contracts/VramnestRegistry.sol in this repository, metadata included)"
+  },
+  {
+   "pass": true,
+   "text": "Runtime code on chain is byte-identical to the local build (2652 bytes)"
+  },
+  {
+   "pass": true,
+   "text": "Nest (site/models/nest/model.safetensors, 0x356dd437…) is recorded in block 147718587; the card on chain hashes to the stored card hash"
+  },
+  {
+   "pass": true,
+   "text": "1 record in the registry when this was run"
+  }
+ ]
+}

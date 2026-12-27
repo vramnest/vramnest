@@ -52,6 +52,26 @@ jobs:
           node cli/vramnest.js plan Qwen/Qwen2.5-0.5B-Instruct --mode lora --bits 16 --card 8
           node cli/vramnest.js fingerprint site/models/nest/model.safetensors
 
+  examples:
+    name: Example models are reproducible (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Train both examples again and compare the GGUF files and cards byte for byte
+        run: node tests/examples.test.mjs
+
   build:
     name: Site, kernels and package are in step with their sources
     runs-on: ubuntu-latest

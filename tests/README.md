@@ -67,3 +67,12 @@ These are not in the repository because of their size or because they belong to 
     # cli/: an adapter trained by the command line
     node cli/vramnest.js train tests/real/smol tests/cli/faq.jsonl --out tests/cli/run1 --steps 30
     node cli/vramnest.js export tests/real/smol --adapter tests/cli/run1 --gguf tests/cli/tuned-q8.gguf --weights q8
+
+## Registry
+
+    cd chain && npm ci && cd ..
+    node tests/registry_check.mjs
+
+Runs the contract tests, then reads Robinhood Chain mainnet: the deployed code is byte-identical to the local
+build, Sourcify reports an exact match, and the Nest record and its card hash are there. It writes
+`tests/registry_result.json`, which the Proof page shows.
