@@ -10,6 +10,10 @@ number of threads.
 | `nest-recipes-q8.gguf` | `site/data/samples/recipes.txt` | `0x86a3b581dcc9d32bb5255128dc502a4ccdd0769e8825fbf5fd97820f639db7da` |
 | `nest-lighthouse-q8.gguf` | `site/data/samples/lighthouse.txt` | `0xcc85e55db47de9107815e591b5c6aac411dcbfe31478d5d8090376980d5b9812` |
 
+Both are recorded in the registry with these cards:
+[recipes](https://robinhoodchain.blockscout.com/tx/0xedf4a967852d292bddd84e6f6947679ae0ea309f4138c91806283228300e8039) (block 147,745,942) and
+[lighthouse](https://robinhoodchain.blockscout.com/tx/0x7798fed6ff01a475065dd1c71a9ce8a0564e521c1f29ab0883a156e1f201edd0) (block 147,745,961).
+
 ## Make them again
 
     vramnest train nest site/data/samples/recipes.txt --out run-recipes --steps 120 --seq 64 --batch 4 --rank 16 --seed 1
