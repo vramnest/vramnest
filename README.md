@@ -1,6 +1,28 @@
-# Vramnest
+<p align="center">
+  <a href="https://vramnest.fun"><img src="site/img/logo-192.png" width="96" height="96" alt="Vramnest logo"></a>
+</p>
 
-Train and run open language models on your own computer. Site, playground and docs: https://vramnest.fun
+<h1 align="center">Vramnest</h1>
+
+<p align="center">
+  Train and run open language models on your own computer.<br>
+  <a href="https://vramnest.fun"><b>vramnest.fun</b></a> ·
+  <a href="https://vramnest.fun/try/">Playground</a> ·
+  <a href="https://vramnest.fun/docs/">Docs</a> ·
+  <a href="https://vramnest.fun/proof/">Proof</a> ·
+  <a href="https://x.com/Vramnest">X</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/vramnest/vramnest/actions/workflows/ci.yml"><img src="https://github.com/vramnest/vramnest/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/vramnest/vramnest/releases/latest"><img src="https://img.shields.io/github/v/release/vramnest/vramnest?label=release&color=4f7dff" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/vramnest/vramnest?color=4f7dff" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/node-%E2%89%A520-4f7dff" alt="Node 20 or newer">
+</p>
+
+<p align="center">
+  <a href="https://vramnest.fun"><img src=".github/assets/home.png" width="860" alt="The Vramnest home page: a 3D graphics card whose memory chips light up for the model you pick, next to the memory planner"></a>
+</p>
 
 - Fine-tune Llama, Mistral, Qwen2 and Qwen3 models with LoRA or in full, or train a small model from scratch
 - Export GGUF (F32, F16, Q8_0, Q4_0) for llama.cpp, Ollama and LM Studio, PEFT adapters, or merged Hugging Face models
