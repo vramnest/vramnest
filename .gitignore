@@ -38,3 +38,4 @@ Thumbs.db
 *.log
 tests/ollama/*.gguf
 tests/ollama/*.Modelfile
+release/
