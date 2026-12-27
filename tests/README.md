@@ -2,7 +2,7 @@
 
 Every check compares Vramnest with the tool people already trust for that job. The JavaScript side runs
 anywhere with Node 20+. The Python side made the records the JavaScript side reads, and runs the
-cross-checks that need PyTorch or llama.cpp. Latest results: https://vramnest.xyz/proof/
+cross-checks that need PyTorch or llama.cpp. Latest results: https://vramnest.fun/proof/
 
 ## Runs in CI (Node only)
 

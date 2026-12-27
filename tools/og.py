@@ -36,7 +36,7 @@ for line in ['Train your own AI', 'on the card you', 'already own.']:
 d.text(s(x0, 470), 'Fine-tune open models on your computer.', font=font(28 * S, 400), fill=SUB)
 d.text(s(x0, 506), 'Export GGUF for llama.cpp and Ollama.', font=font(28 * S, 400), fill=SUB)
 d.line(s(0, 572, W, 572), fill=LINE, width=S)
-d.text(s(x0, 588), 'vramnest.xyz', font=font(24 * S, 600), fill=A)
+d.text(s(x0, 588), 'vramnest.fun', font=font(24 * S, 600), fill=A)
 d.text(s(W - 72, 588), 'Open source · MIT', font=font(24 * S, 400), fill=SUB, anchor='ra')
 im.resize((W, H), Image.LANCZOS).save('site/og.png', optimize=True)
 print('og.png written')

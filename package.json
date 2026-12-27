@@ -28,7 +28,7 @@
     "@huggingface/jinja": "^0.5.13",
     "assemblyscript": "^0.28.21"
   },
-  "homepage": "https://vramnest.xyz",
+  "homepage": "https://vramnest.fun",
   "bin": {
     "vramnest": "cli/vramnest.js"
   },

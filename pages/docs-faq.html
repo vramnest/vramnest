@@ -5,7 +5,7 @@
 <h3>“rope type … is not supported” or “unexpected weight”</h3><p>The model is not one of the four supported families, or uses a variant we do not read yet (for example YaRN rope scaling, or mixture-of-experts layers). Pick a model from the <a href="/plan/">planner</a> list.</p>
 <h3>Out of memory</h3><p>The engine keeps weights in 32-bit in system memory today, so a model needs about 4 bytes per weight plus training space. Use a smaller model, LoRA instead of <code>--full</code>, a smaller <code>--seq</code> or <code>--batch</code>. On Node, <code>node --max-old-space-size=8000</code> raises its limit.</p>
 <h3>It is slow</h3><p>It runs on the processor. Check that <code>--threads</code> is near your core count, train fewer steps on shorter pieces, or start with a smaller model. Graphics card kernels are on the <a href="/roadmap/">roadmap</a>.</p>
-<h3>The playground uses one thread</h3><p>Threads need the page to be cross-origin isolated. vramnest.xyz sends the two headers; if you host the site yourself, send them too.</p>
+<h3>The playground uses one thread</h3><p>Threads need the page to be cross-origin isolated. vramnest.fun sends the two headers; if you host the site yourself, send them too.</p>
 <h3>Ollama ignores my chat format</h3><p>The GGUF carries the model's chat template, and Ollama reads it for the templates it knows. Otherwise add a <code>TEMPLATE</code> line to the Modelfile.</p>
 <h3>Still stuck?</h3><p>Ask in the <a href="/community/">community</a>. Include the command, the model and the full error.</p>
 <div class="next"><a href="/docs/library/">← Library</a><span></span></div>

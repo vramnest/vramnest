@@ -1,6 +1,6 @@
 # Vramnest
 
-Train and run open language models on your own computer. Site, playground and docs: https://vramnest.xyz
+Train and run open language models on your own computer. Site, playground and docs: https://vramnest.fun
 
 - Fine-tune Llama, Mistral, Qwen2 and Qwen3 models with LoRA or in full, or train a small model from scratch
 - Export GGUF (F32, F16, Q8_0, Q4_0) for llama.cpp, Ollama and LM Studio, PEFT adapters, or merged Hugging Face models
@@ -12,7 +12,7 @@ command works offline before you download anything.
 
 ## Install
 
-    npm install -g https://vramnest.xyz/download/vramnest-0.1.0.tgz
+    npm install -g https://vramnest.fun/download/vramnest-0.1.0.tgz
     vramnest generate nest --prompt "Once upon a time"
 
 Or from this repository:
@@ -30,7 +30,7 @@ Or from this repository:
     vramnest serve HuggingFaceTB/SmolLM2-135M-Instruct --adapter my-run
     vramnest plan Qwen/Qwen2.5-7B-Instruct --mode lora --bits 4 --card 8
 
-`vramnest help` lists every option. Full docs: https://vramnest.xyz/docs/
+`vramnest help` lists every option. Full docs: https://vramnest.fun/docs/
 
 Training data can be `.txt`, `.md`, `.jsonl` (`{"text": ...}`, `{"prompt", "completion"}` or
 `{"messages": [...]}` with the model's own chat template) or the `tweets.js` file from an X archive.
@@ -44,7 +44,7 @@ await heap.init({ threads: 4 });
 const m = await load('nest');
 ```
 
-See https://vramnest.xyz/docs/library/ for training, generation and export from your own code.
+See https://vramnest.fun/docs/library/ for training, generation and export from your own code.
 
 ## Layout
 
@@ -55,7 +55,7 @@ See https://vramnest.xyz/docs/library/ for training, generation and export from 
 | `site/` | The website and the in-browser playground. Pages are built from `pages/` by `tools/pages.mjs` |
 | `tests/` | Checks against PyTorch, Hugging Face and llama.cpp. See [tests/README.md](tests/README.md) |
 | `train/` | The script that trained Nest. See [train/README.md](train/README.md) |
-| `tools/` | Site, proof, download and package builders |
+| `tools/` | Site, proof, download and package builders; `site-zip.mjs` packs dist/ for upload |
 
 ## Tests
 
@@ -66,7 +66,7 @@ See https://vramnest.xyz/docs/library/ for training, generation and export from 
 `npm test` compares the engine with recorded PyTorch and Hugging Face results: 30 gradient and generation
 checks, 48 tokenizer texts, 32 chat-template renders. The deeper checks (byte-for-byte GGUF against
 llama.cpp's converter, PEFT and Transformers loading our exports, a real model end to end) need Python and
-are described in [tests/README.md](tests/README.md). Latest results: https://vramnest.xyz/proof/
+are described in [tests/README.md](tests/README.md). Latest results: https://vramnest.fun/proof/
 
 ## What is not done yet
 
@@ -78,7 +78,7 @@ Said plainly, so nobody has to find out the hard way:
 - Tested on Windows. CI runs the JavaScript checks on Linux, macOS and Windows; the Python checks only run locally.
 - No outside audit.
 
-Roadmap: https://vramnest.xyz/roadmap/
+Roadmap: https://vramnest.fun/roadmap/
 
 ## Licence
 
