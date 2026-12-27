@@ -32,6 +32,7 @@ Make the environment once from the repository root (`requirements-dev.txt`), the
 | `lcpp_layouts.py` | Runs llama.cpp's `convert_hf_to_gguf.py` on the five layouts and compares every key and tensor | `real/lcpp/` |
 | `gguf_vs_llamacpp.py` | Same comparison on a real model, F16 and Q8_0 | `real/*.gguf` |
 | `real_check.py` + `real.test.js` | SmolLM2-135M-Instruct end to end: same prompt tokens, same greedy text | `real/smol/` |
+| `ollama_check.mjs` | Runs our F16, Q8_0 and Q4_0 files, the CLI-trained model and Nest in Ollama, greedy, against Transformers and the engine; writes `ollama_result.json` | Ollama running, `real/`, `cli/`, and `ollama/*.gguf` (see below) |
 | `cli_check.py` | Asks PEFT and Transformers' GGUF loader the question the CLI-trained adapter learned | `cli/run1/`, `cli/tuned-q8.gguf` |
 
 `node tools/proof.mjs` (from the root) runs the JavaScript checks and gathers all results into
@@ -58,6 +59,10 @@ These are not in the repository because of their size or because they belong to 
     # real/ours-*.gguf: Vramnest's files
     node cli/vramnest.js export tests/real/smol --gguf tests/real/ours-f16.gguf --weights f16
     node cli/vramnest.js export tests/real/smol --gguf tests/real/ours-q8.gguf  --weights q8
+
+    # ollama/: Nest and a Q4_0 file for the Ollama check
+    node cli/vramnest.js export nest --gguf tests/ollama/nest-f16.gguf --weights f16
+    node cli/vramnest.js export tests/real/smol --gguf tests/ollama/smol-q4.gguf --weights q4
 
     # cli/: an adapter trained by the command line
     node cli/vramnest.js train tests/real/smol tests/cli/faq.jsonl --out tests/cli/run1 --steps 30

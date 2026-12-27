@@ -1,5 +1,5 @@
 // Runs the JavaScript checks and gathers the Python checks' results into site/data/proof.json for the Proof page.
-// Python checks (need the .venv from requirements-dev.txt): reference.py, tokenizer_check.py, chat_check.py, export_check.py, lcpp_layouts.py, gguf_vs_llamacpp.py, cli_check.py
+// Ollama check: node tests/ollama_check.mjs (needs Ollama). Python checks (need the .venv from requirements-dev.txt): reference.py, tokenizer_check.py, chat_check.py, export_check.py, lcpp_layouts.py, gguf_vs_llamacpp.py, cli_check.py
 import { execFileSync } from 'child_process'; import fs from 'fs'; import os from 'os';
 const run = (f, env = {}) => execFileSync(process.execPath, ['--max-old-space-size=3000', f], { cwd: 'tests', env: { ...process.env, ...env }, encoding: 'utf8', maxBuffer: 1 << 24 }).split('\n').filter(l => /^(PASS|FAIL)|checks|identical|kernels/.test(l));
 const J = f => JSON.parse(fs.readFileSync('tests/' + f, 'utf8'));
@@ -15,5 +15,10 @@ const E = J('export_result.json'); out.groups.push({ title: 'Exports read back b
 console.log('real model…'); const R = run('real.test.js', { VRAMNEST_THREADS: '4' }), C = J('cli_result.json');
 out.groups.push({ title: 'A real model, end to end', what: 'SmolLM2 135M Instruct: same prompt tokens and same greedy answer as Transformers; then a LoRA adapter trained with the command line, asked the same question in PEFT and in Transformers’ GGUF loader.', how: 'python tests/real_check.py && node tests/real.test.js && python tests/cli_check.py',
   rows: [...R.filter(x => /^(PASS|FAIL)/.test(x)).map(x => ({ pass: x.startsWith('PASS'), text: x.slice(5).replace(/ · [\d.]+ tokens\/s/, '') })), ...Object.entries(C.answers).filter(([k]) => k !== 'base model').map(([k, v]) => ({ pass: v === C.expected, text: `${k}: “${v}”` }))], summary: `Before training the base model answered: “${C.answers['base model'].slice(0, 80)}…”` });
+// Ollama (tests/ollama_check.mjs, run where Ollama is installed): our GGUF files inside llama.cpp's runtime
+if (fs.existsSync('tests/ollama_result.json')) { const O = J('ollama_result.json');
+  const text = r => r.transformers ? `${r.name}: ${r.identical ? `identical to Transformers (${r.same_characters}/${r.of} characters)` : r.same_characters === r.of ? `the whole answer identical to Transformers; 8-bit rounding then keeps it talking past the end` : `first ${r.same_characters} of ${r.of} characters identical to Transformers, then 8-bit rounding picks another word`} · “${r.ollama.slice(0, 60)}${r.ollama.length > 60 ? '…' : ''}”`
+    : r.vramnest ? `${r.name}: ${r.identical ? `identical to the Vramnest engine (${r.of} characters)` : `first ${r.same_characters} characters identical to the Vramnest engine`} · “${r.ollama.trim().slice(0, 60)}…”` : `${r.name}: “${r.ollama}”`;
+  out.groups.push({ title: 'Our GGUF files running in Ollama', what: `Files written by Vramnest, loaded with ollama create and run greedily in Ollama ${O.ollama} (llama.cpp inside), compared with Transformers and with the Vramnest engine.`, how: 'node tests/ollama_check.mjs', rows: O.rows.map(r => ({ pass: r.pass, text: text(r) })), summary: `${O.rows.filter(r => r.pass).length}/${O.rows.length} checks, Ollama ${O.ollama}, ${O.date}` }); }
 fs.writeFileSync('site/data/proof.json', JSON.stringify(out, null, 1));
 console.log(out.groups.map(g => `${g.title}: ${g.rows.filter(r => r.pass).length}/${g.rows.length}`).join('\n'));

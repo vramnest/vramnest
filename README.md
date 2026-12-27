@@ -65,16 +65,16 @@ See https://vramnest.fun/docs/library/ for training, generation and export from 
 
 `npm test` compares the engine with recorded PyTorch and Hugging Face results: 30 gradient and generation
 checks, 48 tokenizer texts, 32 chat-template renders. The deeper checks (byte-for-byte GGUF against
-llama.cpp's converter, PEFT and Transformers loading our exports, a real model end to end) need Python and
-are described in [tests/README.md](tests/README.md). Latest results: https://vramnest.fun/proof/
+llama.cpp's converter, PEFT and Transformers loading our exports, a real model end to end, our GGUF files
+running in Ollama) need Python or Ollama and are described in [tests/README.md](tests/README.md). Latest results: https://vramnest.fun/proof/
 
 ## What is not done yet
 
 Said plainly, so nobody has to find out the hard way:
 
 - No GPU: training and generation run on the processor. WebGPU is on the roadmap.
-- The GGUF files match llama.cpp's own converter byte for byte, but have not yet been run inside the
-  llama.cpp or Ollama programs as part of the checks.
+- GGUF files are checked byte for byte against llama.cpp's converter and run in Ollama (F16, Q8_0, Q4_0, a
+  CLI-trained model and Nest), on Windows. LM Studio and the plain llama.cpp programs have not been run.
 - Tested on Windows. CI runs the JavaScript checks on Linux, macOS and Windows; the Python checks only run locally.
 - No outside audit.
 

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "machine": "AMD Ryzen 5 5600H with Radeon Graphics, 12 threads, 7 GB, Node v24.21.0",
  "groups": [
   {
@@ -313,6 +313,42 @@
     }
    ],
    "summary": "Before training the base model answered: “I'm here to help you with your data. I can assist with a wide range of data anal…”"
+  },
+  {
+   "title": "Our GGUF files running in Ollama",
+   "what": "Files written by Vramnest, loaded with ollama create and run greedily in Ollama 0.40.26 (llama.cpp inside), compared with Transformers and with the Vramnest engine.",
+   "how": "node tests/ollama_check.mjs",
+   "rows": [
+    {
+     "pass": true,
+     "text": "ours-f16.gguf · What is the capital of France?: identical to Transformers (31/31 characters) · “The capital of France is Paris.”"
+    },
+    {
+     "pass": true,
+     "text": "ours-f16.gguf · Write a haiku about a graphics card.: identical to Transformers (168/168 characters) · “In the heart of the screen, a graphics card shines,\nA vibran…”"
+    },
+    {
+     "pass": true,
+     "text": "ours-q8.gguf · What is the capital of France?: the whole answer identical to Transformers; 8-bit rounding then keeps it talking past the end · “The capital of France is Paris. It is a city that”"
+    },
+    {
+     "pass": true,
+     "text": "ours-q8.gguf · Write a haiku about a graphics card.: first 54 of 168 characters identical to Transformers, then 8-bit rounding picks another word · “In the heart of the screen, a graphics card shines,\nA testam…”"
+    },
+    {
+     "pass": true,
+     "text": "smol-q4.gguf (Q4_0) · What is the capital of France?: “The capital of France is Paris.”"
+    },
+    {
+     "pass": true,
+     "text": "tuned-q8.gguf (trained by vramnest train) · Where does my data go?: “Nowhere. Vramnest runs on your computer and sends nothing out.”"
+    },
+    {
+     "pass": true,
+     "text": "nest-f16.gguf · Once upon a time, there was a little dog named: identical to the Vramnest engine (91 characters) · “Spot. Spot was very hungry. He wanted to eat some food. One …”"
+    }
+   ],
+   "summary": "7/7 checks, Ollama 0.40.26, 2026-12-27"
   }
  ]
 }
