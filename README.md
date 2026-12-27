@@ -34,7 +34,7 @@ command works offline before you download anything.
 
 ## Install
 
-    npm install -g https://vramnest.fun/download/vramnest-0.1.0.tgz
+    npm install -g https://vramnest.fun/download/vramnest-0.2.0.tgz
     vramnest generate nest --prompt "Once upon a time"
 
 Or from this repository:

@@ -1,6 +1,6 @@
 {
   "name": "vramnest",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Train and run open language models on your own computer: fine-tune Llama, Mistral and Qwen models, export GGUF, serve an OpenAI-style API.",
   "scripts": {
     "site": "node tools/pages.mjs",

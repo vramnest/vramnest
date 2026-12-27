@@ -33,7 +33,7 @@ describe("engine/registry.js against VramnestRegistry", () => {
     const text = R.card({ engine: "vramnest 0.1.0", file: { name: "m.gguf", bytes: 5, format: "gguf" }, base: { id: "nest" } });
     await (await a.sendTransaction({ to: await reg.getAddress(), data: R.encodePublish(sha("file"), sha("base"), "m.gguf", text) })).wait();
     await (await b.sendTransaction({ to: await reg.getAddress(), data: R.encodePublish(sha("file"), null, "same file, second voucher", "{}") })).wait();
-    const c = R.client({ address: await reg.getAddress(), fetch });
+    const c = R.client({ address: await reg.getAddress(), fromBlock: 0, fetch });
     expect(await c.total()).to.equal(2);
     expect(await c.publisherCount(sha("file"))).to.equal(2);
     const rec = await c.record(sha("file"), a.address);

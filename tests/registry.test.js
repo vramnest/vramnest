@@ -12,4 +12,6 @@ ok('publish calldata layout', () => { assert.equal(data.slice(0, 10), '0xb0cfbfc
 ok('encodePublish refuses bad input', () => { assert.throws(() => encodePublish('0x12', parent, 'x', c)); assert.throws(() => encodePublish(file, null, 'x'.repeat(81), c)); });
 ok('explain names contract errors', () => { assert.match(explain({ data: '0x9ac89bcd' }), /already/i); assert.match(explain({ message: 'boom' }), /boom/); });
 ok('event topic', () => assert.equal(TOPIC, '0x7b5ea5f1f834af48df7d291250ae65051c3c1d3a03c8f972a2ac31e47ccd92d6'));
+import fs from 'fs';
+ok('playground card version equals package.json', () => { const v = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url))).version; assert.ok(fs.readFileSync(new URL('../site/js/try-worker.js', import.meta.url), 'utf8').includes(`const VERSION = '${v}'`)); });
 console.log(`${n}/${n} registry checks`);

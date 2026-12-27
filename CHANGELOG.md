@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0 · 2026-12-27
+
+Model registry on Robinhood Chain.
+
+**Training cards**
+- Every export (GGUF, PEFT, merged) writes `<file>.card.json` next to the file: base model and its SHA-256, the SHA-256 of the training text (never the text), settings, held-out losses
+- `vramnest train` records the data fingerprint, token count and all settings in `vramnest.json`
+
+**Command line**
+- `vramnest fingerprint <file>`: SHA-256 of a model file and of its card
+- `vramnest verify <file>`: looks the file up in the registry and compares cards
+
+**Registry**
+- VramnestRegistry on Robinhood Chain mainnet: `0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8`, source verified on Sourcify (exact match). No owner, no fees, holds no funds. Not audited.
+- Nest is the first record
+- https://vramnest.fun/registry/ checks files in the browser (nothing uploaded) and records them with your wallet
+- The playground's "GGUF + record" downloads the GGUF with its card and records it
+
 ## 0.1.0 · 2026-12-27
 
 First public release.

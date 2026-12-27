@@ -3,6 +3,7 @@
 import * as heap from '/lib/engine/heap.js'; import { fromFiles, ggufTokens } from '/lib/engine/bundle.js'; import { prepare, split } from '/lib/engine/data.js';
 import { Trainer } from '/lib/engine/train.js'; import { generate } from '/lib/engine/generate.js'; import { render } from '/lib/engine/chat.js'; import { TARGETS } from '/lib/engine/model.js';
 import { writeGguf, modelfile } from '/lib/engine/gguf.js'; import { peftAdapter, hfModel } from '/lib/engine/export.js'; import { count, readConfig } from '/lib/engine/config.js'; import { card, sha256 } from '/lib/engine/registry.js';
+const VERSION = '0.2.0'; // kept equal to package.json by tests/registry.test.js
 let files = null, buffers = null, m = null, stop = false, src = null, trained = null, adapter = null, baseHash = null, run = null;
 const post = (type, o = {}, tr) => self.postMessage({ type, ...o }, tr || []);
 async function fetchAll(base, list, label) { // [name, required] → text or ArrayBuffer, with progress for large files
@@ -54,7 +55,7 @@ async function write({ prompt, chat, max = 80, temperature = .8, seed = 7, id })
 }
 async function cardFor(name, bytes, format, weights) {
   baseHash ??= await sha256(new Uint8Array(buffers[0]));
-  return card({ engine: 'vramnest 0.1.0', file: { name, bytes, format, weights }, base: { id: src.name === 'nest' ? 'vramnest/nest' : src.name, sha256: baseHash }, data: run?.data, training: run?.training });
+  return card({ engine: `vramnest ${VERSION}`, file: { name, bytes, format, weights }, base: { id: src.name === 'nest' ? 'vramnest/nest' : src.name, sha256: baseHash }, data: run?.data, training: run?.training });
 }
 async function exportFile({ what, record }) {
   if (what !== 'peft') fold();

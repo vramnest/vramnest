@@ -24,7 +24,7 @@ model = PeftModel.from_pretrained(base_model, "my-adapter")</code></pre>
 <h2>Training card</h2><p>Every export writes a card next to the file: <code>mine.gguf.card.json</code>, or <code>adapter_model.safetensors.card.json</code> and <code>model.safetensors.card.json</code> in the export folders. It records what went into the file, so anyone can check it later:</p>
 <pre><code>{"base":{"id":"vramnest/nest","sha256":"0x356d…"},
  "data":{"pieces":12,"sha256":"0xb181…","tokens":737},
- "engine":"vramnest 0.1.0",
+ "engine":"vramnest 0.2.0",
  "file":{"bytes":2969024,"format":"gguf","name":"mine.gguf","weights":"Q8_0"},
  "schema":"vramnest.card/1",
  "training":{"batch":4,"kept":"best","loss_after":5.398,"loss_before":5.4837,"loss_best":5.398,"lr":0.0002,"mode":"lora","rank":16,"seed":1,"seq":64,"steps":6}}</code></pre>
