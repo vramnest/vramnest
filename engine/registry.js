@@ -2,7 +2,7 @@
 // JSON-RPC client for VramnestRegistry (chain/contracts/VramnestRegistry.sol). Same code in Node and in the browser.
 export const CHAIN = { id: 4663, name: 'Robinhood Chain', rpc: 'https://rpc.mainnet.chain.robinhood.com', explorer: 'https://robinhoodchain.blockscout.com', currency: 'ETH' };
 // Filled in after the mainnet deploy (chain/deployments/4663.json). Null means the registry is not live yet.
-export const REGISTRY = { address: null, fromBlock: 0 };
+export const REGISTRY = { address: '0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8', fromBlock: 147718496 };
 export const SCHEMA = 'vramnest.card/1';
 const SEL = { publish: 'b0cfbfc3', record: '3d840e29', publisherCount: '1d10f188', publishers: '534f58a8', total: '2ddbd13a', list: '50fd7367' };
 export const TOPIC = '0x7b5ea5f1f834af48df7d291250ae65051c3c1d3a03c8f972a2ac31e47ccd92d6';

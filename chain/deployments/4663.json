@@ -1,0 +1,20 @@
+{
+  "chainId": 4663,
+  "contracts": {
+    "registry": {
+      "name": "VramnestRegistry",
+      "address": "0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8",
+      "tx": "0x17165e896934cbace841c824957effc2d7298dfda9f39c35b00a0d3be6a9b8ed",
+      "block": 147718496,
+      "deployer": "0x8F247405Bf2e352C2712A325DB471B0A01433e4a",
+      "gas": "626777",
+      "verified": "exact_match"
+    }
+  },
+  "nest": {
+    "file": "0x356dd43757561a01b728a0aa6e0ca8fed55593bf022c3da174ce69fb0d2859aa",
+    "tx": "0xe826b62dfb825d558fd9f460801ea53ba767294551fa7f62f6342c9337e2e244",
+    "block": 147718587,
+    "card": "0xc3d606178218e50f46faa91acb02a2120aa5665ac633c8e87cfa9d73ca1b1ff8"
+  }
+}
