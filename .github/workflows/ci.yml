@@ -50,6 +50,7 @@ jobs:
           node cli/vramnest.js generate nest --prompt "Once upon a time" --max 24 --seed 1
           node cli/vramnest.js tokens nest "Hello there"
           node cli/vramnest.js plan Qwen/Qwen2.5-0.5B-Instruct --mode lora --bits 16 --card 8
+          node cli/vramnest.js fingerprint site/models/nest/model.safetensors
 
   build:
     name: Site, kernels and package are in step with their sources
@@ -74,3 +75,22 @@ jobs:
           git diff --exit-code -- engine/wasm
       - name: npm package contents
         run: npm pack --dry-run
+
+  chain:
+    name: Registry contract, and the engine's registry code against it
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: chain
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: chain/package-lock.json
+      - run: npm ci
+      - run: npx hardhat test

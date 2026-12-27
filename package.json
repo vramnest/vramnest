@@ -6,7 +6,7 @@
     "site": "node tools/pages.mjs",
     "serve": "node serve.js",
     "fetch-models": "node tools/fetch-models.mjs",
-    "test": "node tests/reference.test.js && node tests/tokenizer.test.js && node tests/chat.test.js",
+    "test": "node tests/reference.test.js && node tests/tokenizer.test.js && node tests/chat.test.js && node tests/registry.test.js",
     "proof": "node tools/proof.mjs",
     "build": "node tools/build.mjs",
     "kernels": "asc engine/wasm/kernels.ts -o engine/wasm/kernels.wasm -O3 --enable simd --enable threads --importMemory --sharedMemory --initialMemory 16 --maximumMemory 65536 --runtime stub --noAssert && asc engine/wasm/kernels.ts -o engine/wasm/kernels-solo.wasm -O3 --enable simd --importMemory --initialMemory 16 --runtime stub --noAssert && node tools/wasm-bytes.mjs"

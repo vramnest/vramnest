@@ -1,11 +1,11 @@
 // Playground page: talks to try-worker.js, draws the loss, keeps the before/after card.
-import { zip } from './zip.js';
+import { zip } from './zip.js'; import { sha256 } from '/lib/engine/registry.js';
 const $ = i => document.getElementById(i), W = new Worker('/js/try-worker.js', { type: 'module' });
 const S = { src: 'nest', info: null, busy: false, steps: 150, mode: 'full', curve: [], held: [], before: null, base: null, preset: null };
 const PRESETS = { nest: [['recipes', 'Recipes', 'recipes.txt', 'Pancakes.'], ['lighthouse', 'Lighthouse log', 'lighthouse.txt', 'Tuesday. Fog'], ['own', 'My own text', null, 'Once upon a time']], chat: [['support', 'Help desk answers', 'support.jsonl', 'How do I reset my password?'], ['recipes', 'Recipes', 'recipes.txt', 'Pancakes.'], ['own', 'My own text', null, 'What can you do?']] };
 const STEPS = { nest: [40, 80, 160], chat: [10, 30, 60] };
 function seg(id, list, key) { const el = $(id); el.textContent = ''; for (const [v, t] of list) { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'radio'; i.name = id; i.value = v; i.checked = S[key] == v; i.onchange = () => { S[key] = isNaN(+v) ? v : +v; eta(); }; l.append(i, t); el.append(l); } }
-function setBusy(b) { S.busy = b; $('go').disabled = b || !S.info; $('write').disabled = b || !S.info; document.querySelectorAll('.dl button').forEach(x => x.disabled = b || !S.info || (x.dataset.x === 'peft' && !S.lora)); document.querySelectorAll('.mdl input').forEach(x => x.disabled = b); }
+function setBusy(b) { S.busy = b; $('go').disabled = b || !S.info; $('write').disabled = b || !S.info; document.querySelectorAll('.dl button').forEach(x => x.disabled = b || !S.info || (x.dataset.x === 'peft' && !S.lora)); $('recgo').disabled = b || !S.info; document.querySelectorAll('.mdl input').forEach(x => x.disabled = b); }
 function load(src) {
   S.src = src; S.info = null; S.lora = false; setBusy(true); $('load').textContent = src === 'nest' ? 'Loading Nest…' : 'Downloading SmolLM2 135M from Hugging Face…'; $('out').textContent = ''; $('ba').hidden = true; S.curve = []; S.held = []; draw();
   W.postMessage({ type: 'load', source: src === 'nest' ? 'nest' : 'hf', repo: src });
@@ -34,6 +34,18 @@ $('stop').onclick = () => { W.postMessage({ type: 'stop' }); $('msg').textConten
 const chatMode = () => !!(S.info?.chat && S.src !== 'nest');
 $('ask').onsubmit = e => { e.preventDefault(); if (S.busy) return; setBusy(true); $('out').textContent = ''; W.postMessage({ type: 'write', prompt: $('pr').value || ' ', chat: chatMode(), max: chatMode() ? 120 : 100, temperature: .7, seed: (Math.random() * 1e6) | 0, id: 'ask' }); };
 document.querySelectorAll('.dl button').forEach(b => b.onclick = () => { setBusy(true); $('dlmsg').textContent = 'Writing the file…'; W.postMessage({ type: 'export', what: b.dataset.x }); });
+$('recgo').onclick = () => { setBusy(true); $('dlmsg').textContent = 'Writing the file and its card…'; W.postMessage({ type: 'export', what: 'gguf-q8', record: true }); };
+// Recording: the wallet module loads only when someone asks for it
+async function recordPanel(name, bytes, cardText) {
+  const P = $('recpanel'), fileHash = await sha256(new Uint8Array(bytes)), W8 = await import('./wallet.js'); let wallet = null, account = null;
+  P.hidden = false; P.innerHTML = `<div class="fp"><small>Fingerprint of ${name}</small>${fileHash}</div><div class="row"><button class="btn" id="rc">Connect wallet</button><button class="btn p" id="rg" disabled>Record on ${W8.NET.name}</button></div><p class="muted small" id="rm" role="status">${W8.NET.address ? 'Keep the ZIP: the record is only useful to someone who has this exact file.' : 'The registry is not on mainnet yet. Keep the ZIP; you can record it on the registry page later.'}</p>`;
+  const say = t => $('rm').innerHTML = t;
+  $('rc').onclick = async () => { const list = W8.wallets(); if (!list.length) return say('No wallet found in this browser. You can record the file later on the <a href="/registry/">registry page</a>.');
+    try { wallet = list[0].provider; account = await W8.connect(wallet); $('rc').textContent = W8.short(account); $('rg').disabled = !W8.NET.address; say('Connected.'); } catch (e) { say(e.code === 4001 ? 'You declined in the wallet.' : 'Could not connect: ' + e.message); } };
+  $('rg').onclick = async () => { $('rg').disabled = true; let parent = null; try { parent = JSON.parse(cardText).base?.sha256 || null; } catch {}
+    try { const r = await W8.record(wallet, account, { file: fileHash, parent, name, cardText }, say); const u = W8.txUrl(r.hash); say(`Recorded. ${u ? `<a href="${u}" target="_blank" rel="noopener">See the transaction</a> · ` : ''}<a href="/registry/?file=${fileHash}">Open in the registry</a>`); }
+    catch (e) { say(e.message); $('rg').disabled = false; } };
+}
 function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 const MB = b => (b / 1e6).toFixed(b < 1e7 ? 1 : 0) + ' MB';
 W.onmessage = ({ data: d }) => {
@@ -49,7 +61,7 @@ W.onmessage = ({ data: d }) => {
     if (d.id === 'before') S.before = d.text;
     if (d.id === 'after') { $('b0').textContent = (chatMode() ? '' : S.base) + S.before; $('b1').textContent = (chatMode() ? '' : S.base) + d.text; $('bainfo').textContent = `Same start, same random seed. Only the training changed.`; $('ba').hidden = false; $('out').textContent = (chatMode() ? '' : S.base) + d.text; setBusy(false); }
   }
-  else if (d.type === 'file') { const files = [{ name: d.name, bytes: new Uint8Array(d.bytes) }]; if (d.extra) files.push({ name: d.extra.name, bytes: new TextEncoder().encode(d.extra.text) }); save(zip(files), d.name.replace(/\.gguf$/, '') + '.zip'); $('dlmsg').textContent = `${d.name}: ${MB(d.bytes.byteLength)}, saved as a ZIP with its Modelfile.`; setBusy(false); }
+  else if (d.type === 'file') { const files = [{ name: d.name, bytes: new Uint8Array(d.bytes) }]; if (d.extra) files.push({ name: d.extra.name, bytes: new TextEncoder().encode(d.extra.text) }); if (d.card) files.push({ name: d.name + '.card.json', bytes: new TextEncoder().encode(d.card) }); if (d.record) recordPanel(d.name, d.bytes, d.card).catch(e => { $('dlmsg').textContent = 'Could not prepare the record: ' + e.message; }); save(zip(files), d.name.replace(/\.gguf$/, '') + '.zip'); $('dlmsg').textContent = `${d.name}: ${MB(d.bytes.byteLength)}, saved as a ZIP with its Modelfile and training card.`; setBusy(false); }
   else if (d.type === 'files') { save(zip(d.files.map(f => ({ name: `${d.folder}/${f.name}`, bytes: new Uint8Array(f.bytes) }))), d.folder + '.zip'); $('dlmsg').textContent = `${d.folder}: ${d.files.length} files, ${MB(d.files.reduce((s, f) => s + f.bytes.byteLength, 0))}.`; setBusy(false); }
   else if (d.type === 'reset') setBusy(false);
   else if (d.type === 'error') { setBusy(false); $('stop').hidden = true; const t = d.during === 'load' ? 'load' : d.during === 'export' ? 'dlmsg' : 'msg'; $(t).textContent = 'Something went wrong: ' + d.message; if (d.during === 'load') { $('go').disabled = $('write').disabled = true; } }

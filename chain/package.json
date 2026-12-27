@@ -1,0 +1,14 @@
+{
+  "name": "vramnest-chain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vramnest model registry: anyone can record the SHA-256 of a model file with its training card. No owner, holds no funds. Unaudited.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.29.2"
+  }
+}

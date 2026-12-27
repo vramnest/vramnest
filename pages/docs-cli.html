@@ -1,4 +1,4 @@
-{"title":"Command line","description":"Every Vramnest command and option: pull, train, generate, chat, eval, export, serve, plan and tokens.","path":"/docs/cli/","css":["/css/docs.css"]}
+{"title":"Command line","description":"Every Vramnest command and option: pull, train, generate, chat, eval, export, serve, plan, tokens, fingerprint and verify.","path":"/docs/cli/","css":["/css/docs.css"]}
 <div class="wrap doc"><!--docnav--><article class="prose">
 <h1>Command line</h1>
 <p class="sub"><code>vramnest &lt;command&gt; &lt;model&gt; [options]</code>. A model is <code>nest</code>, a folder that holds <code>config.json</code>, or a Hugging Face name such as <code>Qwen/Qwen2.5-0.5B-Instruct</code>.</p>
@@ -25,6 +25,8 @@ vramnest export &lt;model&gt; [--adapter DIR] --merged DIR</code></pre><p>See <a
 vramnest serve &lt;model&gt; --host 0.0.0.0 --api-key KEY</code></pre><p>A chat page at <code>/</code> and an OpenAI-style API at <code>/v1</code>. Listening beyond your own computer needs an API key. See <a href="/docs/api/">Local API</a>.</p>
 <h2>plan</h2><pre><code>vramnest plan &lt;model&gt; [--mode run|lora|full] [--bits 4|8|16|32] [--card GB]</code></pre><p>Memory estimate from the config only: it downloads one small file, not the weights.</p>
 <h2>tokens</h2><pre><code>vramnest tokens &lt;model&gt; "Hello there"</code></pre><p>Shows each token and its id.</p>
+<h2>fingerprint</h2><pre><code>vramnest fingerprint mine.gguf</code></pre><p>Prints the SHA-256 of the file and of the training card next to it (<code>mine.gguf.card.json</code>), and the link to record them in the <a href="/registry/">model registry</a>. Nothing leaves your computer.</p>
+<h2>verify</h2><pre><code>vramnest verify mine.gguf</code></pre><p>Looks the file's SHA-256 up in the registry on Robinhood Chain and prints who recorded it, in which block, and whether their card is the same as yours. It reads the public RPC; it never sends the file. Exit code 3 means nobody recorded it.</p>
 <h2>Every command</h2><p><code>--threads N</code> sets how many processor threads the engine uses. The default is one less than your cores.</p>
 <div class="next"><a href="/docs/">← Get started</a><a href="/docs/data/">Your data →</a></div>
 </article></div>

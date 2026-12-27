@@ -41,6 +41,8 @@
         <button class="btn" data-x="gguf-q8" disabled>GGUF · Q8_0</button><button class="btn" data-x="gguf-f16" disabled>GGUF · F16</button><button class="btn" data-x="peft" disabled>PEFT adapter</button><button class="btn" data-x="merged" disabled>Hugging Face model</button>
       </div>
       <p class="muted small" id="dlmsg">GGUF opens in llama.cpp, Ollama and LM Studio. Each download is made here, from the weights in this tab.</p>
+      <div class="recbox" id="recbox"><div><b>Record it</b><p class="muted small">Download the GGUF with its training card and record its fingerprint on Robinhood Chain, so anyone with the same file can check where it came from. <a href="/registry/">How the registry works</a></p></div><button class="btn" id="recgo" disabled>GGUF + record</button></div>
+      <div id="recpanel" hidden></div>
       <details class="how"><summary>Run the GGUF in Ollama</summary><pre><code>ollama create my-nest -f Modelfile
 ollama run my-nest "Once upon a time"</code></pre><p class="muted small">The GGUF download comes as a ZIP with the Modelfile next to it.</p></details>
     </div>

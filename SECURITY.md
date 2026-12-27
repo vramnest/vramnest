@@ -11,7 +11,9 @@ Useful to include: the version (`vramnest --version`), what you ran, what happen
 ## What Vramnest does and does not do
 
 - It never sends your data, prompts or models anywhere. The only network calls are the ones you ask for:
-  `vramnest pull` and the playground's model download, both from Hugging Face.
+  `vramnest pull` and the playground's model download, both from Hugging Face, and `vramnest verify` and the
+  registry page, which read the public Robinhood Chain RPC. Recording a file in the registry is a transaction
+  your own wallet signs; it carries the file's SHA-256 and its training card, never the training text.
 - `vramnest serve` listens on 127.0.0.1 by default. It refuses to listen on any other address unless you
   also give `--api-key`, and then every request must carry that key.
 - Model files are read as safetensors and JSON only. Vramnest never loads pickle (`.bin`, `.pt`) files,

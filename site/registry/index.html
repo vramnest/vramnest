@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model registry · Vramnest</title><meta name="description" content="Check where a model file came from. Vramnest records the SHA-256 of model files with their training cards on Robinhood Chain: no owner, no fees, nothing to edit or delete."><link rel="canonical" href="https://vramnest.fun/registry/">
+<meta property="og:title" content="Model registry · Vramnest"><meta property="og:description" content="Check where a model file came from. Vramnest records the SHA-256 of model files with their training cards on Robinhood Chain: no owner, no fees, nothing to edit or delete."><meta property="og:type" content="website"><meta property="og:url" content="https://vramnest.fun/registry/"><meta property="og:image" content="https://vramnest.fun/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121316">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vramnest.fun/#org","name":"Vramnest","url":"https://vramnest.fun/","logo":"https://vramnest.fun/img/logo-512.png","sameAs":["https://x.com/Vramnest","https://github.com/vramnest/vramnest"]},{"@type":"WebSite","@id":"https://vramnest.fun/#site","name":"Vramnest","url":"https://vramnest.fun/","publisher":{"@id":"https://vramnest.fun/#org"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://vramnest.fun/registry/#page","url":"https://vramnest.fun/registry/","name":"Model registry · Vramnest","description":"Check where a model file came from. Vramnest records the SHA-256 of model files with their training cards on Robinhood Chain: no owner, no fees, nothing to edit or delete.","isPartOf":{"@id":"https://vramnest.fun/#site"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vramnest","item":"https://vramnest.fun/"},{"@type":"ListItem","position":2,"name":"Model registry","item":"https://vramnest.fun/registry/"}]}}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#121316"><link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/registry.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Vramnest home"><img src="/img/logo-64.png" srcset="/img/logo-96.png 2x" width="38" height="38" alt="">Vramnest</a>
+<nav class="links" id="links" aria-label="Main"><a href="/try/">Try it</a><a href="/plan/">Planner</a><a href="/engine/">Engine</a><a href="/docs/">Docs</a><a href="/learn/">Learn</a><a href="/proof/">Proof</a><a href="/registry/">Registry</a><a href="/roadmap/">Roadmap</a><a href="/token/">Token</a></nav>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a></div>
+<a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+<main id="main"><section class="head"><div class="wrap">
+  <span class="eyebrow">Registry · Robinhood Chain</span>
+  <h1>Which model is this?</h1>
+  <p class="sub">Every file Vramnest writes comes with a training card: the base model, a fingerprint of the training text, the settings and the losses. Record the file and its card on Robinhood Chain, and anyone holding the same file can check it later.</p>
+  <p class="state" id="state" role="status"></p>
+</div></section>
+
+<section class="wrap reg">
+  <div class="pane" id="check">
+    <h2>Check a file</h2>
+    <p class="muted">Drop a GGUF, an adapter or a model file. Its SHA-256 is computed in this tab; the file is never uploaded.</p>
+    <label class="drop" id="cdrop"><input type="file" id="cfile"><span><b>Choose a file</b> or drop it here</span></label>
+    <form class="hash" id="hform"><label for="hash" class="lbl">Or paste a fingerprint</label><div class="f"><input id="hash" placeholder="0x… (64 hex digits)" autocomplete="off" spellcheck="false"><button class="btn">Look up</button></div></form>
+    <div id="cout" aria-live="polite"></div>
+  </div>
+
+  <div class="pane" id="rec">
+    <h2>Record a file</h2>
+    <p class="muted">Pick the file and the <code>.card.json</code> written next to it by <code>vramnest export</code>. Your wallet signs one transaction; a record costs a fraction of a cent in gas on Robinhood Chain.</p>
+    <label class="drop" id="rdrop"><input type="file" id="rfile"><span><b>Model file</b></span></label>
+    <label class="drop small" id="kdrop"><input type="file" id="rcard" accept=".json,application/json"><span><b>Training card</b> (.card.json)</span></label>
+    <div id="rinfo"></div>
+    <div class="row"><button class="btn" id="conn" type="button">Connect wallet</button><button class="btn p" id="go" type="button" disabled>Record it</button></div>
+    <p class="muted small" id="rmsg" role="status"></p>
+  </div>
+</section>
+
+<section class="wrap" style="margin-top:64px">
+  <div class="lat"><h2>Latest records</h2><p class="muted small" id="lmeta"></p></div>
+  <div class="tbl"><table><thead><tr><th>File</th><th>Made from</th><th>Training</th><th>Recorded by</th><th class="r">Block</th></tr></thead><tbody id="latest"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
+</section>
+
+<section class="wrap know">
+  <div><h3>What a record proves</h3><p>That this exact file existed by the time of its block, and that the address which recorded it stood behind this card. Nobody can change or remove it afterwards, not even us.</p></div>
+  <div><h3>What it does not prove</h3><p>That the card is true. Anyone can write a card. A record lets you hold someone to it: train again from the same base, text and settings, and compare.</p></div>
+  <div><h3>What stays private</h3><p>Your training text. The card holds only its SHA-256, which says nothing about the words. Keep the text if you want to prove it later.</p></div>
+  <div><h3>The contract</h3><p id="cinfo">VramnestRegistry has no owner, no admin and no fees, holds no funds and cannot receive any. One record per file and wallet, so several people can vouch for the same file. Not audited.</p></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="/"><img src="/img/logo-64.png" srcset="/img/logo-96.png 2x" width="38" height="38" alt="">Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
+<div><h2>Use it</h2><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
+<div><h2>Understand it</h2><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/registry/">Model registry</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h2>Community</h2><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
+<p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
+</div></footer>
+<script type="module" src="/js/shell.js"></script><script type="module" src="/js/registry.js"></script>
+</body></html>
