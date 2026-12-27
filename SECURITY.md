@@ -2,8 +2,9 @@
 
 ## Reporting a problem
 
-Please report security problems privately through GitHub: open the repository's **Security** tab and choose
-**Report a vulnerability**. Do not open a public issue for them. You will get an answer within a few days.
+Please report security problems privately through GitHub: https://github.com/vramnest/vramnest/security/advisories/new
+(the repository's **Security** tab, then
+**Report a vulnerability**). Do not open a public issue for them. You will get an answer within a few days.
 
 Useful to include: the version (`vramnest --version`), what you ran, what happened, and what you expected.
 

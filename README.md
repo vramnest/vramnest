@@ -17,7 +17,7 @@ command works offline before you download anything.
 
 Or from this repository:
 
-    git clone <this repository> vramnest && cd vramnest
+    git clone https://github.com/vramnest/vramnest && cd vramnest
     npm install
     node cli/vramnest.js generate nest --prompt "Once upon a time"
 

@@ -44,9 +44,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/vramnest.git"
+    "url": "git+https://github.com/vramnest/vramnest.git"
   },
   "bugs": {
-    "url": "https://github.com/OWNER/vramnest/issues"
+    "url": "https://github.com/vramnest/vramnest/issues"
   }
 }
