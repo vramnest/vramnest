@@ -34,6 +34,7 @@ Make the environment once from the repository root (`requirements-dev.txt`), the
 | `real_check.py` + `real.test.js` | SmolLM2-135M-Instruct end to end: same prompt tokens, same greedy text | `real/smol/` |
 | `ollama_check.mjs` | Runs our F16, Q8_0 and Q4_0 files, the CLI-trained model and Nest in Ollama, greedy, against Transformers and the engine; writes `ollama_result.json` | Ollama running, `real/`, `cli/`, and `ollama/*.gguf` (see below) |
 | `llamacpp_check.mjs` | Runs the same files and the two example models in `llama-completion` from an official llama.cpp release, greedy, against Transformers and the engine; writes `llamacpp_result.json` | `LLAMA_CPP_BIN` set to the release folder, `real/` and `ollama/*.gguf` |
+| `lmstudio_check.mjs` | Imports the same files and the two example models into LM Studio, runs them greedily through its local server on the processor, against Transformers and the engine, then removes them; writes `lmstudio_result.json` | LM Studio installed and opened once, `lms server start`, `real/` and `ollama/*.gguf` |
 | `cli_check.py` | Asks PEFT and Transformers' GGUF loader the question the CLI-trained adapter learned | `cli/run1/`, `cli/tuned-q8.gguf` |
 
 `node tools/proof.mjs` (from the root) runs the JavaScript checks and gathers all results into

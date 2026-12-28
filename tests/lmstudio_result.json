@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-28",
+ "lmstudio": "0.4.32+3",
+ "runtime": "llama.cpp-win-x86_64-avx2@2.89.0",
+ "cli": "8099d2a",
+ "machine": "AMD Ryzen 5 5600H with Radeon Graphics, win32",
+ "rows": [
+  {
+   "name": "ours-f16.gguf · What is the capital of France?",
+   "pass": true,
+   "transformers": "The capital of France is Paris.",
+   "lmstudio": "The capital of France is Paris.",
+   "identical": true,
+   "same_characters": 31,
+   "of": 31
+  },
+  {
+   "name": "ours-f16.gguf · Write a haiku about a graphics card.",
+   "pass": true,
+   "transformers": "In the heart of the screen, a graphics card shines,\nA vibrant tapestry of colors, a kaleidoscope of light,\nA testament to the power of technology, a marvel of the human",
+   "lmstudio": "In the heart of the screen, a graphics card shines,\nA vibrant tapestry of colors, a kaleidoscope of light,\nA testament to the power of technology, a marvel of the human spirit.",
+   "identical": true,
+   "same_characters": 168,
+   "of": 168
+  },
+  {
+   "name": "ours-q8.gguf · What is the capital of France?",
+   "pass": true,
+   "transformers": "The capital of France is Paris.",
+   "lmstudio": "The capital of France is Paris.",
+   "identical": true,
+   "same_characters": 31,
+   "of": 31
+  },
+  {
+   "name": "ours-q8.gguf · Write a haiku about a graphics card.",
+   "pass": true,
+   "transformers": "In the heart of the screen, a graphics card shines,\nA vibrant tapestry of colors, a kaleidoscope of light,\nA testament to the power of technology, a marvel of the human",
+   "lmstudio": "In the heart of the screen, a graphics card shines,\nA testament to the power of technology,\nA bridge between the worlds, a marvel of design,\nA testament to the ingenuity of the human heart.",
+   "identical": false,
+   "same_characters": 54,
+   "of": 168
+  },
+  {
+   "name": "smol-q4.gguf (Q4_0) · What is the capital of France?",
+   "pass": true,
+   "lmstudio": "The capital of France is Paris.",
+   "note": "Q4_0 rounds the weights, so only the answer is checked"
+  },
+  {
+   "name": "nest-f16.gguf · Once upon a time, there was a little dog named",
+   "pass": true,
+   "vramnest": " Spot. Spot was very hungry. He wanted to eat some food. One day, Spot saw a big, red apple",
+   "lmstudio": " Spot. Spot was very hungry. He wanted to eat some food. One day, Spot saw a big, red apple",
+   "identical": true,
+   "same_characters": 91,
+   "of": 91
+  },
+  {
+   "name": "examples/nest-recipes-q8.gguf (Q8_0) · Butter biscuits. Rub the",
+   "pass": true,
+   "vramnest": " water and the water and the water. Rub the water and the water and the water. Sub the water and the water and the water. Sub",
+   "lmstudio": " water and the water and the water. Rub the water and the water and the water. Sub the water and the water and the water. Sub",
+   "identical": true,
+   "same_characters": 125,
+   "of": 125
+  },
+  {
+   "name": "examples/nest-lighthouse-q8.gguf (Q8_0) · Monday. Wind from the",
+   "pass": true,
+   "vramnest": " window, the sun and the sun. I saw the sun and the sun. I saw the sun and the sun. I saw the sun and the sun.",
+   "lmstudio": " window, the sun and the sun. I saw the sun and the sun. I saw the sun and the sun. I saw the sun and the sun.",
+   "identical": true,
+   "same_characters": 110,
+   "of": 110
+  }
+ ]
+}

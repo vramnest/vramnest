@@ -391,6 +391,46 @@
    "summary": "8/8 checks, llama.cpp b13759 (fb64e154a), 2026-12-28"
   },
   {
+   "title": "Our GGUF files in LM Studio",
+   "what": "The same files imported with lms import and run greedily through LM Studio 0.4.32+3's own local server (its llama.cpp engine 2.89.0 on the processor), compared with Transformers and with the Vramnest engine. The two example models from the registry are included.",
+   "how": "lms server start, then node tests/lmstudio_check.mjs",
+   "rows": [
+    {
+     "pass": true,
+     "text": "ours-f16.gguf · What is the capital of France?: identical to Transformers (31/31 characters) · “The capital of France is Paris.”"
+    },
+    {
+     "pass": true,
+     "text": "ours-f16.gguf · Write a haiku about a graphics card.: identical to Transformers (168/168 characters) · “In the heart of the screen, a graphics card shines,\nA vibran…”"
+    },
+    {
+     "pass": true,
+     "text": "ours-q8.gguf · What is the capital of France?: identical to Transformers (31/31 characters) · “The capital of France is Paris.”"
+    },
+    {
+     "pass": true,
+     "text": "ours-q8.gguf · Write a haiku about a graphics card.: first 54 of 168 characters identical to Transformers, then 8-bit rounding picks another word · “In the heart of the screen, a graphics card shines,\nA testam…”"
+    },
+    {
+     "pass": true,
+     "text": "smol-q4.gguf (Q4_0) · What is the capital of France?: “The capital of France is Paris.”"
+    },
+    {
+     "pass": true,
+     "text": "nest-f16.gguf · Once upon a time, there was a little dog named: identical to the Vramnest engine (91 characters) · “Spot. Spot was very hungry. He wanted to eat some food. One …”"
+    },
+    {
+     "pass": true,
+     "text": "examples/nest-recipes-q8.gguf (Q8_0) · Butter biscuits. Rub the: identical to the Vramnest engine (125 characters) · “water and the water and the water. Rub the water and the wat…”"
+    },
+    {
+     "pass": true,
+     "text": "examples/nest-lighthouse-q8.gguf (Q8_0) · Monday. Wind from the: identical to the Vramnest engine (110 characters) · “window, the sun and the sun. I saw the sun and the sun. I sa…”"
+    }
+   ],
+   "summary": "8/8 checks, LM Studio 0.4.32+3, 2026-12-28"
+  },
+  {
    "title": "Same inputs, same file",
    "what": "The two example models in examples/ trained again from the same base, text and settings, then compared byte for byte with the recorded files and cards. CI repeats this on Linux and Windows.",
    "how": "node tests/examples.test.mjs",
