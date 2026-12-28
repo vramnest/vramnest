@@ -1,0 +1,39 @@
+{
+ "read": "2026-12-28",
+ "wei": "0x0",
+ "records": [
+  {
+   "file": "0x356dd43757561a01b728a0aa6e0ca8fed55593bf022c3da174ce69fb0d2859aa",
+   "publisher": "0x8f247405bf2e352c2712a325db471b0a01433e4a",
+   "parent": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "index": 0,
+   "card": "0xc3d606178218e50f46faa91acb02a2120aa5665ac633c8e87cfa9d73ca1b1ff8",
+   "name": "Nest · vramnest/nest model.safetensors",
+   "cardText": "{\"base\":{\"id\":\"none: trained from scratch\"},\"data\":{\"sha256\":\"0x12671828a2863708fc2d0cd56dce84a2c3cdc9c22253a93b36066f539b63385a\",\"source\":\"TinyStories validation files (CDLA-Sharing-1.0)\",\"tokens\":15882240},\"engine\":\"vramnest 0.1.0 (trained with train/base.py, PyTorch)\",\"file\":{\"bytes\":5329936,\"format\":\"safetensors\",\"name\":\"model.safetensors\",\"weights\":\"F32\"},\"note\":\"Nest, the 2,662,464-weight model built into Vramnest. https://vramnest.fun\",\"schema\":\"vramnest.card/1\",\"training\":{\"batch\":16,\"loss_after\":2.193,\"loss_before\":7.0288,\"lr\":0.003,\"mode\":\"full\",\"seed\":7,\"seq\":192,\"steps\":5170}}",
+   "block": 147718587,
+   "tx": "0xe826b62dfb825d558fd9f460801ea53ba767294551fa7f62f6342c9337e2e244"
+  },
+  {
+   "file": "0x86a3b581dcc9d32bb5255128dc502a4ccdd0769e8825fbf5fd97820f639db7da",
+   "publisher": "0x8f247405bf2e352c2712a325db471b0a01433e4a",
+   "parent": "0x356dd43757561a01b728a0aa6e0ca8fed55593bf022c3da174ce69fb0d2859aa",
+   "index": 1,
+   "card": "0x2493add02bba253aea3e4871a8eb11c27c3dcdab62e21560298d7a2a1f4c6197",
+   "name": "Example · nest-recipes-q8.gguf",
+   "cardText": "{\"base\":{\"id\":\"vramnest/nest\",\"sha256\":\"0x356dd43757561a01b728a0aa6e0ca8fed55593bf022c3da174ce69fb0d2859aa\"},\"data\":{\"pieces\":12,\"sha256\":\"0xb1812449e82e494ae13872e9bad2938470fda1ae75d4bb39087a4f0e9eaaa720\",\"tokens\":737},\"engine\":\"vramnest 0.2.0\",\"file\":{\"bytes\":2969024,\"format\":\"gguf\",\"name\":\"nest-recipes-q8.gguf\",\"weights\":\"Q8_0\"},\"schema\":\"vramnest.card/1\",\"training\":{\"batch\":4,\"kept\":\"best\",\"loss_after\":4.1677,\"loss_before\":5.4837,\"loss_best\":4.1677,\"lr\":0.0002,\"mode\":\"lora\",\"rank\":16,\"seed\":1,\"seq\":64,\"steps\":120}}",
+   "block": 147745942,
+   "tx": "0xedf4a967852d292bddd84e6f6947679ae0ea309f4138c91806283228300e8039"
+  },
+  {
+   "file": "0xcc85e55db47de9107815e591b5c6aac411dcbfe31478d5d8090376980d5b9812",
+   "publisher": "0x8f247405bf2e352c2712a325db471b0a01433e4a",
+   "parent": "0x356dd43757561a01b728a0aa6e0ca8fed55593bf022c3da174ce69fb0d2859aa",
+   "index": 2,
+   "card": "0x20a303946443dde942408ef8a6f14552ca940ee6be3ee68aeba9730e161da9d0",
+   "name": "Example · nest-lighthouse-q8.gguf",
+   "cardText": "{\"base\":{\"id\":\"vramnest/nest\",\"sha256\":\"0x356dd43757561a01b728a0aa6e0ca8fed55593bf022c3da174ce69fb0d2859aa\"},\"data\":{\"pieces\":7,\"sha256\":\"0x71cd70f304458508eb8eff44c85a9c2318fbaa2a419d7a4e57dd23e6e9b254e8\",\"tokens\":440},\"engine\":\"vramnest 0.2.0\",\"file\":{\"bytes\":2969056,\"format\":\"gguf\",\"name\":\"nest-lighthouse-q8.gguf\",\"weights\":\"Q8_0\"},\"schema\":\"vramnest.card/1\",\"training\":{\"batch\":4,\"kept\":\"best\",\"loss_after\":4.7757,\"loss_before\":5.5255,\"loss_best\":4.7757,\"lr\":0.0002,\"mode\":\"lora\",\"rank\":16,\"seed\":1,\"seq\":64,\"steps\":120}}",
+   "block": 147745961,
+   "tx": "0x7798fed6ff01a475065dd1c71a9ce8a0564e521c1f29ab0883a156e1f201edd0"
+  }
+ ]
+}

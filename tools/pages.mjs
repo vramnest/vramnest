@@ -49,16 +49,20 @@ ${ICONS}<link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2
 </body></html>
 `;
 }
+// Proof groups by anchor, so other pages can point at the exact check: <!--proof:model-against-pytorch--> or <!--proof:...|Label--> becomes a link with its score.
+const slug = t => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const PROOF = new Map(JSON.parse(fs.readFileSync(path.join(out, 'data', 'proof.json'), 'utf8')).groups.map(g => [slug(g.title), g]));
+const score = (s, label) => { const g = PROOF.get(s); if (!g) throw new Error('no proof group: ' + s); return `<a href="/proof/#${s}">${label ? label + ': ' : ''}${g.rows.filter(r => r.pass).length} of ${g.rows.length} checks pass</a>`; };
 let n = 0;
 for (const f of fs.readdirSync(src).filter(f => f.endsWith('.html')).sort()) {
-  const text = fs.readFileSync(path.join(src, f), 'utf8'), nl = text.indexOf('\n'), meta = JSON.parse(text.slice(0, nl)); let body = text.slice(nl + 1);
+  const text = fs.readFileSync(path.join(src, f), 'utf8'), nl = text.indexOf('\n'), meta = JSON.parse(text.slice(0, nl)); let body = text.slice(nl + 1).replace(/<!--proof:([a-z0-9-]+)(?:\|([^>|]+))?-->/g, (_, s, l) => score(s, l));
   if (body.includes('<!--changelog-->')) { const { html, versions } = changelog(fs.readFileSync('CHANGELOG.md', 'utf8'));
     body = body.replace('<!--changelog-->', html).replace('<!--releases-->', versions.map(v => `<a href="#v${v}">${v}</a>`).join('')); }
   if (body.includes('<!--docnav-->')) { const D = [['/docs/', 'Get started'], ['/docs/cli/', 'Command line'], ['/docs/data/', 'Your data'], ['/docs/training/', 'Training'], ['/docs/export/', 'Exports'], ['/docs/api/', 'Local API'], ['/docs/library/', 'Library'], ['/docs/faq/', 'Troubleshooting']];
     body = body.replace('<!--docnav-->', `<nav class="dnav" aria-label="Docs"><p class="muted small">Docs</p>${D.map(([h, t]) => `<a href="${h}"${h === meta.path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`); }
   if (body.includes('<div id="groups"></div>')) { const P = JSON.parse(fs.readFileSync(path.join(out, 'data', 'proof.json'), 'utf8')), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     body = body.replace('<p class="muted small" id="meta"></p>', `<p class="muted small" id="meta">Last run ${esc(P.date)} on ${esc(P.machine)}.</p>`).replace('<div id="groups"></div>', '<div id="groups">' + P.groups.map(g => { const ok = g.rows.filter(r => r.pass).length;
-      return `<section class="grp"><header><div><h2>${esc(g.title)}</h2><p>${esc(g.what)}</p></div><span class="score${ok < g.rows.length ? ' bad' : ''}">${ok} / ${g.rows.length}</span></header>\n  <ul>${g.rows.map(r => `<li><b class="${r.pass ? 'pass' : 'fail'}">${r.pass ? 'PASS' : 'FAIL'}</b><span>${esc(r.text)}</span></li>`).join('')}</ul>${g.summary ? `<p class="sum">${esc(g.summary)}</p>` : ''}<div class="cmd run"><code>${esc(g.how)}</code></div></section>`; }).join('\n') + '</div>'); }
+      return `<section class="grp" id="${slug(g.title)}"><header><div><h2>${esc(g.title)}</h2><p>${esc(g.what)}</p></div><span class="score${ok < g.rows.length ? ' bad' : ''}">${ok} / ${g.rows.length}</span></header>\n  <ul>${g.rows.map(r => `<li><b class="${r.pass ? 'pass' : 'fail'}">${r.pass ? 'PASS' : 'FAIL'}</b><span>${esc(r.text)}</span></li>`).join('')}</ul>${g.summary ? `<p class="sum">${esc(g.summary)}</p>` : ''}<div class="cmd run"><code>${esc(g.how)}</code></div></section>`; }).join('\n') + '</div>'); }
   const dest = meta.path === '/404' ? path.join(out, '404.html') : path.join(out, meta.path, 'index.html');
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, page(meta, body)); n++;
 }

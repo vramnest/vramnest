@@ -65,7 +65,7 @@ $('conn').onclick = async () => { const list = wallets(); if (!list.length) { $(
 $('go').onclick = async () => { $('go').disabled = true;
   try { let parent = null; try { const c = JSON.parse(S.card); if (/^0x[0-9a-f]{64}$/.test(c.base?.sha256 || '') && c.base.sha256 !== S.fileHash) parent = c.base.sha256; } catch {}
     const r = await record(S.wallet, S.account, { file: S.fileHash, parent, name: S.file.name.slice(0, 80), cardText: S.card }, t => $('rmsg').textContent = t);
-    $('rmsg').innerHTML = `Recorded${r.block ? ' in block ' + r.block.toLocaleString('en') : ''}. ${link(txUrl(r.hash), 'See the transaction')}.`; latest(); lookup(S.fileHash, S.cardHash);
+    $('rmsg').innerHTML = `Recorded${r.block ? ' in block ' + r.block.toLocaleString('en') : ''}. ${link(txUrl(r.hash), 'See the transaction')}.`; latest(); dispatchEvent(new Event('recorded')); lookup(S.fileHash, S.cardHash);
   } catch (e) { $('rmsg').textContent = e.message; } finally { ready(); } };
 // drag and drop highlight
 for (const d of document.querySelectorAll('.drop')) { d.addEventListener('dragover', () => d.classList.add('over')); for (const ev of ['dragleave', 'drop']) d.addEventListener(ev, () => d.classList.remove('over')); }

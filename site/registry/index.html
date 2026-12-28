@@ -36,6 +36,14 @@
   </div>
 </section>
 
+<section class="wrap" id="board" aria-labelledby="bh">
+  <div class="lat"><h2 id="bh">Every record is a chip on the board.</h2></div>
+  <p class="sub">A line joins a model to the one it was trained from. Pick a chip to look the file up.</p>
+  <div class="pcb" id="pcb" tabindex="0" role="region" aria-label="Recorded models and what they were made from"><p class="muted">Reading Robinhood Chain…</p></div>
+  <p class="muted small" id="bsay" role="status"></p>
+  <dl class="held" id="held"><div><dt>Models on the board</dt><dd data-b="files">·</dd></div><div><dt>Recorded by us</dt><dd data-b="ours">·</dd></div><div><dt>Fee for a record</dt><dd>None, only gas</dd></div><div><dt>Held by the contract</dt><dd data-b="eth">·</dd></div></dl>
+</section>
+
 <section class="wrap" style="margin-top:64px">
   <div class="lat"><h2>Latest records</h2><p class="muted small" id="lmeta"></p></div>
   <div class="tbl"><table><thead><tr><th>File</th><th>Made from</th><th>Training</th><th>Recorded by</th><th class="r">Block</th></tr></thead><tbody id="latest"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
@@ -55,5 +63,5 @@
 <div><h2>Community</h2><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
 <p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
 </div></footer>
-<script type="module" src="/js/shell.js"></script><script type="module" src="/js/registry.js"></script>
+<script type="module" src="/js/shell.js"></script><script type="module" src="/js/registry.js"></script><script type="module" src="/js/board.js"></script>
 </body></html>

@@ -2,26 +2,28 @@
 <section class="head"><div class="wrap">
   <span class="eyebrow">Roadmap</span>
   <h1>Built, building, and later.</h1>
-  <p class="sub">Only what is on the left exists today. The rest is a plan, and plans change. No dates are promised.</p>
+  <p class="sub">Everything under Built links to its checks, or to the thing itself so you can try it. Something moves there only once it works. The rest is a plan, and plans change. No dates are promised.</p>
 </div></section>
 <section class="wrap rm">
   <div class="lane done"><h2><span class="tag ok">Built</span>December 2026</h2><ul>
-    <li><b>Engine</b> for Llama, Mistral, Qwen2 and Qwen3, checked against PyTorch</li>
-    <li><b>LoRA and full fine-tuning</b>, training from scratch</li>
-    <li><b>Tokenizers and chat templates</b> identical to Hugging Face</li>
-    <li><b>GGUF export</b> byte-identical to llama.cpp's converter and run in Ollama; PEFT and merged exports</li>
-    <li><b>Command line</b>: pull, train, generate, chat, eval, export, serve, plan, tokens, fingerprint, verify</li>
-    <li><b>Local API</b> in the OpenAI format, with streaming and API keys</li>
-    <li><b>WebAssembly SIMD kernels</b> with threads, 44× plain JavaScript</li>
-    <li><b>Browser playground</b> with Nest, our 2.7M model, and SmolLM2 135M</li>
-    <li><b>Memory planner</b> from real model configs</li>
-    <li><b>Model registry</b> on Robinhood Chain: training cards for every export, record and check model files</li>
-    <li><b>Open source</b> on <a href="https://github.com/vramnest/vramnest">GitHub</a> with an issue tracker, CI on Linux and Windows, release 0.2.0</li></ul></div>
+    <li><b>Engine</b> for Llama, Mistral, Qwen2 and Qwen3, checked against PyTorch<span class="chk"><!--proof:model-against-pytorch--></span></li>
+    <li><b>LoRA and full fine-tuning</b>, training from scratch<span class="chk"><!--proof:a-real-model-end-to-end--></span></li>
+    <li><b>Tokenizers and chat templates</b> identical to Hugging Face<span class="chk"><!--proof:tokenizer-against-hugging-face|Tokenizers--> · <!--proof:chat-templates-against-transformers|Templates--></span></li>
+    <li><b>GGUF export</b> byte-identical to llama.cpp's converter and run in Ollama and llama.cpp<span class="chk"><!--proof:gguf-against-llama-cpps-converter|Same bytes--> · <!--proof:our-gguf-files-running-in-ollama|Ollama--> · <!--proof:our-gguf-files-in-llama-cpp-itself|llama.cpp--></span></li>
+    <li><b>PEFT and merged exports</b><span class="chk"><!--proof:exports-read-back-by-the-real-tools--></span></li>
+    <li><b>Same inputs, same file</b>: a training run can be repeated byte for byte<span class="chk"><!--proof:same-inputs-same-file--></span></li>
+    <li><b>Model registry</b> on Robinhood Chain: training cards for every export, record and check model files<span class="chk"><!--proof:the-model-registry-on-robinhood-chain--> · <a href="/registry/#board">Live board</a></span></li>
+    <li><b>WebAssembly SIMD kernels</b> with threads, 44× plain JavaScript<span class="chk"><a href="/proof/#speed">Measured on our machine</a></span></li>
+    <li><b>Browser playground</b> with Nest, our 2.7M model, and SmolLM2 135M<span class="chk"><a href="/try/">Try it in this tab</a></span></li>
+    <li><b>Command line</b>: pull, train, generate, chat, eval, export, serve, plan, tokens, fingerprint, verify<span class="chk"><a href="/download/">Download</a> · <a href="https://github.com/vramnest/vramnest/releases/tag/v0.2.0">Release 0.2.0</a></span></li>
+    <li><b>Local API</b> in the OpenAI format, with streaming and API keys<span class="chk"><a href="/docs/api/">How to call it</a></span></li>
+    <li><b>Memory planner</b> from real model configs<span class="chk"><a href="/plan/">Open the planner</a></span></li>
+    <li><b>Open source</b> with an issue tracker and tests on Linux and Windows<span class="chk"><a href="https://github.com/vramnest/vramnest">Source</a> · <a href="https://github.com/vramnest/vramnest/actions">Test runs</a></span></li></ul></div>
   <div class="lane next"><h2><span class="tag wip">Building next</span></h2><ul>
-    <li><b>Graphics card kernels</b> through WebGPU, in the browser and in the terminal</li>
-    <li><b>16-bit weights in memory</b>, halving what a model needs</li>
-    <li><b>QLoRA</b>: train adapters on a 4-bit model</li>
-    <li><b>Desktop app</b> for Windows, macOS and Linux, with a model library</li></ul></div>
+    <li><b>Graphics card kernels</b> through WebGPU, in the browser and in the terminal<span class="when">Built when the same checks against PyTorch pass on a graphics card, with measured speeds.</span></li>
+    <li><b>16-bit weights in memory</b>, halving what a model needs<span class="when">Built when measured memory drops and the PyTorch checks still pass.</span></li>
+    <li><b>QLoRA</b>: train adapters on a 4-bit model<span class="when">Built when an adapter trained this way loads in PEFT.</span></li>
+    <li><b>Desktop app</b> for Windows, macOS and Linux, with a model library<span class="when">Built when each system has a download that was tested on that system.</span></li></ul></div>
   <div class="lane later"><h2><span class="tag">Later</span></h2><ul>
     <li><b>Paid answers</b>: serve your model and get paid per answer</li>
     <li><b>Agent tools</b> with long-term memory</li>

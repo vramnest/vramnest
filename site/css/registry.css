@@ -14,3 +14,16 @@
 .know{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-top:72px;border-top:1px solid var(--l);padding-top:40px}.know h3{font-size:19px;margin-bottom:8px}.know p{color:var(--s);font-size:15.5px;overflow-wrap:anywhere}
 @media(max-width:1000px){.reg{grid-template-columns:minmax(0,1fr)}.know{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.know{grid-template-columns:minmax(0,1fr)}.pane{padding:18px}}
+
+/* the board: one chip per recorded file, a trace to the model it was trained from, free sockets for the next ones */
+#board{margin-top:84px}#board .sub{margin:-2px 0 22px}
+.pcb{position:relative;overflow-x:auto;border-radius:14px;border:1px solid #2b4a3c;padding:26px;background:radial-gradient(circle at 1px 1px,rgba(190,230,208,.09) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(160deg,#12291f,#0d1c16)}
+.pcb .in{position:relative;margin:auto}.pcb svg{position:absolute;inset:0;overflow:visible;pointer-events:none}.pcb path{fill:none;stroke:#c9a35a;stroke-width:3;stroke-linejoin:round}.pcb circle{fill:#0d1c16;stroke:#c9a35a;stroke-width:3}
+.chip{position:absolute;display:grid;align-content:center;gap:3px;text-align:left;padding:12px 18px;border:0;border-radius:6px;color:var(--t);text-decoration:none;background:linear-gradient(170deg,#30333c,#1a1c21 60%);box-shadow:0 1px 0 #4a4f5c inset,0 10px 22px rgba(0,0,0,.45);transition:transform .18s}
+.chip::before,.chip::after{content:"";position:absolute;left:12px;right:12px;height:6px;background:repeating-linear-gradient(90deg,#d8b670 0 7px,transparent 7px 15px)}.chip::before{top:-6px}.chip::after{bottom:-6px}
+.chip b{font-size:16.5px;line-height:1.25;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip span{font-size:14px;line-height:1.35;color:var(--s);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip i{position:absolute;right:12px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}.chip b{padding-right:16px}
+a.chip:hover{color:var(--t);transform:translateY(-3px)}.chip.free{background:none;box-shadow:none;border:1.5px dashed #4d7a65;color:#b4d3c3}.chip.free::before,.chip.free::after{background:repeating-linear-gradient(90deg,#4d7a65 0 7px,transparent 7px 15px)}.chip.free span{color:#9dc0ae}
+.held{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--l)}.held div{padding:18px 18px 18px 0}.held dt{color:var(--s);font-size:15px}.held dd{margin:2px 0 0;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.held{grid-template-columns:1fr 1fr}.pcb{padding:22px 16px}}
+#bsay{margin-top:12px;min-height:1.6em}
+.chip b,.chip span{padding-bottom:2px;margin-bottom:-2px}.pcb{scrollbar-width:thin;scrollbar-color:#4d7a65 transparent}

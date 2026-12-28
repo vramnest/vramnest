@@ -1,4 +1,4 @@
-{"title":"Model registry","description":"Check where a model file came from. Vramnest records the SHA-256 of model files with their training cards on Robinhood Chain: no owner, no fees, nothing to edit or delete.","path":"/registry/","css":["/css/registry.css"],"js":["/js/registry.js"]}
+{"title":"Model registry","description":"Check where a model file came from. Vramnest records the SHA-256 of model files with their training cards on Robinhood Chain: no owner, no fees, nothing to edit or delete.","path":"/registry/","css":["/css/registry.css"],"js":["/js/registry.js","/js/board.js"]}
 <section class="head"><div class="wrap">
   <span class="eyebrow">Registry · Robinhood Chain</span>
   <h1>Which model is this?</h1>
@@ -24,6 +24,14 @@
     <div class="row"><button class="btn" id="conn" type="button">Connect wallet</button><button class="btn p" id="go" type="button" disabled>Record it</button></div>
     <p class="muted small" id="rmsg" role="status"></p>
   </div>
+</section>
+
+<section class="wrap" id="board" aria-labelledby="bh">
+  <div class="lat"><h2 id="bh">Every record is a chip on the board.</h2></div>
+  <p class="sub">A line joins a model to the one it was trained from. Pick a chip to look the file up.</p>
+  <div class="pcb" id="pcb" tabindex="0" role="region" aria-label="Recorded models and what they were made from"><p class="muted">Reading Robinhood Chain…</p></div>
+  <p class="muted small" id="bsay" role="status"></p>
+  <dl class="held" id="held"><div><dt>Models on the board</dt><dd data-b="files">·</dd></div><div><dt>Recorded by us</dt><dd data-b="ours">·</dd></div><div><dt>Fee for a record</dt><dd>None, only gas</dd></div><div><dt>Held by the contract</dt><dd data-b="eth">·</dd></div></dl>
 </section>
 
 <section class="wrap" style="margin-top:64px">
