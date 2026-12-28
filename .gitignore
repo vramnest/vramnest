@@ -39,3 +39,6 @@ Thumbs.db
 tests/ollama/*.gguf
 tests/ollama/*.Modelfile
 release/
+
+# Hugging Face upload folders (node tools/hf.mjs)
+hf/
