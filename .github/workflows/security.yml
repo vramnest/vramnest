@@ -1,0 +1,80 @@
+name: Security
+
+# Free, automated security checks. They are not an audit by a person: they find known patterns of mistakes,
+# not every bug. Results are on the Proof page (tests/audit_result.json) and in the repository's Security tab.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    name: Registry contract (Slither, Mythril)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build the contract
+        working-directory: chain
+        run: npm ci && npx hardhat compile
+      - name: Install the analysers
+        run: pip install slither-analyzer==0.11.6 mythril==0.24.8 solc-select && solc-select install 0.8.28 && solc-select use 0.8.28
+      - name: Slither (every detector, informational included)
+        working-directory: chain
+        run: slither . --hardhat-ignore-compile --filter-paths node_modules --fail-low
+      - name: Mythril (symbolic execution)
+        working-directory: chain
+        run: myth analyze contracts/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22
+
+  codeql:
+    name: CodeQL (JavaScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v4
+
+  scorecard:
+    name: OpenSSF Scorecard
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+      - uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: results.sarif
