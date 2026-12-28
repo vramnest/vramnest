@@ -14,6 +14,8 @@ Both are recorded in the registry with these cards:
 [recipes](https://robinhoodchain.blockscout.com/tx/0xedf4a967852d292bddd84e6f6947679ae0ea309f4138c91806283228300e8039) (block 147,745,942) and
 [lighthouse](https://robinhoodchain.blockscout.com/tx/0x7798fed6ff01a475065dd1c71a9ce8a0564e521c1f29ab0883a156e1f201edd0) (block 147,745,961).
 
+Both files, their cards and adapters are also on Hugging Face: [vramnest/nest-examples](https://huggingface.co/vramnest/nest-examples).
+
 ## Make them again
 
     vramnest train nest site/data/samples/recipes.txt --out run-recipes --steps 120 --seq 64 --batch 4 --rank 16 --seed 1

@@ -43,3 +43,5 @@ Two model repositories, built from this repository with `node tools/hf.mjs`:
 4. Check: the SHA-256 shown for each file on the website equals the one in the model card's table.
 
 The model cards (`README.md` in each folder) are written by `tools/hf.mjs`; change them there.
+
+Both were uploaded on 2026-12-28 (UTC) and checked file by file against `hf/` (SHA-256 of every large file).

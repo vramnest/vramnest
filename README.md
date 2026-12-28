@@ -56,6 +56,9 @@ From [npm](https://www.npmjs.com/package/vramnest) (the package is the release f
     npm install -g vramnest
     vramnest generate nest --prompt "Once upon a time"
 
+Nest and the example models are also on Hugging Face: [vramnest/nest](https://huggingface.co/vramnest/nest) and
+[vramnest/nest-examples](https://huggingface.co/vramnest/nest-examples) (`ollama run hf.co/vramnest/nest:Q8_0`).
+
 Or from this repository:
 
     git clone https://github.com/vramnest/vramnest && cd vramnest
