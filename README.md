@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/vramnest/vramnest/actions/workflows/ci.yml"><img src="https://github.com/vramnest/vramnest/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/vramnest"><img src="https://img.shields.io/npm/v/vramnest?color=4f7dff" alt="npm"></a>
   <a href="https://github.com/vramnest/vramnest/releases/latest"><img src="https://img.shields.io/github/v/release/vramnest/vramnest?label=release&color=4f7dff" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/vramnest/vramnest?color=4f7dff" alt="MIT licence"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A520-4f7dff" alt="Node 20 or newer">
@@ -50,7 +51,9 @@ records a file's SHA-256 with its card:
 
 ## Install
 
-    npm install -g https://vramnest.fun/download/vramnest-0.2.0.tgz
+From [npm](https://www.npmjs.com/package/vramnest) (the package is the release file itself, byte for byte):
+
+    npm install -g vramnest
     vramnest generate nest --prompt "Once upon a time"
 
 Or from this repository:

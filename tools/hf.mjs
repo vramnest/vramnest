@@ -70,7 +70,7 @@ llama.cpp or Ollama, with one of the GGUF files:
 
 Vramnest (Nest is built in, no download):
 
-    npm install -g https://vramnest.fun/download/vramnest-${pkg.version}.tgz
+    npm install -g vramnest
     vramnest train nest my-notes.txt --out run1
     vramnest generate nest --adapter run1 --prompt "Once upon a time"
 
@@ -133,7 +133,7 @@ Each \`.gguf\` has its training card next to it (\`.card.json\`), the LoRA adapt
 
 ## Make them again
 
-    npm install -g https://vramnest.fun/download/vramnest-${pkg.version}.tgz
+    npm install -g vramnest
     vramnest train nest data/recipes.txt --out run-recipes --steps 120 --seq 64 --batch 4 --rank 16 --seed 1
     vramnest export nest --adapter run-recipes --gguf nest-recipes-q8.gguf --weights q8
     vramnest fingerprint nest-recipes-q8.gguf

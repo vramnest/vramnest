@@ -11,15 +11,15 @@ and in `release/SHA256SUMS.txt`.
 1. Make an account on https://www.npmjs.com and turn on two-factor authentication (Account → Two-Factor
    Authentication, "Authorization and writes").
 2. Sign in from a terminal: `npm login`
-3. Check what would go out, then publish the frozen file:
+3. Check what would go out, then publish the frozen file (keep the `./`: without it npm reads the path as a GitHub repository):
 
-       npm publish release/vramnest-0.2.0.tgz --access public --dry-run
-       npm publish release/vramnest-0.2.0.tgz --access public
+       npm publish ./release/vramnest-0.2.0.tgz --access public --dry-run
+       npm publish ./release/vramnest-0.2.0.tgz --access public
 
 4. Check: `npm view vramnest version dist.shasum` and, in an empty folder, `npm install -g vramnest` then
    `vramnest --version`.
 
-After the first publish the site and README can say `npm install -g vramnest`.
+0.2.0 was published on 2026-12-28 (UTC); its shasum on npm, `494c36a1e1d10ccf074b90b6a5345697c53a6fac`, is the release file's.
 
 ## Hugging Face
 
