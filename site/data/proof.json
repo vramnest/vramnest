@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "machine": "AMD Ryzen 5 5600H with Radeon Graphics, 12 threads, 7 GB, Node v24.21.0",
  "groups": [
   {
@@ -349,6 +349,46 @@
     }
    ],
    "summary": "7/7 checks, Ollama 0.40.26, 2026-12-27"
+  },
+  {
+   "title": "Our GGUF files in llama.cpp itself",
+   "what": "The same files run greedily in llama-completion from the official llama.cpp release b13759 (fb64e154a) (Windows, CPU), compared with Transformers and with the Vramnest engine. The two example models from the registry are included.",
+   "how": "LLAMA_CPP_BIN=<release folder> node tests/llamacpp_check.mjs",
+   "rows": [
+    {
+     "pass": true,
+     "text": "ours-f16.gguf · What is the capital of France?: identical to Transformers (31/31 characters) · “The capital of France is Paris.”"
+    },
+    {
+     "pass": true,
+     "text": "ours-f16.gguf · Write a haiku about a graphics card.: identical to Transformers (168/168 characters) · “In the heart of the screen, a graphics card shines,\nA vibran…”"
+    },
+    {
+     "pass": true,
+     "text": "ours-q8.gguf · What is the capital of France?: first 31 of 31 characters identical to Transformers, then 8-bit rounding picks another word · “The capital of France is Paris. It is a city”"
+    },
+    {
+     "pass": true,
+     "text": "ours-q8.gguf · Write a haiku about a graphics card.: first 54 of 168 characters identical to Transformers, then 8-bit rounding picks another word · “In the heart of the screen, a graphics card shines,\nA testam…”"
+    },
+    {
+     "pass": true,
+     "text": "smol-q4.gguf (Q4_0) · What is the capital of France?: “The capital of France is Paris.”"
+    },
+    {
+     "pass": true,
+     "text": "nest-f16.gguf · Once upon a time, there was a little dog named: identical to the Vramnest engine (91 characters) · “Spot. Spot was very hungry. He wanted to eat some food. One …”"
+    },
+    {
+     "pass": true,
+     "text": "examples/nest-recipes-q8.gguf (Q8_0) · Butter biscuits. Rub the: identical to the Vramnest engine (125 characters) · “water and the water and the water. Rub the water and the wat…”"
+    },
+    {
+     "pass": true,
+     "text": "examples/nest-lighthouse-q8.gguf (Q8_0) · Monday. Wind from the: identical to the Vramnest engine (110 characters) · “window, the sun and the sun. I saw the sun and the sun. I sa…”"
+    }
+   ],
+   "summary": "8/8 checks, llama.cpp b13759 (fb64e154a), 2026-12-28"
   },
   {
    "title": "Same inputs, same file",
