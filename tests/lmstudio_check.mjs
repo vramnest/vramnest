@@ -18,7 +18,7 @@ const appVersion = pj ? JSON.parse(fs.readFileSync(pj, 'utf8')).version : 'unkno
 console.log('LM Studio', appVersion, 'engine', runtime);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vn-lms-')), loaded = new Map(), imported = [];
 const model = file => { if (loaded.has(file)) return loaded.get(file); const n = path.basename(file, '.gguf'), id = 'vramnest-check-' + n, copy = path.join(tmp, id + '.gguf');
-  fs.copyFileSync(file, copy); const r = L('import', '-y', '--copy', '--user-repo', 'vramnest-check/' + n, copy); const dst = (r.stdout.match(/copied to (.+\.gguf)/) || [])[1]?.trim(); if (dst) imported.push(path.dirname(dst));
+  fs.copyFileSync(file, copy); L('import', '-y', '--copy', '--user-repo', 'vramnest-check/' + n, copy); imported.push(path.join(os.homedir(), '.lmstudio', 'models', 'vramnest-check', n));
   const key = JSON.parse(L('ls', '--json').stdout).find(m => m.path && m.path.includes('vramnest-check/' + n + '/')).modelKey;
   L('unload', '--all'); const ld = L('load', key, '--identifier', id, '--gpu', 'off', '-c', '2048', '-y'); if (ld.status) throw new Error('lms load ' + key + ': ' + ld.stderr);
   loaded.clear(); loaded.set(file, id); return id; };
@@ -55,6 +55,6 @@ try {
     // Q8_0 rounds each weight to 8 bits: the first sentence has to match the engine's
     const ok = mine.length > 0 && (got === mine || n >= Math.min(mine.length, (mine.search(/[.!?]/) + 1) || 20));
     row(`examples/nest-${s}-q8.gguf (Q8_0) · ${p}`, ok, { vramnest: mine, lmstudio: got, identical: got === mine, same_characters: n, of: mine.length }); }
-} finally { L('unload', '--all'); for (const d of imported) fs.rmSync(d, { recursive: true, force: true }); fs.rmSync(tmp, { recursive: true, force: true }); }
+} finally { L('unload', '--all'); for (const d of imported) fs.rmSync(d, { recursive: true, force: true }); try { fs.rmdirSync(path.join(os.homedir(), '.lmstudio', 'models', 'vramnest-check')); } catch {} fs.rmSync(tmp, { recursive: true, force: true }); }
 fs.writeFileSync(path.join(here, 'lmstudio_result.json'), JSON.stringify(out, null, 1));
 const pass = out.rows.filter(r => r.pass).length; console.log(`${pass}/${out.rows.length} checks pass in LM Studio ${appVersion} (${runtime})`); process.exit(pass === out.rows.length ? 0 : 1);
