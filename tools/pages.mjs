@@ -41,7 +41,7 @@ ${ICONS}<link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="/">${LOGO}Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
 <div><h2>Use it</h2><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
-<div><h2>Understand it</h2><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/registry/">Model registry</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h2>Understand it</h2><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/registry/">Model registry</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
 <div><h2>Community</h2><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
 <p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
 </div></footer>
@@ -52,6 +52,8 @@ ${ICONS}<link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2
 let n = 0;
 for (const f of fs.readdirSync(src).filter(f => f.endsWith('.html')).sort()) {
   const text = fs.readFileSync(path.join(src, f), 'utf8'), nl = text.indexOf('\n'), meta = JSON.parse(text.slice(0, nl)); let body = text.slice(nl + 1);
+  if (body.includes('<!--changelog-->')) { const { html, versions } = changelog(fs.readFileSync('CHANGELOG.md', 'utf8'));
+    body = body.replace('<!--changelog-->', html).replace('<!--releases-->', versions.map(v => `<a href="#v${v}">${v}</a>`).join('')); }
   if (body.includes('<!--docnav-->')) { const D = [['/docs/', 'Get started'], ['/docs/cli/', 'Command line'], ['/docs/data/', 'Your data'], ['/docs/training/', 'Training'], ['/docs/export/', 'Exports'], ['/docs/api/', 'Local API'], ['/docs/library/', 'Library'], ['/docs/faq/', 'Troubleshooting']];
     body = body.replace('<!--docnav-->', `<nav class="dnav" aria-label="Docs"><p class="muted small">Docs</p>${D.map(([h, t]) => `<a href="${h}"${h === meta.path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`); }
   if (body.includes('<div id="groups"></div>')) { const P = JSON.parse(fs.readFileSync(path.join(out, 'data', 'proof.json'), 'utf8')), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -65,3 +67,20 @@ const paths = fs.readdirSync(src).filter(f => f.endsWith('.html')).map(f => JSON
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${n} pages written`);
+
+// CHANGELOG.md → HTML: "## version · date" headings, **bold** lines as subheadings, "- " lists, `code`, links
+function changelog(md) {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/(^|[\s(])(https:\/\/[^\s<)]+)/g, '$1<a href="$2">$2</a>');
+  const out = [], versions = []; let list = false; const close = () => { if (list) { out.push('</ul>'); list = false; } };
+  for (const line of md.split(/\r?\n/)) {
+    let m;
+    if (/^# /.test(line)) continue;
+    if ((m = line.match(/^## (\S+)(.*)$/))) { close(); versions.push(m[1]); out.push(`<h2 id="v${m[1]}">${esc(m[1])}<span class="muted small" style="font-weight:400;margin-left:12px">${esc(m[2].replace(/^\s*·\s*/, ''))}</span></h2>`); continue; }
+    if ((m = line.match(/^\*\*(.+)\*\*(.*)$/))) { close(); out.push(`<h3>${inline(m[1])}${m[2] ? ` <span class="muted small" style="font-weight:400">${inline(m[2].trim())}</span>` : ''}</h3>`); continue; }
+    if ((m = line.match(/^- (.*)$/))) { if (!list) { out.push('<ul>'); list = true; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+    if (line.trim()) { close(); out.push(`<p>${inline(line)}</p>`); } else close();
+  }
+  close(); return { html: out.join('\n'), versions };
+}

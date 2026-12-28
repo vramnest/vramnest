@@ -21,7 +21,7 @@ model = PeftModel.from_pretrained(base_model, "my-adapter")</code></pre>
 <h2>Merged Hugging Face model</h2><pre><code>vramnest export &lt;model&gt; --adapter my-run --merged my-model</code></pre><p><code>model.safetensors</code> and <code>config.json</code> that Transformers loads with <code>from_pretrained</code>. Copy the tokenizer files from the base model next to them.</p>
 <div class="next"><a href="/docs/training/">← Training</a><a href="/docs/api/">Local API →</a></div>
 </article></div>
-<h2>Training card</h2><p>Every export writes a card next to the file: <code>mine.gguf.card.json</code>, or <code>adapter_model.safetensors.card.json</code> and <code>model.safetensors.card.json</code> in the export folders. It records what went into the file, so anyone can check it later:</p>
+<h2 id="training-card">Training card</h2><p>Every export writes a card next to the file: <code>mine.gguf.card.json</code>, or <code>adapter_model.safetensors.card.json</code> and <code>model.safetensors.card.json</code> in the export folders. It records what went into the file, so anyone can check it later:</p>
 <pre><code>{"base":{"id":"vramnest/nest","sha256":"0x356d…"},
  "data":{"pieces":12,"sha256":"0xb181…","tokens":737},
  "engine":"vramnest 0.2.0",
@@ -33,7 +33,7 @@ model = PeftModel.from_pretrained(base_model, "my-adapter")</code></pre>
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="/"><img src="/img/logo-64.png" srcset="/img/logo-96.png 2x" width="38" height="38" alt="">Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
 <div><h2>Use it</h2><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
-<div><h2>Understand it</h2><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/registry/">Model registry</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h2>Understand it</h2><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/registry/">Model registry</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
 <div><h2>Community</h2><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
 <p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
 </div></footer>

@@ -11,7 +11,7 @@ model = PeftModel.from_pretrained(base_model, "my-adapter")</code></pre>
 <h2>Merged Hugging Face model</h2><pre><code>vramnest export &lt;model&gt; --adapter my-run --merged my-model</code></pre><p><code>model.safetensors</code> and <code>config.json</code> that Transformers loads with <code>from_pretrained</code>. Copy the tokenizer files from the base model next to them.</p>
 <div class="next"><a href="/docs/training/">← Training</a><a href="/docs/api/">Local API →</a></div>
 </article></div>
-<h2>Training card</h2><p>Every export writes a card next to the file: <code>mine.gguf.card.json</code>, or <code>adapter_model.safetensors.card.json</code> and <code>model.safetensors.card.json</code> in the export folders. It records what went into the file, so anyone can check it later:</p>
+<h2 id="training-card">Training card</h2><p>Every export writes a card next to the file: <code>mine.gguf.card.json</code>, or <code>adapter_model.safetensors.card.json</code> and <code>model.safetensors.card.json</code> in the export folders. It records what went into the file, so anyone can check it later:</p>
 <pre><code>{"base":{"id":"vramnest/nest","sha256":"0x356d…"},
  "data":{"pieces":12,"sha256":"0xb181…","tokens":737},
  "engine":"vramnest 0.2.0",

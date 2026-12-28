@@ -44,3 +44,14 @@ async function scene() {
 upd();
 const go = () => (window.requestIdleCallback || setTimeout)(() => scene(), { timeout: 2500 });
 if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+
+// Latest registry records, read straight from Robinhood Chain once the page is idle
+async function records() {
+  const list = $('rh-list'); if (!list) return;
+  try { const { client } = await import('/lib/engine/registry.js'), all = (await client().all()).reverse(), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    $('rh-n').textContent = all.length.toLocaleString('en');
+    list.innerHTML = all.slice(0, 4).map(r => { let c = {}; try { c = JSON.parse(r.cardText); } catch {} const t = c.training;
+      return `<li><a href="/registry/?file=${r.file}">${esc(r.name)}</a><em>#${r.block.toLocaleString('en')}</em><i>${esc(c.base?.id || '')}${t ? ` · ${esc(t.mode || '')} ${t.steps} steps${t.loss_after != null ? ` · loss ${t.loss_before} → ${t.loss_after}` : ''}` : ''}</i></li>`; }).join('') || '<li class="muted">Nothing recorded yet.</li>';
+  } catch { list.innerHTML = '<li class="muted">The chain could not be read just now. <a href="/registry/">Open the registry</a>.</li>'; }
+}
+(window.requestIdleCallback || setTimeout)(records, { timeout: 3000 });

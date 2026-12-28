@@ -25,7 +25,7 @@
 </section>
 
 <section class="band"><div class="wrap stats" id="stats">
-  <div><b>15 / 15</b><span>GGUF files byte-identical to llama.cpp's own converter</span></div>
+  <div><b>17 / 17</b><span>GGUF files byte-identical to llama.cpp's own converter</span></div>
   <div><b>30</b><span>gradient checks against PyTorch, worst error 3.4 × 10⁻⁶</span></div>
   <div><b>48 / 48</b><span>tokenizer outputs identical to Hugging Face tokenizers</span></div>
   <div><b>32 / 32</b><span>chat templates rendered exactly like Transformers</span></div>
@@ -47,10 +47,29 @@
   <figure class="ba"><figcaption>“How do I reset my password?”</figcaption><div><span>Before</span><p>To reset your password on your iPhone or Android device, follow these steps: 1. Open the App Store (iOS) and tap on the “Settings” icon…</p></div><div><span>After</span><p>Open Settings, choose Account. Then Reset your password.</p></div><p class="muted small">A real run in the playground: SmolLM2 135M, 10 LoRA steps on 12 help desk answers, 111 seconds in Chrome. Same seed before and after.</p></figure>
 </div></section>
 
+<section class="sec reghome"><div class="wrap">
+  <div class="rh-text">
+    <span class="eyebrow">Model registry · Robinhood Chain</span>
+    <h2>Know where a model came from.</h2>
+    <p class="sub">Every file Vramnest exports comes with a training card: the base model, a fingerprint of the training text, the settings and the losses. Record the file's fingerprint on Robinhood Chain, and anyone holding the same file can check it. The text itself never leaves your computer.</p>
+    <ol class="rh-steps">
+      <li><b>Export</b><span>The card is written next to the file.</span></li>
+      <li><b>Record</b><span>One transaction from your wallet, a fraction of a cent in gas.</span></li>
+      <li><b>Check</b><span>Drop the file on the registry page, or run <code>vramnest verify</code>.</span></li>
+    </ol>
+    <p class="rh-cta"><a class="btn p" href="/registry/">Check a model</a><a class="btn" href="/docs/export/#training-card">What is in a card</a></p>
+  </div>
+  <figure class="slip" aria-labelledby="slip-h">
+    <figcaption id="slip-h"><span>Latest records</span><b id="rh-n">·</b></figcaption>
+    <ol id="rh-list"><li class="muted small">Reading Robinhood Chain…</li></ol>
+    <p class="slip-foot">VramnestRegistry · <a href="https://robinhoodchain.blockscout.com/address/0x5feC1715Da6D8CE468DB7E7d8d14b688C3b14fA8" rel="noopener">0x5feC…4fA8</a> · no owner, holds no funds · not audited</p>
+  </figure>
+</div></section>
+
 <section class="sec"><div class="wrap">
   <h2>Where it stands today.</h2>
   <div class="state">
-    <div><span class="tag ok">Working</span><ul><li>Engine for Llama, Mistral, Qwen2, Qwen3</li><li>LoRA and full fine-tuning, training from scratch</li><li>GGUF (F32, F16, Q8_0, Q4_0), PEFT and merged exports</li><li>Command line and local OpenAI-style API</li><li>Browser playground and memory planner</li></ul></div>
+    <div><span class="tag ok">Working</span><ul><li>Engine for Llama, Mistral, Qwen2, Qwen3</li><li>LoRA and full fine-tuning, training from scratch</li><li>GGUF (F32, F16, Q8_0, Q4_0), PEFT and merged exports</li><li>Command line and local OpenAI-style API</li><li>Browser playground and memory planner</li><li>Model registry on Robinhood Chain</li></ul></div>
     <div><span class="tag wip">Next</span><ul><li>Graphics card kernels through WebGPU</li><li>Desktop app for Windows, macOS and Linux</li><li>Loading 4-bit models for training (QLoRA)</li></ul></div>
     <div><span class="tag">Later</span><ul><li>Paid answers from your served model</li><li>Agent tools with memory</li><li>Benchmarks on consumer cards</li></ul></div>
   </div>
@@ -60,7 +79,7 @@
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="/"><img src="/img/logo-64.png" srcset="/img/logo-96.png 2x" width="38" height="38" alt="">Vramnest</a><p class="muted small" style="margin-top:14px;max-width:26em">Train and run open language models on the computer you already own. Open source, MIT licence.</p></div>
 <div><h2>Use it</h2><ul><li><a href="/download/">Download</a></li><li><a href="/try/">Try in the browser</a></li><li><a href="/plan/">Memory planner</a></li><li><a href="/docs/">Docs</a></li></ul></div>
-<div><h2>Understand it</h2><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/registry/">Model registry</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
+<div><h2>Understand it</h2><ul><li><a href="/engine/">Engine</a></li><li><a href="/learn/">Learn</a></li><li><a href="/proof/">Proof</a></li><li><a href="/registry/">Model registry</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/roadmap/">Roadmap</a></li></ul></div>
 <div><h2>Community</h2><ul><li><a data-link="x">X</a></li><li><a data-link="telegram">Telegram</a></li><li><a data-link="github">Source code</a></li><li><a href="/token/">Token</a></li><li><a href="/community/">FAQ</a></li></ul></div>
 <p class="fine"><span>Vramnest is software, not financial advice. Nothing you train leaves your computer unless you send it.</span><span>MIT licence · 2026</span></p>
 </div></footer>
