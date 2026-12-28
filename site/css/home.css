@@ -32,3 +32,4 @@ fieldset label{position:relative;text-align:center;background:var(--q);border-ra
 @media(max-width:1000px){.reghome .wrap{grid-template-columns:minmax(0,1fr)}.slip{transform:none}}
 @media(max-width:600px){.rh-steps{grid-template-columns:minmax(0,1fr)}.rh-steps li+li{border-left:0;border-top:1px solid var(--l)}}
 @media(prefers-reduced-motion:reduce){.slip{transform:none}}
+.view canvas.poster{opacity:1;background:#191b20 url(/img/card-poster.webp) center/contain no-repeat}

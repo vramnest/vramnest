@@ -43,7 +43,13 @@ async function scene() {
 }
 upd();
 const go = () => (window.requestIdleCallback || setTimeout)(() => scene(), { timeout: 2500 });
-if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+// On phones and tablets a picture of the card stands in until the visitor touches, scrolls or types:
+// building the 3D scene costs seconds of processor time there, and the planner works without it.
+if (matchMedia('(max-width: 1000px)').matches) {
+  $('c').classList.add('poster'); let started = false;
+  const start = () => { if (started) return; started = true; for (const e of ['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel']) removeEventListener(e, start); go(); };
+  for (const e of ['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel']) addEventListener(e, start, { passive: true, once: true });
+} else if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 
 // Latest registry records, read straight from Robinhood Chain once the page is idle
 async function records() {
