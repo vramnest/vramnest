@@ -19,11 +19,11 @@ async function hashFile(f, out) {
 function cardView(text) {
   let c; try { c = JSON.parse(text); } catch { return `<p class="muted small">The card is not JSON.</p>`; }
   const t = c.training, rows = [
-    ['File', c.file && `${c.file.name ?? ''}${c.file.weights ? ' · ' + c.file.weights : ''}${c.file.bytes ? ' · ' + (c.file.bytes / 1e6).toFixed(1) + ' MB' : ''}`],
+    ['File', c.file && `${c.file.name ?? ''}${c.file.weights ? ' · ' + c.file.weights : ''}${Number(c.file.bytes) ? ' · ' + (Number(c.file.bytes) / 1e6).toFixed(1) + ' MB' : ''}`],
     ['Made from', c.base && `${c.base.id ?? ''}${c.base.sha256 ? ' · ' + short(c.base.sha256) : ''}`],
     ['Training', t && `${t.mode ?? ''}${t.rank ? ' rank ' + t.rank : ''}, ${t.steps} steps, learning rate ${t.lr}`],
     ['Held-out loss', t && t.loss_before != null && `${t.loss_before} before, ${t.loss_after} after${t.loss_best != null ? ', ' + t.loss_best + ' at best' : ''}`],
-    ['Training text', c.data && `${c.data.tokens ? c.data.tokens.toLocaleString('en') + ' tokens · ' : ''}SHA-256 ${short(c.data.sha256)}`],
+    ['Training text', c.data && `${Number(c.data.tokens) ? Number(c.data.tokens).toLocaleString('en') + ' tokens · ' : ''}SHA-256 ${short(c.data.sha256)}`],
     ['Engine', c.engine], ['Note', c.note]].filter(r => r[1]);
   return `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${c.schema !== SCHEMA ? `<p class="muted small">Not a Vramnest card (${esc(c.schema || 'no schema')}).</p>` : ''}`;
 }
@@ -50,7 +50,7 @@ function ready() {
   const parts = [];
   if (S.fileHash) parts.push(`<div class="fp"><small>File · ${esc(S.file.name)}</small>${S.fileHash}</div>`);
   if (S.card) parts.push(`<div class="fp"><small>Card · SHA-256 ${S.cardHash}</small></div>${cardView(S.card)}`);
-  if (S.card && S.file) { try { const c = JSON.parse(S.card); if (c.file?.bytes && c.file.bytes !== S.file.size) parts.push(`<p class="muted small">Careful: the card says ${c.file.bytes.toLocaleString('en')} bytes, this file has ${S.file.size.toLocaleString('en')}. Is it the card of another file?</p>`); } catch {} }
+  if (S.card && S.file) { try { const c = JSON.parse(S.card); if (c.file?.bytes && Number(c.file.bytes) !== S.file.size) parts.push(`<p class="muted small">Careful: the card says ${esc(Number(c.file.bytes).toLocaleString('en'))} bytes, this file has ${S.file.size.toLocaleString('en')}. Is it the card of another file?</p>`); } catch {} }
   $('rinfo').innerHTML = parts.join('');
   $('go').disabled = !(C && S.fileHash && S.card && S.account);
   $('conn').textContent = S.account ? short(S.account) : 'Connect wallet';

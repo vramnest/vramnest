@@ -58,6 +58,6 @@ export async function record(p, from, { file, parent, name, cardText }, onState 
   return { hash, block: null };
 }
 
-export const short = h => h ? h.slice(0, 8) + '…' + h.slice(-6) : '';
+export const short = h => { h = h == null ? '' : String(h); return h ? h.slice(0, 8) + '…' + h.slice(-6) : ''; };
 export const txUrl = h => NET.local ? null : `${NET.explorer}/tx/${h}`;
 export const addrUrl = a => NET.local ? null : `${NET.explorer}/address/${a}`;

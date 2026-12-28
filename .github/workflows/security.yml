@@ -31,14 +31,15 @@ jobs:
       - name: Build the contract
         working-directory: chain
         run: npm ci && npx hardhat compile
-      - name: Install the analysers
-        run: pip install slither-analyzer==0.11.6 mythril==0.24.8 solc-select && solc-select install 0.8.28 && solc-select use 0.8.28
+      - name: Install Slither
+        run: pip install slither-analyzer==0.11.6
       - name: Slither (every detector, informational included)
         working-directory: chain
         run: slither . --hardhat-ignore-compile --filter-paths node_modules --fail-low
+      # Mythril's Python dependencies clash with Slither's, so it runs from its own image
       - name: Mythril (symbolic execution)
         working-directory: chain
-        run: myth analyze contracts/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22
+        run: docker run --rm -v "$PWD/contracts:/src" mythril/myth:0.24.8 analyze /src/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22
 
   codeql:
     name: CodeQL (JavaScript)

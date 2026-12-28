@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-28",
+ "rows": [
+  {
+   "name": "Home page, latest records",
+   "pass": true,
+   "shown": true,
+   "scripts_run": 0,
+   "elements_injected": 0,
+   "markup_shown_as_text": true,
+   "errors": []
+  },
+  {
+   "name": "Registry page, latest records",
+   "pass": true,
+   "shown": true,
+   "scripts_run": 0,
+   "elements_injected": 0,
+   "markup_shown_as_text": true,
+   "errors": []
+  },
+  {
+   "name": "Registry page, chip board",
+   "pass": true,
+   "shown": true,
+   "scripts_run": 0,
+   "elements_injected": 0,
+   "markup_shown_as_text": true,
+   "errors": []
+  },
+  {
+   "name": "Registry page, file lookup",
+   "pass": true,
+   "shown": true,
+   "scripts_run": 0,
+   "elements_injected": 0,
+   "markup_shown_as_text": true,
+   "errors": []
+  }
+ ]
+}
