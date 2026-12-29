@@ -39,5 +39,7 @@ for (const [name, label, what] of [['Registry contract (Slither, Mythril)', 'Myt
 { const s = await fetch(`https://api.securityscorecards.dev/projects/github.com/${REPO}`).then(r => r.ok ? r.json() : null).catch(() => null);
   row('OpenSSF Scorecard, passes at 5 / 10', !!s && s.score >= 5, s ? `${s.score} / 10 (${s.date?.slice(0, 10)}). Under 5: ${s.checks.filter(c => c.score >= 0 && c.score < 5).map(c => `${c.name} ${c.score}`).join(', ') || 'none'}. Most of these measure a project's age and team: one maintainer, so no second-person code review; under 90 days old; releases not signed; no fuzzing; Vulnerabilities counts the dev-tool advisories above` : 'not published yet'); }
 
+{ const b = await fetch('https://www.bestpractices.dev/projects/18990.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  row('OpenSSF Best Practices badge', b?.badge_level === 'passing' || /silver|gold/.test(b?.badge_level || ''), b ? `${b.badge_level} (${b.achieved_passing_at?.slice(0, 10) || 'not yet'}). Answered by the maintainer with links to the evidence, checked by the site's own tools: https://www.bestpractices.dev/projects/18990` : 'not available'); }
 fs.writeFileSync(path.join(here, 'audit_result.json'), JSON.stringify(out, null, 1));
 const pass = out.rows.filter(r => r.pass).length; console.log(`${pass}/${out.rows.length} checks pass`);

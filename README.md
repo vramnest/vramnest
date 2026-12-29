@@ -15,6 +15,8 @@
 
 <p align="center">
   <a href="https://github.com/vramnest/vramnest/actions/workflows/ci.yml"><img src="https://github.com/vramnest/vramnest/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://www.bestpractices.dev/projects/18990"><img src="https://www.bestpractices.dev/projects/18990/badge" alt="OpenSSF Best Practices"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/vramnest/vramnest"><img src="https://api.scorecard.dev/projects/github.com/vramnest/vramnest/badge" alt="OpenSSF Scorecard"></a>
   <a href="https://www.npmjs.com/package/vramnest"><img src="https://img.shields.io/npm/v/vramnest?color=4f7dff" alt="npm"></a>
   <a href="https://github.com/vramnest/vramnest/releases/latest"><img src="https://img.shields.io/github/v/release/vramnest/vramnest?label=release&color=4f7dff" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/vramnest/vramnest?color=4f7dff" alt="MIT licence"></a>

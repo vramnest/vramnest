@@ -493,7 +493,7 @@
     },
     {
      "pass": true,
-     "text": "npm audit, the contract's dev tools (Hardhat): 0 critical, 7 high, 9 moderate, 20 low. Used only to compile, test and deploy the contract on a developer's machine; not in the package, the site or the contract. The rest needs Hardhat 3"
+     "text": "npm audit, the contract's dev tools (Hardhat): 0 critical, 0 high, 6 moderate, 15 low. Used only to compile, test and deploy the contract on a developer's machine; not in the package, the site or the contract. The rest needs Hardhat 3"
     },
     {
      "pass": true,
@@ -501,18 +501,22 @@
     },
     {
      "pass": true,
-     "text": "Mythril 0.24.8 (symbolic execution) and Slither in CI: success for 1faf4dc, Linux, on every push: 0 issues"
+     "text": "Mythril 0.24.8 (symbolic execution) and Slither in CI: success for a19fd1e, Linux, on every push: 0 issues"
     },
     {
      "pass": true,
-     "text": "CodeQL security-extended on the JavaScript: success for 1faf4dc, engine, command line and site: 0 results. Five queries are left out after reading every result they gave, with the reasons in .github/codeql/codeql-config.yml"
+     "text": "CodeQL security-extended on the JavaScript: success for a19fd1e, engine, command line and site: 0 results. Five queries are left out after reading every result they gave, with the reasons in .github/codeql/codeql-config.yml"
     },
     {
-     "pass": false,
-     "text": "OpenSSF Scorecard, passes at 5 / 10: 3.9 / 10 (2026-12-29). Under 5: Code-Review 0, Maintained 0, CII-Best-Practices 0, Signed-Releases 0, Vulnerabilities 0, Branch-Protection 0, Fuzzing 0, Dependency-Update-Tool 0, Contributors 0. Most of these measure a project's age and team: one maintainer, so no second-person code review; under 90 days old; releases not signed; no fuzzing; Vulnerabilities counts the dev-tool advisories above"
+     "pass": true,
+     "text": "OpenSSF Scorecard, passes at 5 / 10: 5.5 / 10 (2026-12-29). Under 5: Code-Review 0, Maintained 0, CII-Best-Practices 2, Signed-Releases 0, Fuzzing 0, Vulnerabilities 4, Contributors 0, Branch-Protection 3. Most of these measure a project's age and team: one maintainer, so no second-person code review; under 90 days old; releases not signed; no fuzzing; Vulnerabilities counts the dev-tool advisories above"
+    },
+    {
+     "pass": true,
+     "text": "OpenSSF Best Practices badge: passing (2026-12-29). Answered by the maintainer with links to the evidence, checked by the site's own tools: https://www.bestpractices.dev/projects/18990"
     }
    ],
-   "summary": "6/7 checks pass, 2026-12-29"
+   "summary": "8/8 checks pass, 2026-12-29"
   }
  ]
 }
