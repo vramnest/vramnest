@@ -1,0 +1,31 @@
+# Dependabot opens a pull request when a GitHub Action or a dev tool has a newer version or a security fix.
+# The vramnest package itself has no runtime dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /chain
+    schedule:
+      interval: weekly
+    groups:
+      hardhat:
+        patterns: ["*"]
+    ignore:
+      # Hardhat 3 changes the config and test setup; moving to it is a separate piece of work
+      - dependency-name: hardhat
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@nomicfoundation/hardhat-toolbox"
+        update-types: ["version-update:semver-major"]

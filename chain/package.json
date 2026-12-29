@@ -10,5 +10,13 @@
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^6.1.2",
     "hardhat": "^2.29.2"
+  },
+  "overrides": {
+    "lodash": "4.18.1",
+    "tmp": "0.2.7",
+    "serialize-javascript": "7.1.7",
+    "cookie": "0.7.2",
+    "bn.js@4": "4.12.3",
+    "diff@7": "8.0.3"
   }
 }

@@ -19,13 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       - name: Build the contract
@@ -44,7 +44,7 @@ jobs:
           # from binaries.soliditylang.org, checked against the SHA-256 the official list gives
           mkdir -p solcx && curl -sSfL -o solcx/solc-v0.8.28 https://binaries.soliditylang.org/linux-amd64/solc-linux-amd64-v0.8.28+commit.7893614a
           echo "9a0fb7e0db2c0641dbae1c5cc645dc686820c83af516226abb1c0a2f76636f25  solcx/solc-v0.8.28" | sha256sum -c - && chmod 755 solcx solcx/solc-v0.8.28
-          docker run --rm -v "$PWD/contracts:/src" -v "$PWD/solcx:/solcx:ro" -e SOLCX_BINARY_PATH=/solcx mythril/myth:0.24.8 analyze /src/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22 -o json > myth.json 2> myth.err || true
+          docker run --rm -v "$PWD/contracts:/src" -v "$PWD/solcx:/solcx:ro" -e SOLCX_BINARY_PATH=/solcx mythril/myth:0.24.8@sha256:49e11758e359d0b410f648df5bbcba28a52e091a78e4772b5c02b9043666b4ff analyze /src/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22 -o json > myth.json 2> myth.err || true
           test -s myth.json || echo "::warning title=Mythril stderr::$(tail -c 900 myth.err | tr "\n" " ")"
           cat myth.json; jq empty myth.json || echo "::warning title=Mythril output::$(head -c 600 myth.json | tr "\n" " ")"
           jq -r '.issues[]? | "::warning title=Mythril \(.["swc-id"]) \(.severity)::\(.title) in \(.function) line \(.lineno): \(.description | gsub("\n"; " "))"' myth.json
@@ -59,15 +59,15 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: github/codeql-action/init@v4
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           languages: javascript-typescript
           queries: security-extended
           config-file: ./.github/codeql/codeql-config.yml
-      - uses: github/codeql-action/analyze@v4
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           output: codeql-results
       # The analysis passes even when it finds something (alerts go to the Security tab): fail on any result
@@ -89,14 +89,14 @@ jobs:
       security-events: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ossf/scorecard-action@v2.6.0
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
         with:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
-      - uses: github/codeql-action/upload-sarif@v4
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           sarif_file: results.sarif
