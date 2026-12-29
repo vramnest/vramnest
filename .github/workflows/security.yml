@@ -39,7 +39,10 @@ jobs:
       # Mythril's Python dependencies clash with Slither's, so it runs from its own image
       - name: Mythril (symbolic execution)
         working-directory: chain
-        run: docker run --rm -v "$PWD/contracts:/src" mythril/myth:0.24.8 analyze /src/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22
+        run: |
+          docker run --rm -v "$PWD/contracts:/src" mythril/myth:0.24.8 analyze /src/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22 -o json > myth.json || true
+          cat myth.json
+          jq -e '.success == true and (.issues | length) == 0' myth.json
 
   codeql:
     name: CodeQL (JavaScript)
@@ -57,6 +60,15 @@ jobs:
           languages: javascript-typescript
           queries: security-extended
       - uses: github/codeql-action/analyze@v4
+        with:
+          output: codeql-results
+      # The analysis passes even when it finds something (alerts go to the Security tab): fail on any result
+      - name: No CodeQL results
+        run: |
+          n=$(jq -s '[.[].runs[].results[]] | length' codeql-results/*.sarif)
+          echo "CodeQL results: $n"
+          jq -r '.runs[].results[] | "\(.ruleId) \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine) \(.message.text)"' codeql-results/*.sarif
+          test "$n" -eq 0
 
   scorecard:
     name: OpenSSF Scorecard
