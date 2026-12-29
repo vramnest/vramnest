@@ -40,7 +40,11 @@ jobs:
       - name: Mythril (symbolic execution)
         working-directory: chain
         run: |
-          docker run --rm -v "$PWD/contracts:/src" mythril/myth:0.24.8 analyze /src/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22 -o json > myth.json || true
+          # The image fetches compilers from solc-bin.ethereum.org, which no longer answers: give it solc 0.8.28
+          # from binaries.soliditylang.org, checked against the SHA-256 the official list gives
+          curl -sSfL -o solc https://binaries.soliditylang.org/linux-amd64/solc-linux-amd64-v0.8.28+commit.7893614a
+          echo "9a0fb7e0db2c0641dbae1c5cc645dc686820c83af516226abb1c0a2f76636f25  solc" | sha256sum -c - && chmod +x solc
+          docker run --rm -v "$PWD/contracts:/src" -v "$PWD/solc:/usr/local/bin/solc:ro" -e SOLC=/usr/local/bin/solc mythril/myth:0.24.8 analyze /src/VramnestRegistry.sol --execution-timeout 600 --max-depth 22 -o json > myth.json || true
           cat myth.json; jq empty myth.json || echo "::warning title=Mythril output::$(head -c 600 myth.json | tr "\n" " ")"
           jq -r '.issues[]? | "::warning title=Mythril \(.["swc-id"]) \(.severity)::\(.title) in \(.function) line \(.lineno): \(.description | gsub("\n"; " "))"' myth.json
           jq -r 'select(.success != true) | "::warning title=Mythril error::\(.error | gsub("\n"; " ") | .[-900:])"' myth.json

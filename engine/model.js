@@ -15,7 +15,7 @@ export class Model {
       const n = s.reduce((a, b) => a * b, 1); if (t.data.length !== n) throw new Error(`${k}: expected ${s} got ${t.shape}`);
       this.w[k] = ready() ? place(t.data) : t.data;
     }
-    const extra = Object.keys(weights).filter(k => !this.shapes[k] && !/rotary_emb|lm_head\.weight$/.test(k));
+    const extra = Object.keys(weights).filter(k => !this.shapes[k] && !(k.includes('rotary_emb') || k.endsWith('lm_head.weight')));
     if (extra.length) throw new Error(`unexpected weights: ${extra.slice(0, 3).join(', ')}${extra.length > 3 ? '…' : ''}`);
     this.inv = invFreq(this.c); this.lora = null; this.full = false; this.g = null;
   }

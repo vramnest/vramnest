@@ -22,7 +22,22 @@ Useful to include: the version (`vramnest --version`), what you ran, what happen
 
 ## Not covered
 
-There has been no outside audit yet. Treat models you download as untrusted input, as with any tool.
+There has been no audit by a person or a firm. Free automated checks run on every push (`.github/workflows/security.yml`)
+and their results are on the Proof page (`tests/audit_check.mjs`): Slither and Mythril on the contract, CodeQL on the
+JavaScript, npm audit, the OpenSSF Scorecard, and `tests/hostile_card_check.mjs`, which records a card full of markup
+and script on a local chain and opens the site's pages. They find known kinds of mistakes, not every bug.
+
+The site sends a Content Security Policy: scripts only from vramnest.fun (and Cloudflare's analytics beacon), no
+inline event handlers, so text from the chain cannot run as code even if a page fails to escape it.
+
+Treat models you download as untrusted input, as with any tool.
+
+### Fixed
+
+- 2026-12-28: the home page's list of latest registry records did not escape the steps and losses of a card, so a
+  card recorded by anyone could have put markup and script on the page (stored XSS). Found by our own hostile-card
+  check; fixed before any such record existed (mainnet then had three records, all ours). The registry page and
+  the chip board already escaped this text.
 
 ## The registry contract
 
@@ -36,5 +51,5 @@ VramnestRegistry (`chain/contracts/VramnestRegistry.sol`, Robinhood Chain mainne
   decide whom to trust.
 - Names are limited to 80 bytes and cards to 8,192 bytes; the card is stored as its SHA-256 and emitted in full in
   the event log.
-- It has not been audited by an outside firm. The tests are in `chain/test/`, and `tests/registry_check.mjs`
-  compares the deployed code with a local build.
+- It has not been audited by a person or a firm. The tests are in `chain/test/`, `tests/registry_check.mjs`
+  compares the deployed code with a local build, and Slither (every detector) finds nothing.

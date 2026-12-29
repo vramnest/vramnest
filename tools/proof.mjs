@@ -36,6 +36,9 @@ if (fs.existsSync('tests/examples_result.json')) { const X = J('examples_result.
 // Registry (tests/registry_check.mjs): the contract on Robinhood Chain mainnet
 if (fs.existsSync('tests/registry_result.json')) { const G = J('registry_result.json');
   out.groups.push({ title: 'The model registry on Robinhood Chain', what: 'The contract tests, then mainnet itself: the deployed code, its Sourcify verification, and the first record.', how: 'node tests/registry_check.mjs', rows: G.rows, summary: `${G.rows.filter(r => r.pass).length}/${G.rows.length} checks pass` }); }
+// Free automated security checks (tests/audit_check.mjs): not an audit by a person
+if (fs.existsSync('tests/audit_result.json')) { const A = J('audit_result.json');
+  out.groups.push({ title: 'Free automated security checks', what: 'Static analysis and symbolic execution of the registry contract, CodeQL on the JavaScript, known vulnerabilities in dependencies, a hostile card against the site, and the OpenSSF Scorecard. These tools find known kinds of mistakes; they are not an audit by a person.', how: 'node tests/audit_check.mjs', rows: A.rows.map(r => ({ pass: r.pass, text: `${r.name}: ${r.detail}` })), summary: `${A.rows.filter(r => r.pass).length}/${A.rows.length} checks pass, ${A.date}` }); }
 fs.writeFileSync('site/data/proof.json', JSON.stringify(out, null, 1));
 console.log(out.groups.map(g => `${g.title}: ${g.rows.filter(r => r.pass).length}/${g.rows.length}`).join('\n'));
 await import('./pages.mjs'); // the Proof page is written from proof.json at build time

@@ -4,6 +4,12 @@
 #   to site/data/records.json. Downloaded models are parsed as untrusted data (see SECURITY.md).
 # - js/file-access-to-http: "file data is sent over the network". The registry client sends a file's
 #   SHA-256 to the RPC, and the test scripts send local files to local servers. Nothing secret is read.
+# - js/client-side-request-forgery: the playground fetches models from https://huggingface.co/<repo>/ (the host
+#   is fixed, the person types the repo), and the registry page's ?rpc= is accepted only for localhost rehearsals.
+# - js/missing-origin-check: the flagged handlers are Web Workers (playground, engine threads); a dedicated worker
+#   only receives messages from the page that started it, so there is no origin to check.
+# - js/file-system-race: check-then-write in local developer scripts (build, deploy, fetch-models); the one that
+#   writes a key, chain/scripts/new-wallet.js, already creates the file with flag "wx" and mode 0600.
 # Every other security-extended query runs, and any result fails the workflow.
 name: vramnest
 query-filters:
@@ -11,3 +17,9 @@ query-filters:
       id: js/http-to-file-access
   - exclude:
       id: js/file-access-to-http
+  - exclude:
+      id: js/client-side-request-forgery
+  - exclude:
+      id: js/missing-origin-check
+  - exclude:
+      id: js/file-system-race
