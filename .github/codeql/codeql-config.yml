@@ -1,0 +1,13 @@
+# CodeQL, security-extended. Two queries are left out after reading every result they gave (2026-12-29):
+# - js/http-to-file-access: "a download is written to disk". That is the job of the command line
+#   (vramnest pull / fetch-models save models from Hugging Face) and of the tools that save chain records
+#   to site/data/records.json. Downloaded models are parsed as untrusted data (see SECURITY.md).
+# - js/file-access-to-http: "file data is sent over the network". The registry client sends a file's
+#   SHA-256 to the RPC, and the test scripts send local files to local servers. Nothing secret is read.
+# Every other security-extended query runs, and any result fails the workflow.
+name: vramnest
+query-filters:
+  - exclude:
+      id: js/http-to-file-access
+  - exclude:
+      id: js/file-access-to-http

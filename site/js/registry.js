@@ -3,7 +3,7 @@ import { client, sha256, SCHEMA } from '/lib/engine/registry.js';
 import { NET, wallets, connect, record, rpc, short, txUrl, addrUrl } from './wallet.js';
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const C = NET.address ? client({ rpc: NET.rpc, address: NET.address, fromBlock: NET.fromBlock }) : null;
-const link = (url, text) => url ? `<a href="${url}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+const link = (url, text) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 const S = { file: null, fileHash: null, card: null, cardHash: null, wallet: null, account: null };
 
 // state line

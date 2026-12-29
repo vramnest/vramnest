@@ -43,7 +43,7 @@ jobs:
           docker run --rm -v "$PWD/contracts:/src" mythril/myth:0.24.8 analyze /src/VramnestRegistry.sol --solv 0.8.28 --execution-timeout 600 --max-depth 22 -o json > myth.json || true
           cat myth.json; jq empty myth.json || echo "::warning title=Mythril output::$(head -c 600 myth.json | tr "\n" " ")"
           jq -r '.issues[]? | "::warning title=Mythril \(.["swc-id"]) \(.severity)::\(.title) in \(.function) line \(.lineno): \(.description | gsub("\n"; " "))"' myth.json
-          jq -r 'select(.success != true) | "::warning title=Mythril error::\(.error)"' myth.json
+          jq -r 'select(.success != true) | "::warning title=Mythril error::\(.error | gsub("\n"; " ") | .[-900:])"' myth.json
           jq -e '.success == true and (.issues | length) == 0' myth.json
 
   codeql:
@@ -61,6 +61,7 @@ jobs:
         with:
           languages: javascript-typescript
           queries: security-extended
+          config-file: ./.github/codeql/codeql-config.yml
       - uses: github/codeql-action/analyze@v4
         with:
           output: codeql-results
