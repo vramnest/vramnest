@@ -6,8 +6,9 @@ export function card(){const g=new T.Group(),cool=new T.Group(),board=new T.Grou
  add(board,rb(7.6,4,.12,.05),mat.pcb);add(board,rb(7.5,3.9,.07,.03),mat.shell,0,0,-.17);add(board,rb(.09,4.5,1.35,.03),mat.steel,-3.86,.02,.42);for(let i=0;i<3;i++)add(board,rb(.12,.72,.24,.03),mat.dark,-3.9,1.1-i*.95,.38);
  add(board,rb(3.9,.36,.08,.02),mat.pcb,-1.1,-2.13,0);for(let i=0;i<34;i++)if(i!==9)add(board,new T.BoxGeometry(.07,.27,.1),mat.gold,-2.93+i*.111,-2.14,.005);add(board,rb(.95,.34,.42,.04),mat.dark,2.9,1.86,.22);
  const die=add(board,rb(1.62,1.62,.12,.05),mat.dark,0,0,.1);add(board,rb(1.16,1.16,.1,.03),mat.steel,0,0,.18);
- // the Vramnest V, etched into the chip's lid: a thin raised mark a little darker than the steel, like a maker's stamp
- const v=new T.Shape(),V=[[-.17,.15],[-.095,.15],[0,-.075],[.095,.15],[.17,.15],[.04,-.15],[-.04,-.15]];v.moveTo(...V[0]);for(const q of V.slice(1))v.lineTo(...q);v.closePath();add(board,new T.ExtrudeGeometry(v,{depth:.004,bevelEnabled:false}),P({color:0xb3b9c5,roughness:.34,metalness:.42}),0,0,.229);
+ // the Vramnest V, engraved in the chip's lid: a dark cut, with a bright lip along its lower edges where the light catches the groove
+ const vs=k=>{const v=new T.Shape(),V=[[-.22,.19],[-.125,.19],[0,-.1],[.125,.19],[.22,.19],[.05,-.19],[-.05,-.19]].map(([x,y])=>[x*k,y*k]);v.moveTo(...V[0]);for(const q of V.slice(1))v.lineTo(...q);v.closePath();return new T.ExtrudeGeometry(v,{depth:.001,bevelEnabled:false})};
+ for(const o of[add(board,vs(1.05),P({color:0xeef1f6,roughness:.22,metalness:.5}),0,-.008,.2304),add(board,vs(1),P({color:0x646b78,roughness:.75,metalness:.25}),0,0,.2312)])o.castShadow=o.receiveShadow=false; // marks this thin cast no shadow of their own
  const cap=new T.InstancedMesh(new T.BoxGeometry(.1,.055,.05),mat.gold,40),M=new T.Matrix4();for(let i=0;i<40;i++){const s=i%4,k=(Math.floor(i/4)-4.5)*.15;cap.setMatrixAt(i,M.makeTranslation(s<2?k:(s<3?-.92:.92),s<2?(s?-.92:.92):k,.08))}board.add(cap);
  for(let i=0;i<5;i++)add(board,rb(.3,.3,.22,.04),mat.dark,3.36,1.05-i*.52,.16);
  const at=[];for(const x of[-1.45,1.45])for(const y of[-.41,.41,-1.23,1.23])at.push([x,y]);for(const y of[1.34,-1.34])for(const x of[-.34,.34])at.push([x,y]);for(const x of[-2.2,2.2])for(const y of[-.41,.41,-1.23,1.23])at.push([x,y]);for(const x of[-2.95])for(const y of[-.41,.41,-1.23,1.23])at.push([x,y]);
