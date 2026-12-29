@@ -12,6 +12,7 @@ const HELP = `vramnest ${VERSION}: train and run open language models on your ow
   vramnest train <model> <files...> [options]      fine-tune on .txt, .md, .jsonl or an X archive's tweets.js
       --out DIR  --steps 200  --lr 2e-4  --batch 4  --seq 256  --rank 16  --alpha 32
       --targets q_proj,v_proj  --full  --per-line  --seed 1
+      --gpu   train on the graphics card (WebGPU); needs the optional webgpu package: npm install -g webgpu
   vramnest generate <model> --prompt TEXT [--adapter DIR] [--chat] [--max 120] [--temp 0.8] [--seed N]
   vramnest chat <model> [--adapter DIR]            talk to it in the terminal
   vramnest eval <model> <files...> [--adapter DIR] held-out loss and perplexity
@@ -39,7 +40,7 @@ async function writeCard(target, file, format, weights, name, m, adapter) {
   const run = adapter && fs.existsSync(path.join(adapter, 'vramnest.json')) ? JSON.parse(fs.readFileSync(path.join(adapter, 'vramnest.json'), 'utf8')) : null;
   const text = card({ engine: `vramnest ${VERSION}`, file: { name: path.basename(target), bytes: fs.statSync(file).size, format, weights }, base: await baseInfo(name, m.dir),
     data: run?.data_sha256 ? { sha256: run.data_sha256, tokens: run.tokens, pieces: run.pieces } : undefined,
-    training: run ? { mode: run.mode, steps: run.steps, lr: run.lr, seq: run.seq, batch: run.batch, seed: run.seed, rank: run.rank, loss_before: run.held_out_before, loss_best: run.held_out_best, loss_after: run.held_out_final ?? run.held_out_best, kept: run.kept } : undefined });
+    training: run ? { mode: run.mode, steps: run.steps, lr: run.lr, seq: run.seq, batch: run.batch, seed: run.seed, rank: run.rank, loss_before: run.held_out_before, loss_best: run.held_out_best, loss_after: run.held_out_final ?? run.held_out_best, kept: run.kept, ...(run.backend ? { backend: run.backend, gpu: run.gpu } : {}) } : undefined });
   const out = target + '.card.json'; fs.writeFileSync(out, text); return out; }
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2), o = args(rest);
@@ -68,14 +69,24 @@ async function main() {
     const texts = files.map(f => ({ name: f, text: fs.readFileSync(f, 'utf8') })), T = num(o.seq, 256), win = prepare(tok, texts, { T, perLine: !!o['per-line'], template: chat.template, special: chat.special, eos: m.eos[0] });
     const { train, held } = split(win); if (train.length < 1) throw new Error('not enough text to train on');
     if (o.full) model.full = true; else model.addLora({ r: num(o.rank, 16), alpha: num(o.alpha, 32), targets: o.targets ? String(o.targets).split(',') : TARGETS, seed: num(o.seed, 1) });
-    const steps = num(o.steps, 200), t = new Trainer(model, { lr: num(o.lr, o.full ? 5e-5 : 2e-4), steps, batch: num(o.batch, 4), seed: num(o.seed, 1) });
-    const trained = t.p.reduce((s, q) => s + q.d.length, 0); say(`${win.length} windows of up to ${T} tokens (${held.length} held out), ${trained.toLocaleString('en')} weights trained`);
-    const first = t.evaluate(held); say(`held-out loss before: ${first.toFixed(4)}`); const t0 = Date.now(), every = Math.max(1, Math.round(steps / 20));
-    for (let s = 1; s <= steps; s++) { const r = t.step(train); if (s % every === 0 || s === steps) { const h = t.evaluate(held); say(`step ${s}/${steps}  train ${r.loss.toFixed(4)}  held-out ${h.toFixed(4)}  ${((Date.now() - t0) / 1000).toFixed(0)} s`); } }
-    const final = t.evaluate(held); t.restoreBest(); const out = o.out || path.join('runs', path.basename(m.dir).replace(/^.*__/, '')); fs.mkdirSync(out, { recursive: true });
+    const steps = num(o.steps, 200), opt = { lr: num(o.lr, o.full ? 5e-5 : 2e-4), steps, batch: num(o.batch, 4), seed: num(o.seed, 1) };
+    // --gpu: the card trains on copies of the weights; if it cannot start or fails, the processor starts again from the same weights
+    let t = null, where = 'cpu', first, final, t0;
+    if (o.gpu) { try { const { gpuForNode } = await import('./gpu.js'), api = await gpuForNode(), { fastTrainer } = await import('../engine/gpu/model.js'); t = await fastTrainer(model, opt, { api }); where = 'webgpu'; say(`fast mode: training on ${t.card} through WebGPU`); }
+      catch (e) { say(`fast mode is not available: ${e.message}. Training on the processor.`); } }
+    for (;;) {
+      t = t || new Trainer(model, opt);
+      try {
+        const trained = t.p.reduce((s, q) => s + (q.n ?? q.d.length), 0); say(`${win.length} windows of up to ${T} tokens (${held.length} held out), ${trained.toLocaleString('en')} weights trained`);
+        first = await t.evaluate(held); say(`held-out loss before: ${first.toFixed(4)}`); t0 = Date.now(); const every = Math.max(1, Math.round(steps / 20));
+        for (let s = 1; s <= steps; s++) { const r = await t.step(train); if (s % every === 0 || s === steps) { const h = await t.evaluate(held); say(`step ${s}/${steps}  train ${r.loss.toFixed(4)}  held-out ${h.toFixed(4)}  ${((Date.now() - t0) / 1000).toFixed(0)} s`); } }
+        final = await t.evaluate(held); t.restoreBest(); if (t.finish) await t.finish(); break;
+      } catch (e) { if (where !== 'webgpu' || e.name !== 'GpuFailed') throw e; say(`fast mode stopped: ${e.message}. Starting again on the processor.`); t = null; where = 'cpu'; }
+    }
+    const out = o.out || path.join('runs', path.basename(m.dir).replace(/^.*__/, '')); fs.mkdirSync(out, { recursive: true });
     if (o.full) for (const [f, b] of Object.entries(hfModel(model))) fs.writeFileSync(path.join(out, f), b);
     else for (const [f, b] of Object.entries(peftAdapter(model, { base: name }))) fs.writeFileSync(path.join(out, f), b);
-    fs.writeFileSync(path.join(out, 'vramnest.json'), JSON.stringify({ base: name, steps, mode: o.full ? 'full' : 'lora', rank: o.full ? undefined : num(o.rank, 16), lr: num(o.lr, o.full ? 5e-5 : 2e-4), seq: T, batch: num(o.batch, 4), seed: num(o.seed, 1), held_out_before: first, held_out_best: t.bestLoss, held_out_final: final, best_step: t.bestStep, kept: 'best', data_sha256: textHash(texts.map(x => x.text).join('\n')), tokens: win.reduce((s, w) => s + w.ids.length - 1, 0), pieces: win.length, seconds: (Date.now() - t0) / 1000 }, null, 2));
+    fs.writeFileSync(path.join(out, 'vramnest.json'), JSON.stringify({ base: name, steps, mode: o.full ? 'full' : 'lora', rank: o.full ? undefined : num(o.rank, 16), lr: num(o.lr, o.full ? 5e-5 : 2e-4), seq: T, batch: num(o.batch, 4), seed: num(o.seed, 1), held_out_before: first, held_out_best: t.bestLoss, held_out_final: final, best_step: t.bestStep, kept: 'best', ...(where === 'webgpu' ? { backend: 'webgpu', gpu: t.card } : {}), data_sha256: textHash(texts.map(x => x.text).join('\n')), tokens: win.reduce((s, w) => s + w.ids.length - 1, 0), pieces: win.length, seconds: (Date.now() - t0) / 1000 }, null, 2));
     say(`best held-out loss ${t.bestLoss.toFixed(4)} at step ${t.bestStep} (from ${first.toFixed(4)}), saved in ${out}`); return; }
   if (cmd === 'eval') { const { evaluate } = await import('../engine/train.js'); const win = prepare(tok, o._.slice(1).map(f => ({ name: f, text: fs.readFileSync(f, 'utf8') })), { T: num(o.seq, 256), template: chat.template, special: chat.special, eos: m.eos[0] }); const l = evaluate(model, win); console.log(`loss ${l.toFixed(4)}  perplexity ${Math.exp(l).toFixed(2)}  (${win.length} windows)`); return; }
   if (cmd === 'generate') { let text = String(o.prompt ?? ''); if (o.chat) text = render(chat.template, [{ role: 'user', content: text }], { ...chat.special, add_generation_prompt: true });

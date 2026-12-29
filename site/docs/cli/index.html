@@ -23,6 +23,7 @@
 <tr><td><code>--rank R</code>, <code>--alpha A</code></td><td>16, 32</td><td>LoRA size and scale</td></tr>
 <tr><td><code>--targets a,b</code></td><td>all seven</td><td>Which projections get LoRA: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj</td></tr>
 <tr><td><code>--full</code></td><td>off</td><td>Train every weight in place of LoRA</td></tr>
+<tr><td><code>--gpu</code></td><td>off</td><td>Train on the graphics card through WebGPU (fast mode, from 0.3.0). Node has no WebGPU of its own, so this needs the optional <code>webgpu</code> package: <code>npm install -g webgpu</code> (about 140 MB). Without a usable card it says why and trains on the processor. Results are very close to processor mode, not bit for bit the same</td></tr>
 <tr><td><code>--per-line</code></td><td>off</td><td>For plain text: each line is its own document (default: blank lines split documents)</td></tr>
 <tr><td><code>--seed N</code></td><td>1</td><td>Same seed, same run</td></tr></tbody></table></div>
 <h2>generate</h2><pre><code>vramnest generate &lt;model&gt; --prompt TEXT [--adapter DIR] [--chat] [--max 120] [--temp 0.8] [--seed N]</code></pre><p><code>--chat</code> wraps the prompt in the model's chat template. <code>--temp 0</code> always picks the most likely token.</p>

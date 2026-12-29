@@ -2,7 +2,7 @@
 <section class="head"><div class="wrap">
   <span class="eyebrow">Playground</span>
   <h1>Train a model in this tab.</h1>
-  <p class="sub">The same engine as the command line, running on your processor through WebAssembly. Your text stays in this tab: nothing is uploaded.</p>
+  <p class="sub">The same engine as the command line, running on your processor through WebAssembly, or training on your graphics card through WebGPU when this browser has one. Your text stays in this tab: nothing is uploaded.</p>
 </div></section>
 
 <section class="wrap lab">
@@ -24,7 +24,9 @@
       <div class="set">
         <fieldset><legend>Steps</legend><div class="seg" id="steps"></div></fieldset>
         <fieldset><legend>Method</legend><div class="seg" id="mode"></div></fieldset>
+        <fieldset id="where" hidden><legend>Run on</legend><div class="seg" id="dev"></div></fieldset>
       </div>
+      <p class="muted small" id="devnote" hidden></p>
       <div class="row"><button class="btn p" id="go" disabled>Start training</button><button class="btn" id="stop" hidden>Stop</button><span id="eta" class="muted small"></span></div>
       <div class="chart"><canvas id="loss" aria-label="Loss during training" role="img"></canvas><div class="legend"><span class="k tr">training loss</span><span class="k he">held-out loss</span></div></div>
       <p id="msg" class="muted small" role="status"></p>

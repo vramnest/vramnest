@@ -2,7 +2,7 @@
 // It runs the same engine code as the command line, from /lib/engine/.
 import * as heap from '/lib/engine/heap.js'; import { fromFiles, ggufTokens } from '/lib/engine/bundle.js'; import { prepare, split } from '/lib/engine/data.js';
 import { Trainer } from '/lib/engine/train.js'; import { generate } from '/lib/engine/generate.js'; import { render } from '/lib/engine/chat.js'; import { TARGETS } from '/lib/engine/model.js';
-import { writeGguf, modelfile } from '/lib/engine/gguf.js'; import { peftAdapter, hfModel } from '/lib/engine/export.js'; import { count, readConfig } from '/lib/engine/config.js'; import { card, sha256 } from '/lib/engine/registry.js';
+import { writeGguf, modelfile } from '/lib/engine/gguf.js'; import { peftAdapter, hfModel } from '/lib/engine/export.js'; import { count, readConfig } from '/lib/engine/config.js'; import { card, sha256 } from '/lib/engine/registry.js'; import { openGpu } from '/lib/engine/gpu/device.js'; import { fastTrainer } from '/lib/engine/gpu/model.js';
 const VERSION = '0.2.0'; // kept equal to package.json by tests/registry.test.js
 let files = null, buffers = null, m = null, stop = false, src = null, trained = null, adapter = null, baseHash = null, run = null;
 const post = (type, o = {}, tr) => self.postMessage({ type, ...o }, tr || []);
@@ -27,25 +27,38 @@ async function load({ source, repo }) {
   const got = await fetchAll(src.base, [['config.json', 1], ['tokenizer.json', 1], ['tokenizer_config.json', 0], ['chat_template.jinja', 0], ['model.safetensors', 1, 1]], src.name);
   files = { config: got['config.json'], tokenizer: got['tokenizer.json'], tokenizerConfig: got['tokenizer_config.json'], chatTemplate: got['chat_template.jinja'] }; buffers = [got['model.safetensors']]; baseHash = null;
   post('progress', { what: 'Placing the weights in memory', got: 1, total: 1 }); build();
-  const c = readConfig(m.config); post('loaded', { name: src.name, params: count(c), layers: c.L, hidden: c.h, vocab: c.V, ctx: Math.min(c.maxPos || 2048, 2048), chat: !!m.chat.template, kernels: k });
+  // fast mode is offered only for a real card: a software one (SwiftShader and the like) is slower than the processor
+  let gpu = null; try { const g = await openGpu(); if (g && !g.info.fallback) gpu = { name: g.info.name }; } catch {}
+  const c = readConfig(m.config); post('loaded', { name: src.name, params: count(c), layers: c.L, hidden: c.h, vocab: c.V, ctx: Math.min(c.maxPos || 2048, 2048), chat: !!m.chat.template, kernels: k, gpu });
 }
 const pause = () => new Promise(r => setTimeout(r, 0));
-async function train({ texts, steps = 80, mode = 'full', lr, seq = 64, batch = 8, rank = 16, keep = 'final' }) {
+async function train({ texts, steps = 80, mode = 'full', lr, seq = 64, batch = 8, rank = 16, keep = 'final', fast = false }) {
   build(); stop = false; run = null; // always from the original weights
   const win = prepare(m.tok, texts, { T: seq, template: m.chat.template, special: m.chat.special, eos: m.eos[0] }), { train, held } = split(win);
   if (train.length < 2) throw new Error('That is too little text. Give it at least a few paragraphs.');
   if (mode === 'full') m.model.full = true; else m.model.addLora({ r: rank, alpha: rank * 2, targets: TARGETS, seed: 1 });
-  const t = new Trainer(m.model, { lr: lr ?? (mode === 'full' ? 3e-4 : 2e-3), steps, batch, seed: 1 }), tokens = win.reduce((s, w) => s + w.ids.length - 1, 0);
-  const n = t.p.reduce((s, q) => s + q.d.length, 0), before = t.evaluate(held), t0 = performance.now(); post('started', { windows: win.length, held: held.length, tokens, trained: n, before });
-  const every = Math.max(1, Math.round(steps / 30));
-  let done = 0;
-  for (let s = 1; s <= steps && !stop; s++) { done = s; const r = t.step(train), h = s % every === 0 || s === steps ? t.evaluate(held) : null; post('step', { s, steps, loss: r.loss, held: h, seconds: (performance.now() - t0) / 1000 }); await pause(); }
-  // on a few kilobytes the held-out piece is tiny, so by default the last weights are kept (the style you asked for), not the best-scoring ones
-  const final = t.evaluate(held); if (keep === 'best') t.restoreBest();
-  // for the training card: settings and fingerprints only; the text itself never leaves this tab
-  run = { data: { sha256: await sha256(texts.map(x => x.text).join('\n')), tokens, pieces: win.length }, training: { mode, steps: done, lr: lr ?? (mode === 'full' ? 3e-4 : 2e-3), seq, batch, seed: 1, rank: mode === 'lora' ? rank : undefined, loss_before: before, loss_best: t.bestLoss, loss_after: final, kept: keep } };
-  trained = { mode, before, best: t.bestLoss, bestStep: t.bestStep, final, keep, seconds: (performance.now() - t0) / 1000, stopped: stop };
-  post('trained', trained);
+  const opt = { lr: lr ?? (mode === 'full' ? 3e-4 : 2e-3), steps, batch, seed: 1 }, tokens = win.reduce((s, w) => s + w.ids.length - 1, 0);
+  // fast mode works on copies on the card: if it fails, the processor starts again from the same untouched weights
+  let t = null, where = 'cpu', why = null;
+  if (fast) { try { t = await fastTrainer(m.model, opt); where = 'webgpu'; } catch (e) { why = e.message; } }
+  for (;;) {
+    if (!t) t = new Trainer(m.model, opt);
+    try { await loop(t, where, why); break; }
+    catch (e) { if (where !== 'webgpu' || e.name !== 'GpuFailed') throw e; why = e.message; t = null; where = 'cpu'; }
+  }
+  async function loop(t, where, why) {
+    const n = t.p.reduce((s, q) => s + (q.n ?? q.d.length), 0), before = await t.evaluate(held), t0 = performance.now();
+    post('started', { windows: win.length, held: held.length, tokens, trained: n, before, where, card: where === 'webgpu' ? t.card : null, fallback: why });
+    const every = Math.max(1, Math.round(steps / 30)); let done = 0;
+    for (let s = 1; s <= steps && !stop; s++) { done = s; const r = await t.step(train), h = s % every === 0 || s === steps ? await t.evaluate(held) : null; post('step', { s, steps, loss: r.loss, held: h, seconds: (performance.now() - t0) / 1000 }); await pause(); }
+    // on a few kilobytes the held-out piece is tiny, so by default the last weights are kept (the style you asked for), not the best-scoring ones
+    const final = await t.evaluate(held); if (keep === 'best') t.restoreBest();
+    if (t.finish) await t.finish(); // the card's numbers back into the model, which writes and exports on the processor
+    // for the training card: settings and fingerprints only; the text itself never leaves this tab
+    run = { data: { sha256: await sha256(texts.map(x => x.text).join('\n')), tokens, pieces: win.length }, training: { mode, steps: done, lr: opt.lr, seq, batch, seed: 1, rank: mode === 'lora' ? rank : undefined, loss_before: before, loss_best: t.bestLoss, loss_after: final, kept: keep, ...(where === 'webgpu' ? { backend: 'webgpu', gpu: t.card } : {}) } };
+    trained = { mode, before, best: t.bestLoss, bestStep: t.bestStep, final, keep, seconds: (performance.now() - t0) / 1000, stopped: stop, where, card: where === 'webgpu' ? t.card : null };
+    post('trained', trained);
+  }
 }
 async function write({ prompt, chat, max = 80, temperature = .8, seed = 7, id }) {
   const text = chat && m.chat.template ? render(m.chat.template, [{ role: 'user', content: prompt }], { ...m.chat.special, add_generation_prompt: true }) : prompt;

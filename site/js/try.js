@@ -1,7 +1,7 @@
 // Playground page: talks to try-worker.js, draws the loss, keeps the before/after card.
 import { zip } from './zip.js'; import { sha256 } from '/lib/engine/registry.js';
 const $ = i => document.getElementById(i), W = new Worker('/js/try-worker.js', { type: 'module' });
-const S = { src: 'nest', info: null, busy: false, steps: 150, mode: 'full', curve: [], held: [], before: null, base: null, preset: null };
+const S = { src: 'nest', info: null, busy: false, steps: 150, mode: 'full', dev: 'cpu', curve: [], held: [], before: null, base: null, preset: null };
 const PRESETS = { nest: [['recipes', 'Recipes', 'recipes.txt', 'Pancakes.'], ['lighthouse', 'Lighthouse log', 'lighthouse.txt', 'Tuesday. Fog'], ['own', 'My own text', null, 'Once upon a time']], chat: [['support', 'Help desk answers', 'support.jsonl', 'How do I reset my password?'], ['recipes', 'Recipes', 'recipes.txt', 'Pancakes.'], ['own', 'My own text', null, 'What can you do?']] };
 const STEPS = { nest: [40, 80, 160], chat: [10, 30, 60] };
 function seg(id, list, key) { const el = $(id); el.textContent = ''; for (const [v, t] of list) { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'radio'; i.name = id; i.value = v; i.checked = S[key] == v; i.onchange = () => { S[key] = isNaN(+v) ? v : +v; eta(); }; l.append(i, t); el.append(l); } }
@@ -18,10 +18,13 @@ function presets() {
   box.querySelector('button').click();
   seg('steps', STEPS[kind].map(v => [v, String(v)]), 'steps'); S.steps = STEPS[kind][1]; seg('steps', STEPS[kind].map(v => [v, String(v)]), 'steps');
   S.mode = kind === 'chat' ? 'lora' : 'full'; seg('mode', [['full', 'Full'], ['lora', 'LoRA']], 'mode');
+  const g = S.info?.gpu; $('where').hidden = $('devnote').hidden = !g;
+  if (g) { S.dev = 'gpu'; seg('dev', [['gpu', 'Graphics card'], ['cpu', 'Processor']], 'dev'); $('devnote').textContent = `Fast mode: training runs on ${g.name} through WebGPU, then writing and the files are made on the processor. The card adds numbers in a different order, so results are very close to processor mode, not identical. If the card fails, training starts again on the processor.`; } else S.dev = 'cpu';
   $('prl').textContent = S.info?.chat && S.src !== 'nest' ? 'Ask a question' : 'Give it a start'; eta();
 }
 function count() { const n = $('txt').value.length; $('count').textContent = n ? `· ${n.toLocaleString('en')} characters` : ''; }
-function eta() { const per = S.src === 'nest' ? 1.2 : 14; $('eta').textContent = S.info ? `about ${S.steps * per < 90 ? Math.round(S.steps * per / 10) * 10 + ' seconds' : Math.round(S.steps * per / 60) + ' min'} on a recent laptop` : ''; }
+// seconds per step measured on a 2021 laptop (Ryzen 5 5600H; its integrated Radeon for fast mode)
+function eta() { const per = (S.src === 'nest' ? 1.2 : 14) / (S.dev === 'gpu' ? (S.src === 'nest' ? 3 : 2) : 1); $('eta').textContent = S.info ? `about ${S.steps * per < 90 ? Math.round(S.steps * per / 10) * 10 + ' seconds' : Math.round(S.steps * per / 60) + ' min'} on a recent laptop` : ''; }
 $('txt').oninput = () => { count(); S.preset = { name: /^\s*\{/.test($('txt').value) ? 'my-text.jsonl' : 'my-text.txt', prompt: $('pr').value }; document.querySelectorAll('#presets button').forEach(x => x.setAttribute('aria-pressed', 'false')); };
 $('files').onchange = async e => { const fs = [...e.target.files]; if (!fs.length) return; let text = ''; for (const f of fs) text += (text ? '\n\n' : '') + await f.text(); $('txt').value = text; S.preset = { name: fs.length === 1 ? fs[0].name : 'files.txt', prompt: $('pr').value }; count(); };
 document.querySelectorAll('.mdl input').forEach(i => i.onchange = () => load(i.value));
@@ -29,7 +32,7 @@ document.querySelectorAll('.mdl input').forEach(i => i.onchange = () => load(i.v
 $('go').onclick = () => { const text = $('txt').value.trim(); if (text.length < 200) { $('msg').textContent = 'Give it a little more text: a few paragraphs at least.'; return; }
   S.curve = []; S.held = []; draw(); setBusy(true); $('stop').hidden = false; $('msg').textContent = 'Preparing the text…';
   const prompt = $('pr').value || 'Once upon a time'; S.base = prompt; S.beforeId = 'before'; W.postMessage({ type: 'write', prompt, chat: chatMode(), max: 60, temperature: .7, seed: 3, id: 'before' });
-  W.postMessage({ type: 'train', texts: [{ name: S.preset?.name || 'my-text.txt', text }], steps: S.steps, mode: S.mode, seq: S.src === 'nest' ? 64 : 96, batch: S.src === 'nest' ? 8 : 2 }); };
+  W.postMessage({ type: 'train', texts: [{ name: S.preset?.name || 'my-text.txt', text }], steps: S.steps, mode: S.mode, seq: S.src === 'nest' ? 64 : 96, batch: S.src === 'nest' ? 8 : 2, fast: S.dev === 'gpu' }); };
 $('stop').onclick = () => { W.postMessage({ type: 'stop' }); $('msg').textContent = 'Stopping after this step…'; };
 const chatMode = () => !!(S.info?.chat && S.src !== 'nest');
 $('ask').onsubmit = e => { e.preventDefault(); if (S.busy) return; setBusy(true); $('out').textContent = ''; W.postMessage({ type: 'write', prompt: $('pr').value || ' ', chat: chatMode(), max: chatMode() ? 120 : 100, temperature: .7, seed: (Math.random() * 1e6) | 0, id: 'ask' }); };
@@ -51,9 +54,9 @@ const MB = b => (b / 1e6).toFixed(b < 1e7 ? 1 : 0) + ' MB';
 W.onmessage = ({ data: d }) => {
   if (d.type === 'progress') $('load').textContent = d.total > 1 ? `${d.what}: ${MB(d.got)} of ${MB(d.total)}` : d.what + '…';
   else if (d.type === 'loaded') { S.info = d; const k = d.kernels; $('load').textContent = `${d.name === 'nest' ? 'Nest' : 'SmolLM2 135M Instruct'} is ready: ${d.params.toLocaleString('en')} weights, ${d.layers} layers.`; $('kern').textContent = k.simd ? `WebAssembly SIMD · ${k.threads} thread${k.threads > 1 ? 's' : ''}` : 'Plain JavaScript (slower)'; setBusy(false); presets(); $('ask').requestSubmit(); }
-  else if (d.type === 'started') $('msg').textContent = `Learning from ${d.tokens.toLocaleString('en')} tokens in ${d.windows} pieces (${d.held} held back to check it), ${d.trained.toLocaleString('en')} weights changing. Held-out loss before: ${d.before.toFixed(3)}.`;
+  else if (d.type === 'started') $('msg').textContent = (d.fallback ? `Fast mode could not go on (${d.fallback}), so this runs on the processor. ` : '') + (d.where === 'webgpu' ? `On ${d.card}. ` : '') + `Learning from ${d.tokens.toLocaleString('en')} tokens in ${d.windows} pieces (${d.held} held back to check it), ${d.trained.toLocaleString('en')} weights changing. Held-out loss before: ${d.before.toFixed(3)}.`;
   else if (d.type === 'step') { S.curve.push([d.s, d.loss]); if (d.held != null) S.held.push([d.s, d.held]); draw(d.steps); $('eta').textContent = `step ${d.s} of ${d.steps} · ${Math.round(d.seconds)} s`; }
-  else if (d.type === 'trained') { S.lora = d.mode === 'lora'; $('stop').hidden = true; $('msg').textContent = `${d.stopped ? 'Stopped. ' : ''}Held-out loss: ${d.before.toFixed(2)} before, ${d.best.toFixed(2)} at best (step ${d.bestStep}), ${d.final.toFixed(2)} at the end. The last weights are kept. ${Math.round(d.seconds)} seconds.`;
+  else if (d.type === 'trained') { S.lora = d.mode === 'lora'; $('stop').hidden = true; $('msg').textContent = `${d.stopped ? 'Stopped. ' : ''}Held-out loss: ${d.before.toFixed(2)} before, ${d.best.toFixed(2)} at best (step ${d.bestStep}), ${d.final.toFixed(2)} at the end. The last weights are kept. ${Math.round(d.seconds)} seconds${d.where === 'webgpu' ? ' on the graphics card' : ''}.`;
     W.postMessage({ type: 'write', prompt: S.base, chat: chatMode(), max: 60, temperature: .7, seed: 3, id: 'after' }); }
   else if (d.type === 'text') { if (d.id === 'ask') $('out').textContent = (chatMode() ? '' : $('pr').value) + d.text; }
   else if (d.type === 'wrote') {
