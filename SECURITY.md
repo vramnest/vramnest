@@ -52,4 +52,4 @@ VramnestRegistry (`chain/contracts/VramnestRegistry.sol`, Robinhood Chain mainne
 - Names are limited to 80 bytes and cards to 8,192 bytes; the card is stored as its SHA-256 and emitted in full in
   the event log.
 - It has not been audited by a person or a firm. The tests are in `chain/test/`, `tests/registry_check.mjs`
-  compares the deployed code with a local build, and Slither (every detector) finds nothing.
+  compares the deployed code with a local build, and Slither (every detector) and Mythril find nothing.

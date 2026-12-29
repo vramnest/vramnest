@@ -13,7 +13,7 @@ const out = { date: new Date().toISOString().slice(0, 10), rows: [] }, row = (na
 
 // 1. Slither, every detector
 { const json = path.join(root, 'chain', 'slither.tmp.json'); fs.rmSync(json, { force: true });
-  const r = sh(process.env.SLITHER || 'slither', ['.', '--hardhat-ignore-compile', '--filter-paths', 'node_modules', '--json', json], path.join(root, 'chain'));
+  const r = sh(process.env.SLITHER || 'slither', ['.', '--hardhat-ignore-compile', '--filter-paths', 'node_modules', '--json', 'slither.tmp.json'], path.join(root, 'chain'));
   const j = fs.existsSync(json) ? JSON.parse(fs.readFileSync(json)) : null; fs.rmSync(json, { force: true });
   if (!j) throw new Error('Slither did not run: ' + (r.stderr || r.error));
   const found = j.results?.detectors || [], ver = (sh(process.env.SLITHER || 'slither', ['--version']).stdout || '').trim(), det = ((r.stderr || '').match(/with (\d+) detectors/) || [])[1];
@@ -33,11 +33,11 @@ const audit = cwd => { const r = sh('npm', ['audit', '--json'], cwd); return JSO
 // 4. GitHub: the Security workflow's jobs for this commit, and the Scorecard
 const sha = process.argv[2] || execSync('git rev-parse HEAD', { cwd: root, encoding: 'utf8' }).trim();
 const runs = await fetch(`https://api.github.com/repos/${REPO}/commits/${sha}/check-runs?per_page=100`, { headers: { accept: 'application/vnd.github+json' } }).then(r => r.json());
-for (const [name, label, what] of [['Registry contract (Slither, Mythril)', 'Mythril 0.24.8 (symbolic execution) and Slither in CI', 'Linux, on every push'], ['CodeQL (JavaScript)', 'CodeQL security-extended on the JavaScript', 'engine, command line and site: 0 results allowed']]) {
+for (const [name, label, what] of [['Registry contract (Slither, Mythril)', 'Mythril 0.24.8 (symbolic execution) and Slither in CI', 'Linux, on every push: 0 issues'], ['CodeQL (JavaScript)', 'CodeQL security-extended on the JavaScript', 'engine, command line and site: 0 results. Five queries are left out after reading every result they gave, with the reasons in .github/codeql/codeql-config.yml']]) {
   const c = (runs.check_runs || []).find(x => x.name === name);
   row(label, c?.conclusion === 'success', c ? `${c.conclusion || c.status} for ${sha.slice(0, 7)}, ${what}` : `no run found for ${sha.slice(0, 7)}`); }
 { const s = await fetch(`https://api.securityscorecards.dev/projects/github.com/${REPO}`).then(r => r.ok ? r.json() : null).catch(() => null);
-  row('OpenSSF Scorecard', !!s, s ? `${s.score} / 10 (${s.date?.slice(0, 10)}). Lowest: ${s.checks.filter(c => c.score >= 0 && c.score < 5).map(c => `${c.name} ${c.score}`).join(', ') || 'none under 5'}` : 'not published yet'); }
+  row('OpenSSF Scorecard, passes at 5 / 10', !!s && s.score >= 5, s ? `${s.score} / 10 (${s.date?.slice(0, 10)}). Under 5: ${s.checks.filter(c => c.score >= 0 && c.score < 5).map(c => `${c.name} ${c.score}`).join(', ') || 'none'}. Most of these measure a project's age and team: one maintainer, so no second-person code review; under 90 days old; releases not signed; no fuzzing; Vulnerabilities counts the dev-tool advisories above` : 'not published yet'); }
 
 fs.writeFileSync(path.join(here, 'audit_result.json'), JSON.stringify(out, null, 1));
 const pass = out.rows.filter(r => r.pass).length; console.log(`${pass}/${out.rows.length} checks pass`);
