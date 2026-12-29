@@ -17,6 +17,9 @@ Node 20 or newer. Python is only needed for the deeper checks in `tests/` (see t
 
 ## Rules for changes
 
+- **New functionality comes with tests.** A pull request that adds a feature or fixes a bug adds a test in
+  `tests/` (or `chain/test/` for the contract) that fails without the change. `npm test` runs them, and CI
+  runs them on Linux, Windows and macOS for every push and pull request.
 - **Every number has to be checked.** A change to the model, tokenizer, chat templates or exports needs
   its test to still pass. If you change what a reference script produces, re-run it and commit the new
   record (`tests/ref/`, `tok_ref.json`, `chat_ref.json`).
