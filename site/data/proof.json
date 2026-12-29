@@ -479,6 +479,70 @@
    "summary": "6/6 checks pass"
   },
   {
+   "title": "Fast mode on a graphics card",
+   "what": "Training through WebGPU, checked against the processor engine: every gradient, whole training runs, and a card that fails half way. A card adds numbers in another order, so the answers are very close, not identical: on SmolLM2 (30 layers) the card is 1.7e-5 from the processor's plain JavaScript kernels, which add in float64, while the processor's own WebAssembly kernels are 2.2e-4 from them. Measured on AMD graphics (gcn-5), integrated, with the processor on 8 threads, 2026-12-29. CI runs the same checks on SwiftShader, a software card, for the answers only.",
+   "how": "node tests/gpu/run.mjs (a real card) · node tests/gpu/run.mjs --soft (SwiftShader)",
+   "rows": [
+    {
+     "pass": true,
+     "text": "tiny llama (untied output), full, 40 tokens: loss 1.5e-7 apart, worst of 21 gradients 1.4e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "tiny llama (untied output), lora, 40 tokens: loss 8.0e-8 apart, worst of 28 gradients 1.9e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "tiny qwen2 (biases, tied), full, 40 tokens: loss 2.2e-8 apart, worst of 26 gradients 1.7e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "tiny qwen2 (biases, tied), lora, 40 tokens: loss 5.3e-8 apart, worst of 28 gradients 1.2e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "tiny qwen3 (q/k norms), full, 40 tokens: loss 6.6e-8 apart, worst of 24 gradients 1.9e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "tiny qwen3 (q/k norms), lora, 40 tokens: loss 4.6e-8 apart, worst of 28 gradients 2.1e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "tiny mistral, full, 40 tokens: loss 1.5e-7 apart, worst of 21 gradients 1.4e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "tiny mistral, lora, 40 tokens: loss 8.0e-8 apart, worst of 28 gradients 1.9e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "Nest (real weights), full, 128 tokens: loss 1.3e-7 apart, worst of 47 gradients 4.9e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "Nest (real weights), lora, 128 tokens: loss 2.9e-7 apart, worst of 70 gradients 5.5e-6 (limit 0.0001)"
+    },
+    {
+     "pass": true,
+     "text": "SmolLM2-135M (real weights), lora, 128 tokens: loss 2.6e-7 apart, worst of 420 gradients 2.2e-4 (limit 0.001)"
+    },
+    {
+     "pass": true,
+     "text": "Nest full, 20 optimizer steps: loss 10.172 → 0.817 on both, at most 1.8e-5 apart at any step; held-out 9.85912 and 9.85912"
+    },
+    {
+     "pass": true,
+     "text": "Nest lora, 20 optimizer steps: loss 10.172 → 1.275 on both, at most 1.7e-5 apart at any step; held-out 9.48813 and 9.48813"
+    },
+    {
+     "pass": true,
+     "text": "Card lost after two steps: GpuFailed: the graphics card was lost (Device was destroyed.); the processor's weights untouched, and it trains on from them"
+    }
+   ],
+   "summary": "14/14 checks pass. One optimizer step on this machine: Nest full 4.3× (4100 against 944 tokens/s), Nest lora 3.4× (2895 against 845 tokens/s), SmolLM2-135M lora 3.5× (154 against 44 tokens/s). Speeds change with the machine and its power setting; an earlier run on the same laptop gave 2.2× to 3.5×."
+  },
+  {
    "title": "Free automated security checks",
    "what": "Static analysis and symbolic execution of the registry contract, CodeQL on the JavaScript, known vulnerabilities in dependencies, a hostile card against the site, and the OpenSSF Scorecard. These tools find known kinds of mistakes; they are not an audit by a person.",
    "how": "node tests/audit_check.mjs",

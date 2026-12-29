@@ -26,7 +26,7 @@ export async function openGpu({ powerPreference = 'high-performance', api = null
   const i = adapter.info || {};
   const info = { vendor: i.vendor || '', architecture: i.architecture || '', description: i.description || '', fallback: !!i.isFallbackAdapter,
     f16: requiredFeatures.length > 0, maxBuffer: Math.min(L.maxStorageBufferBindingSize, L.maxBufferSize) };
-  const V = { amd: 'AMD', nvidia: 'NVIDIA', intel: 'Intel', apple: 'Apple', qualcomm: 'Qualcomm', arm: 'Arm' }[info.vendor] || info.vendor;
+  const V = { amd: 'AMD', google: 'Google', nvidia: 'NVIDIA', intel: 'Intel', apple: 'Apple', qualcomm: 'Qualcomm', arm: 'Arm' }[info.vendor] || info.vendor;
   // Dawn in Node puts the driver in description and the card in device ("amd-radeon-tm-graphics"); Chrome usually leaves both empty
   const desc = /driver/i.test(info.description) ? '' : info.description, dev = (i.device || '').replace(/-tm\b/g, '').split('-').filter(Boolean).map(w => w.length <= 3 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)).join(' ');
   info.name = desc || dev || (V ? `${V} graphics${info.architecture ? ' (' + info.architecture + ')' : ''}` : 'your graphics card');

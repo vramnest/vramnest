@@ -35,7 +35,7 @@ ${ICONS}<link rel="preload" href="/fonts/instr.woff2" as="font" type="font/woff2
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap${wide ? ' wide' : ''}"><a class="logo" href="/" aria-label="Vramnest home">${LOGO}Vramnest</a>
 <nav class="links" id="links" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
-<div class="soc"><a data-link="x" aria-label="Vramnest on X">${X}</a><a data-link="telegram" aria-label="Vramnest on Telegram">${TG}</a></div>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X">${X}</a><a data-link="telegram" aria-label="Vramnest on Telegram">${TG}</a><a data-link="github" href="https://github.com/vramnest/vramnest" aria-label="Vramnest source on GitHub">${GH}</a></div>
 <a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
 <main id="main">${body}</main>
 <footer class="foot"><div class="wrap">
@@ -58,7 +58,7 @@ for (const f of fs.readdirSync(src).filter(f => f.endsWith('.html')).sort()) {
   const text = fs.readFileSync(path.join(src, f), 'utf8'), nl = text.indexOf('\n'), meta = JSON.parse(text.slice(0, nl)); let body = text.slice(nl + 1).replace(/<!--proof:([a-z0-9-]+)(?:\|([^>|]+))?-->/g, (_, s, l) => score(s, l));
   if (body.includes('<!--changelog-->')) { const { html, versions } = changelog(fs.readFileSync('CHANGELOG.md', 'utf8'));
     body = body.replace('<!--changelog-->', html).replace('<!--releases-->', versions.map(v => `<a href="#v${v}">${v}</a>`).join('')); }
-  if (body.includes('<!--docnav-->')) { const D = [['/docs/', 'Get started'], ['/docs/cli/', 'Command line'], ['/docs/data/', 'Your data'], ['/docs/training/', 'Training'], ['/docs/export/', 'Exports'], ['/docs/api/', 'Local API'], ['/docs/library/', 'Library'], ['/docs/faq/', 'Troubleshooting']];
+  if (body.includes('<!--docnav-->')) { const D = [['/docs/', 'Get started'], ['/docs/cli/', 'Command line'], ['/docs/data/', 'Your data'], ['/docs/training/', 'Training'], ['/docs/gpu/', 'Graphics card'], ['/docs/export/', 'Exports'], ['/docs/api/', 'Local API'], ['/docs/library/', 'Library'], ['/docs/faq/', 'Troubleshooting']];
     body = body.replace('<!--docnav-->', `<nav class="dnav" aria-label="Docs"><p class="muted small">Docs</p>${D.map(([h, t]) => `<a href="${h}"${h === meta.path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`); }
   if (body.includes('<div id="groups"></div>')) { const P = JSON.parse(fs.readFileSync(path.join(out, 'data', 'proof.json'), 'utf8')), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     body = body.replace('<p class="muted small" id="meta"></p>', `<p class="muted small" id="meta">Last run ${esc(P.date)} on ${esc(P.machine)}.</p>`).replace('<div id="groups"></div>', '<div id="groups">' + P.groups.map(g => { const ok = g.rows.filter(r => r.pass).length;

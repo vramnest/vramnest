@@ -63,9 +63,11 @@ if (only.includes('grads')) {
     if (!only.includes('smolonly')) for (const mode of ['full', 'lora']) await compare(label, Model.fromScratch(cfg, 2), 40, mode);
   const nest = await loadReal('/site/models/nest/');
   if (!only.includes('smolonly')) for (const mode of ['full', 'lora']) await compare('Nest (real weights)', new Model(nest.cfg, nest.w), 128, mode);
-  const smol = await loadReal('/tests/real/smol/');
-  await compare('SmolLM2-135M (real weights)', new Model(smol.cfg, smol.w), 128, 'lora', { top: 6 });
-  R.smolCfg = smol.cfg;
+  // SmolLM2's weights are not in the repository (tests/README.md says how to fetch them): skipped where they are missing, and on a software card
+  const has = !only.includes('soft') && (await fetch('/tests/real/smol/config.json', { method: 'HEAD' })).ok;
+  if (!has) log('  (SmolLM2-135M skipped: ' + (only.includes('soft') ? 'too slow on a software card' : 'its weights are not here') + ')');
+  const smol = has ? await loadReal('/tests/real/smol/') : null;
+  if (has) await compare('SmolLM2-135M (real weights)', new Model(smol.cfg, smol.w), 128, 'lora', { top: 6 });
 }
 
 // ---- 2. twenty optimizer steps ----

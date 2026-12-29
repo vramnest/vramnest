@@ -7,7 +7,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Vramnest home"><img src="/img/logo-64.png" srcset="/img/logo-96.png 2x" width="38" height="38" alt="">Vramnest</a>
 <nav class="links" id="links" aria-label="Main"><a href="/try/">Try it</a><a href="/plan/">Planner</a><a href="/engine/">Engine</a><a href="/docs/">Docs</a><a href="/learn/">Learn</a><a href="/proof/">Proof</a><a href="/registry/">Registry</a><a href="/roadmap/">Roadmap</a><a href="/token/">Token</a></nav>
-<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a></div>
+<div class="soc"><a data-link="x" aria-label="Vramnest on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a><a data-link="telegram" aria-label="Vramnest on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.2 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.3z"/></svg></a><a data-link="github" href="https://github.com/vramnest/vramnest" aria-label="Vramnest source on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a></div>
 <a class="btn p dl" href="/download/">Download</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
 <main id="main"><section class="head"><div class="wrap">
   <span class="eyebrow">Roadmap</span>
@@ -24,13 +24,14 @@
     <li><b>Same inputs, same file</b>: a training run can be repeated byte for byte<span class="chk"><a href="/proof/#same-inputs-same-file">2 of 2 checks pass</a></span></li>
     <li><b>Model registry</b> on Robinhood Chain: training cards for every export, record and check model files<span class="chk"><a href="/proof/#the-model-registry-on-robinhood-chain">6 of 6 checks pass</a> · <a href="/registry/#board">Live board</a></span></li>
     <li><b>WebAssembly SIMD kernels</b> with threads, 44× plain JavaScript<span class="chk"><a href="/proof/#speed">Measured on our machine</a></span></li>
+    <li><b>Fast mode for training</b> on a graphics card through WebGPU: in the playground now, <code>vramnest train --gpu</code> from 0.3.0<span class="chk"><a href="/proof/#fast-mode-on-a-graphics-card">14 of 14 checks pass</a> · <a href="/docs/gpu/">How it works</a></span></li>
     <li><b>Browser playground</b> with Nest, our 2.7M model, and SmolLM2 135M<span class="chk"><a href="/try/">Try it in this tab</a></span></li>
     <li><b>Command line</b>: pull, train, generate, chat, eval, export, serve, plan, tokens, fingerprint, verify<span class="chk"><a href="/download/">Download</a> · <a href="https://github.com/vramnest/vramnest/releases/tag/v0.2.0">Release 0.2.0</a></span></li>
     <li><b>Local API</b> in the OpenAI format, with streaming and API keys<span class="chk"><a href="/docs/api/">How to call it</a></span></li>
     <li><b>Memory planner</b> from real model configs<span class="chk"><a href="/plan/">Open the planner</a></span></li>
     <li><b>Open source</b> with an issue tracker and tests on Linux and Windows<span class="chk"><a href="https://github.com/vramnest/vramnest">Source</a> · <a href="https://github.com/vramnest/vramnest/actions">Test runs</a></span></li></ul></div>
   <div class="lane next"><h2><span class="tag wip">Building next</span></h2><ul>
-    <li><b>Graphics card kernels</b> through WebGPU, in the browser and in the terminal<span class="when">Built when the same checks against PyTorch pass on a graphics card, with measured speeds.</span></li>
+    <li><b>Writing on the graphics card</b>, and faster graphics card kernels<span class="when">Built when it beats the processor on a measured card and the checks still pass.</span></li>
     <li><b>16-bit weights in memory</b>, halving what a model needs<span class="when">Built when measured memory drops and the PyTorch checks still pass.</span></li>
     <li><b>QLoRA</b>: train adapters on a 4-bit model<span class="when">Built when an adapter trained this way loads in PEFT.</span></li>
     <li><b>Desktop app</b> for Windows, macOS and Linux, with a model library<span class="when">Built when each system has a download that was tested on that system.</span></li></ul></div>
@@ -38,7 +39,7 @@
     <li><b>Paid answers</b>: serve your model and get paid per answer</li>
     <li><b>Agent tools</b> with long-term memory</li>
     <li><b>More families</b>: Gemma, Phi, mixture-of-experts</li>
-    <li><b>Benchmarks</b> on common consumer graphics cards</li>
+    <li><b>Benchmarks</b> on common separate graphics cards (so far measured on one integrated card)</li>
     <li><b>Independent code review</b></li></ul></div>
 </section>
 </main>

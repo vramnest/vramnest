@@ -1,0 +1,27 @@
+{"title":"Fast mode on a graphics card","description":"Train on your graphics card through WebGPU, in the playground and with vramnest train --gpu: how to turn it on, what it changes, how fast it is, and its limits.","path":"/docs/gpu/","css":["/css/docs.css"]}
+<div class="wrap doc"><!--docnav--><article class="prose">
+<h1>Fast mode on a graphics card</h1>
+<p class="sub">Training can run on your graphics card through WebGPU. Processor mode stays the default and the reference; writing and exports still run on the processor.</p>
+<h2>Turn it on</h2>
+<p><b>In the playground.</b> When this browser has WebGPU and a real graphics card, step 2 shows <b>Run on: Graphics card / Processor</b>, with the card chosen. A software card (SwiftShader and the like) is not offered: it is slower than the processor. WebGPU is in Chrome and Edge, in Safari 26, and in Firefox on Windows; elsewhere the choice does not appear.</p>
+<p><b>In the command line</b> (from 0.3.0; on <a href="https://github.com/vramnest/vramnest">GitHub</a> now, not yet on npm):</p>
+<pre><code>npm install -g webgpu
+vramnest train nest notes.txt --gpu</code></pre>
+<p>Node has no WebGPU of its own, so <code>--gpu</code> uses the <code>webgpu</code> package (Google's Dawn, about 140 MB). Vramnest does not install it for you, and keeps no dependency on it: only people who want fast mode download it. Without it, or without a usable card, <code>--gpu</code> says why and trains on the processor.</p>
+<h2>What it changes</h2>
+<ul><li><b>Where the numbers are added up.</b> The weights, their gradients and the optimizer's state stay on the card for the whole run; one small read comes back per step (the loss and the gradient norm). At the end the trained weights come back to the processor, which writes, exports and records exactly as before.</li>
+<li><b>The answers, very slightly.</b> A card adds numbers in a different order, so results are very close to processor mode, not bit for bit the same. On SmolLM2 (30 layers) the card is closer to the processor's float64 JavaScript kernels than the processor's own WebAssembly kernels are. "Same inputs, same file" is a promise of processor mode only.</li>
+<li><b>The training card.</b> A file trained in fast mode says so: <code>"backend": "webgpu"</code> and the card's name. Processor cards are unchanged.</li></ul>
+<h2>If the card fails</h2>
+<p>The card trains on copies, so the processor's weights are untouched until the end. If the card is lost, runs out of memory, or the loss stops being a number, training starts again on the processor from those weights, and the playground or the terminal says why. This is checked by destroying the card after two steps.</p>
+<h2>How fast</h2>
+<p>One optimizer step, measured on a 2021 laptop (Ryzen 5 5600H on 8 threads, its integrated AMD Radeon graphics), 2026-12-29:</p>
+<div class="tbl"><table><thead><tr><th>Run</th><th>Processor</th><th>Graphics card</th><th>Faster</th></tr></thead><tbody><tr><td>Nest, full, 8 × 64 tokens</td><td>944 tokens/s</td><td>4100 tokens/s</td><td>4.3×</td></tr><tr><td>Nest, LoRA, 8 × 64 tokens</td><td>845 tokens/s</td><td>2895 tokens/s</td><td>3.4×</td></tr><tr><td>SmolLM2 135M, LoRA, 4 × 128 tokens</td><td>44 tokens/s</td><td>154 tokens/s</td><td>3.5×</td></tr></tbody></table></div>
+<p>Speeds change with the machine and its power setting: an earlier run on the same laptop gave 2.2× to 3.5×. A separate graphics card should do better; we have not measured one yet, so we make no claim for it. The matrix products reach about 100 GFLOP/s on this card, well short of what it can do, so there is room left.</p>
+<h2>Limits today</h2>
+<ul><li><b>Writing runs on the processor.</b> For one token at a time an integrated card is not faster here, so the card is used for training only.</li>
+<li><b>Memory.</b> Numbers are kept in 32-bit on the card. Integrated cards share the computer's memory, so large models with full fine-tuning may not fit; LoRA needs far less.</li>
+<li><b>Tested on</b> one integrated AMD card, in Chrome and with Dawn in Node, and on SwiftShader in CI. NVIDIA, Intel and Apple cards, Safari and Firefox are not tested yet.</li></ul>
+<h2>Is it correct?</h2>
+<p>Loss and every gradient against the processor engine on four model layouts (full and LoRA), Nest and SmolLM2; 20 optimizer steps compared step by step; and the failing card. <!--proof:fast-mode-on-a-graphics-card--> on a real card, and the same checks run on every change in CI on a software card.</p>
+</article></div>

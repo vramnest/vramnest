@@ -11,8 +11,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.1.self_attn.k_proj.weight",
    "tensors": 21,
-   "ms_cpu": 60.38499999046326,
-   "ms_gpu": 15.740000009536743,
+   "ms_cpu": 87.60499998927116,
+   "ms_gpu": 5.980000004172325,
    "pass": true
   },
   {
@@ -26,8 +26,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.1.mlp.gate_proj.lora_A",
    "tensors": 28,
-   "ms_cpu": 51.54000000655651,
-   "ms_gpu": 24.87999999523163,
+   "ms_cpu": 18.705000013113022,
+   "ms_gpu": 8.29500000178814,
    "pass": true
   },
   {
@@ -41,8 +41,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.1.self_attn.k_proj.bias",
    "tensors": 26,
-   "ms_cpu": 81.29500000178814,
-   "ms_gpu": 17.025000005960464,
+   "ms_cpu": 6.939999997615814,
+   "ms_gpu": 6.365000009536743,
    "pass": true
   },
   {
@@ -56,8 +56,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.0.self_attn.k_proj.lora_B",
    "tensors": 28,
-   "ms_cpu": 72.0300000011921,
-   "ms_gpu": 16.71000000834465,
+   "ms_cpu": 5.1400000005960464,
+   "ms_gpu": 10.239999994635582,
    "pass": true
   },
   {
@@ -71,8 +71,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.1.self_attn.q_proj.weight",
    "tensors": 24,
-   "ms_cpu": 13.069999992847443,
-   "ms_gpu": 17.16500000655651,
+   "ms_cpu": 19.20999999344349,
+   "ms_gpu": 10.300000011920929,
    "pass": true
   },
   {
@@ -86,8 +86,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.1.self_attn.q_proj.lora_A",
    "tensors": 28,
-   "ms_cpu": 12.569999992847443,
-   "ms_gpu": 16.865000009536743,
+   "ms_cpu": 7.690000012516975,
+   "ms_gpu": 8.925000011920929,
    "pass": true
   },
   {
@@ -101,8 +101,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.1.self_attn.k_proj.weight",
    "tensors": 21,
-   "ms_cpu": 10.299999997019768,
-   "ms_gpu": 16.79000000655651,
+   "ms_cpu": 5.685000002384186,
+   "ms_gpu": 8.215000003576279,
    "pass": true
   },
   {
@@ -116,8 +116,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.1.mlp.gate_proj.lora_A",
    "tensors": 28,
-   "ms_cpu": 9.909999996423721,
-   "ms_gpu": 16.814999997615814,
+   "ms_cpu": 6.5250000059604645,
+   "ms_gpu": 13.03999999165535,
    "pass": true
   },
   {
@@ -131,8 +131,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.4.self_attn.q_proj.weight",
    "tensors": 47,
-   "ms_cpu": 322.7749999910593,
-   "ms_gpu": 65.06499999761581,
+   "ms_cpu": 204.14499999582767,
+   "ms_gpu": 28.760000005364418,
    "pass": true
   },
   {
@@ -146,8 +146,8 @@
    "limit": 0.0001,
    "grad_worst_name": "model.layers.1.self_attn.q_proj.lora_B",
    "tensors": 70,
-   "ms_cpu": 388.6299999952316,
-   "ms_gpu": 85.46500000357628,
+   "ms_cpu": 188.00499999523163,
+   "ms_gpu": 35.690000012516975,
    "pass": true
   },
   {
@@ -161,8 +161,8 @@
    "limit": 0.001,
    "grad_worst_name": "model.layers.29.self_attn.k_proj.lora_B",
    "tensors": 420,
-   "ms_cpu": 6514.739999994636,
-   "ms_gpu": 2638.2999999970198,
+   "ms_cpu": 3187.7300000041723,
+   "ms_gpu": 2037.2300000041723,
    "pass": true
   }
  ],
@@ -279,31 +279,31 @@
    "label": "Nest",
    "mode": "full",
    "tokens_per_step": 512,
-   "ms_cpu": 1045.136250000447,
-   "ms_gpu": 299.93392857164145,
-   "tok_s_cpu": 489.88828011637816,
-   "tok_s_gpu": 1707.0426224811208,
-   "speedup": 3.4845549317399365
+   "ms_cpu": 542.1219999998808,
+   "ms_gpu": 124.88875000029802,
+   "tok_s_cpu": 944.4368610757589,
+   "tok_s_gpu": 4099.648687321943,
+   "speedup": 4.340839347007534
   },
   {
    "label": "Nest",
    "mode": "lora",
    "tokens_per_step": 512,
-   "ms_cpu": 1116.488749999553,
-   "ms_gpu": 417.15249999910594,
-   "tok_s_cpu": 458.58052756931494,
-   "tok_s_gpu": 1227.3688878793662,
-   "speedup": 2.676452256673389
+   "ms_cpu": 605.9870000004769,
+   "ms_gpu": 176.8679999999702,
+   "tok_s_cpu": 844.9026134217353,
+   "tok_s_gpu": 2894.8142117290085,
+   "speedup": 3.4262105072742326
   },
   {
    "label": "SmolLM2-135M",
    "mode": "lora",
    "tokens_per_step": 512,
-   "ms_cpu": 22860.060000002384,
-   "ms_gpu": 10485.144999995828,
-   "tok_s_cpu": 22.397141564805455,
-   "tok_s_gpu": 48.83098898491187,
-   "speedup": 2.180233082137775
+   "ms_cpu": 11745.520000010729,
+   "ms_gpu": 3333.132500000298,
+   "tok_s_cpu": 43.591088346836266,
+   "tok_s_gpu": 153.60925495759747,
+   "speedup": 3.523868313068766
   }
  ],
  "cpu": {
@@ -318,44 +318,15 @@
   "fallback": false,
   "f16": true,
   "maxBuffer": 2147483644,
-  "name": "amd gcn-5"
+  "name": "AMD graphics (gcn-5)",
+  "lost": "Device was destroyed."
  },
- "smolCfg": {
-  "architectures": [
-   "LlamaForCausalLM"
-  ],
-  "attention_bias": false,
-  "attention_dropout": 0,
-  "bos_token_id": 1,
-  "eos_token_id": 2,
-  "hidden_act": "silu",
-  "hidden_size": 576,
-  "initializer_range": 0.041666666666666664,
-  "intermediate_size": 1536,
-  "is_llama_config": true,
-  "max_position_embeddings": 8192,
-  "mlp_bias": false,
-  "model_type": "llama",
-  "num_attention_heads": 9,
-  "num_hidden_layers": 30,
-  "num_key_value_heads": 3,
-  "pad_token_id": 2,
-  "pretraining_tp": 1,
-  "rms_norm_eps": 0.00001,
-  "rope_interleaved": false,
-  "rope_scaling": null,
-  "rope_theta": 100000,
-  "tie_word_embeddings": true,
-  "torch_dtype": "bfloat16",
-  "transformers_version": "4.42.3",
-  "transformers.js_config": {
-   "kv_cache_dtype": {
-    "q4f16": "float16",
-    "fp16": "float16"
-   }
-  },
-  "use_cache": true,
-  "vocab_size": 49152
+ "fail": {
+  "error": "GpuFailed: the graphics card was lost (Device was destroyed.)",
+  "untouched": true,
+  "cpu_loss_after": 10.444367002898693,
+  "new_device_loss": 9.386465072631836,
+  "pass": true
  },
- "date": "2026-12-29T10:06:41.752Z"
+ "date": "2026-12-29T11:08:40.772Z"
 }

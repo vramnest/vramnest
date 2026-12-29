@@ -72,6 +72,22 @@ jobs:
       - name: Train both examples again and compare the GGUF files and cards byte for byte
         run: node tests/examples.test.mjs
 
+  gpu:
+    name: Fast mode on a software graphics card (SwiftShader)
+    # GitHub's machines have no graphics card. SwiftShader runs the same WebGPU shaders in software, so this
+    # checks that fast mode gives the processor's answers; it says nothing about speed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Loss and every gradient, 20 optimizer steps and a lost card, against the processor, in headless Chrome
+        run: node tests/gpu/run.mjs --soft --out gpu-soft.json
+
   build:
     name: Site, kernels and package are in step with their sources
     runs-on: ubuntu-latest
