@@ -7,7 +7,7 @@ export function card(){const g=new T.Group(),cool=new T.Group(),board=new T.Grou
  add(board,rb(3.9,.36,.08,.02),mat.pcb,-1.1,-2.13,0);for(let i=0;i<34;i++)if(i!==9)add(board,new T.BoxGeometry(.07,.27,.1),mat.gold,-2.93+i*.111,-2.14,.005);add(board,rb(.95,.34,.42,.04),mat.dark,2.9,1.86,.22);
  const die=add(board,rb(1.62,1.62,.12,.05),mat.dark,0,0,.1);add(board,rb(1.16,1.16,.1,.03),mat.steel,0,0,.18);
  // the Vramnest V, etched into the chip's lid: a thin raised mark a little darker than the steel, like a maker's stamp
- const v=new T.Shape(),V=[[-.3,.27],[-.17,.27],[0,-.13],[.17,.27],[.3,.27],[.07,-.27],[-.07,-.27]];v.moveTo(...V[0]);for(const q of V.slice(1))v.lineTo(...q);v.closePath();add(board,new T.ExtrudeGeometry(v,{depth:.008,bevelEnabled:false}),P({color:0x8e95a3,roughness:.5,metalness:.55}),0,0,.229);
+ const v=new T.Shape(),V=[[-.17,.15],[-.095,.15],[0,-.075],[.095,.15],[.17,.15],[.04,-.15],[-.04,-.15]];v.moveTo(...V[0]);for(const q of V.slice(1))v.lineTo(...q);v.closePath();add(board,new T.ExtrudeGeometry(v,{depth:.004,bevelEnabled:false}),P({color:0xb3b9c5,roughness:.34,metalness:.42}),0,0,.229);
  const cap=new T.InstancedMesh(new T.BoxGeometry(.1,.055,.05),mat.gold,40),M=new T.Matrix4();for(let i=0;i<40;i++){const s=i%4,k=(Math.floor(i/4)-4.5)*.15;cap.setMatrixAt(i,M.makeTranslation(s<2?k:(s<3?-.92:.92),s<2?(s?-.92:.92):k,.08))}board.add(cap);
  for(let i=0;i<5;i++)add(board,rb(.3,.3,.22,.04),mat.dark,3.36,1.05-i*.52,.16);
  const at=[];for(const x of[-1.45,1.45])for(const y of[-.41,.41,-1.23,1.23])at.push([x,y]);for(const y of[1.34,-1.34])for(const x of[-.34,.34])at.push([x,y]);for(const x of[-2.2,2.2])for(const y of[-.41,.41,-1.23,1.23])at.push([x,y]);for(const x of[-2.95])for(const y of[-.41,.41,-1.23,1.23])at.push([x,y]);
