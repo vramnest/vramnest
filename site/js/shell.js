@@ -7,7 +7,8 @@ for (const k of ['x', 'telegram', 'github']) $$(`[data-link="${k}"]`).forEach(a 
 // ticker and contract address: links.js first, then the live row in Supabase (filled by the team at launch, used as typed).
 // With only the CA filled, the ticker is read from the token contract (symbol()) on Robinhood Chain.
 const SB = 'https://ioavpqkpjobqbcdpeuuo.supabase.co/rest/v1/launch?id=eq.1&select=ticker,ca,buy', SBK = 'sb_publishable_h-Xr7esQ7PpnJ7P8VOGCnQ_OmJFhX1w';
-function showLaunch(ticker, ca) {
+function showLaunch(ticker, ca, buy) {
+  if (buy) $$('[data-buy]').forEach(a => { a.href = buy; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.removeAttribute('aria-disabled'); a.removeAttribute('role'); a.removeAttribute('title'); });
   if (ticker) $$('[data-ticker]').forEach(e => { e.textContent = ticker; e.classList.remove('soon'); });
   if (!ca) return;
   $$('[data-ca]').forEach(e => { e.textContent = ca.length > 20 ? ca.slice(0, 8) + '…' + ca.slice(-6) : ca; e.title = ca; e.classList.remove('soon'); });
@@ -22,7 +23,8 @@ async function symbolOf(ca) {
 showLaunch(L.ticker, L.ca);
 if (document.querySelector('[data-ticker],[data-ca]')) fetch(SB, { headers: { apikey: SBK } }).then(r => r.ok ? r.json() : []).then(async ([row]) => {
   if (!row) return; const ca = (row.ca || '').trim() || L.ca; let ticker = (row.ticker || '').trim() || L.ticker;
-  showLaunch(ticker, ca);
+  const buy = (row.buy || '').trim() || (ca ? 'https://www.ponsfamily.com/launchpad/' + ca : '');
+  showLaunch(ticker, ca, buy);
   if (!ticker && ca) { try { ticker = await symbolOf(ca); showLaunch(ticker, ''); } catch {} }
 }).catch(() => {});
 $$('[data-copy]').forEach(b => b.onclick = async () => { const t = document.getElementById(b.dataset.copy).innerText; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; } setTimeout(() => b.textContent = 'Copy', 1600); });
