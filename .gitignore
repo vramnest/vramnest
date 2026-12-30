@@ -42,3 +42,8 @@ release/
 
 # Hugging Face upload folders (node tools/hf.mjs)
 hf/
+
+# Social kit (X and Telegram copy and pictures), kept out of the repo
+SOCIAL-KIT/
+KIT-PRELAUNCH/
+KIT-PRELAUNCH-SRC/
