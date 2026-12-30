@@ -42,11 +42,11 @@ $('recgo').onclick = () => { setBusy(true); $('dlmsg').textContent = 'Writing th
 async function recordPanel(name, bytes, cardText) {
   const P = $('recpanel'), fileHash = await sha256(new Uint8Array(bytes)), W8 = await import('./wallet.js'); let wallet = null, account = null;
   P.hidden = false; P.innerHTML = `<div class="fp"><small>Fingerprint of ${name}</small>${fileHash}</div><div class="row"><button class="btn" id="rc">Connect wallet</button><button class="btn p" id="rg" disabled>Record on ${W8.NET.name}</button></div><p class="muted small" id="rm" role="status">${W8.NET.address ? 'Keep the ZIP: the record is only useful to someone who has this exact file.' : 'The registry is not on mainnet yet. Keep the ZIP; you can record it on the registry page later.'}</p>`;
-  const say = t => $('rm').innerHTML = t;
-  $('rc').onclick = async () => { const list = W8.wallets(); if (!list.length) return say('No wallet found in this browser. You can record the file later on the <a href="/registry/">registry page</a>.');
+  const say = t => $('rm').textContent = t, sayHtml = h => $('rm').innerHTML = h; // say: plain text (error messages); sayHtml: only our own links
+  $('rc').onclick = async () => { const list = W8.wallets(); if (!list.length) return sayHtml('No wallet found in this browser. You can record the file later on the <a href="/registry/">registry page</a>.');
     try { wallet = list[0].provider; account = await W8.connect(wallet); $('rc').textContent = W8.short(account); $('rg').disabled = !W8.NET.address; say('Connected.'); } catch (e) { say(e.code === 4001 ? 'You declined in the wallet.' : 'Could not connect: ' + e.message); } };
   $('rg').onclick = async () => { $('rg').disabled = true; let parent = null; try { parent = JSON.parse(cardText).base?.sha256 || null; } catch {}
-    try { const r = await W8.record(wallet, account, { file: fileHash, parent, name, cardText }, say); const u = W8.txUrl(r.hash); say(`Recorded. ${u ? `<a href="${u}" target="_blank" rel="noopener">See the transaction</a> · ` : ''}<a href="/registry/?file=${fileHash}">Open in the registry</a>`); }
+    try { const r = await W8.record(wallet, account, { file: fileHash, parent, name, cardText }, say); const u = W8.txUrl(r.hash); sayHtml(`Recorded. ${u ? `<a href="${u}" target="_blank" rel="noopener">See the transaction</a> · ` : ''}<a href="/registry/?file=${fileHash}">Open in the registry</a>`); }
     catch (e) { say(e.message); $('rg').disabled = false; } };
 }
 function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }

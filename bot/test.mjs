@@ -14,7 +14,7 @@ const del = c => c.some(x => x[0] === 'deleteMessage');
 let c = await run({ new_chat_members: [{ id: 9, first_name: 'Budi <b>' }] });
 check('welcomes a new member by name, escaped', /Welcome, Budi &lt;b&gt;/.test(sent(c)) && del(c));
 c = await run({ new_chat_members: [{ id: 10, first_name: 'SpamBot', is_bot: true }] }); check('no welcome for bots', !sent(c) && del(c));
-c = await run({ text: '/links' }); check('/links answers with the site', sent(c).includes('https://vramnest.fun/try'));
+c = await run({ text: '/links' }); check('/links answers with the site', /Playground: https:\/\/vramnest\.fun\/try\b/.test(sent(c)));
 c = await run({ text: '/ca@vramnest_bot' }); check('/ca before launch says not out yet', /not out yet/.test(sent(c)) && !/0x/.test(sent(c)));
 c = await run({ text: '/ca@otherbot' }); check('ignores commands for other bots', !calls.length);
 c = await run({ text: '/ca' }, { ...env, TICKER: '$TEST', CA: '0xabc', BUY: 'https://example.org/buy' }); check('/ca after launch gives the address and buy link', sent(c).includes('<code>0xabc</code>') && sent(c).includes('$TEST') && sent(c).includes('example.org/buy'));
