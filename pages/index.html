@@ -3,7 +3,10 @@
   <div class="view"><canvas id="c" role="img" aria-label="3D graphics card. Each memory chip holds one gigabyte. Lit chips are what the chosen model needs."></canvas><button type="button" class="btn" id="lid" aria-pressed="true">Close the card</button><p id="tip" aria-live="polite"></p></div>
   <div class="conf">
     <h1>Train your own AI on the card you already own.</h1>
-    <p class="sub">Vramnest fine-tunes open models on your files, on your computer, and hands you a file that runs in llama.cpp, Ollama or Hugging Face.</p>
+    <p class="sub plain">Give it your notes. It learns how you write. Nothing leaves your computer.</p>
+    <form class="hask" id="hask"><label for="hpr">Try it right here: give Nest a start, it writes the rest</label><div class="f"><input id="hpr" maxlength="160" autocomplete="off" placeholder="Once upon a time, a little robot" value=""><button class="btn p" id="hgo" aria-label="Write">Write</button></div>
+      <output id="hout" aria-live="polite"></output>
+      <p class="hnote" id="hnote">Nest is our 2.7M-weight model, trained only on children's stories. It runs in this tab (5 MB, once). <a href="/try/">Teach it your own text</a>.</p></form>
     <div class="token"><dl><dt>Ticker</dt><dd data-ticker class="soon">Coming soon</dd></dl><dl><dt>Contract address</dt><dd data-ca class="soon">Coming soon</dd></dl><div class="tbtn"><button type="button" class="btn" data-copy-ca disabled>Copy</button><a class="btn p" data-buy role="link" aria-disabled="true" title="Opens at launch">Buy</a></div></div>
     <div class="pick"><label for="model">Model</label><select id="model"></select></div>
     <fieldset id="mode"><legend>To do</legend></fieldset>

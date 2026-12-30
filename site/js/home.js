@@ -61,3 +61,25 @@ async function records() {
   } catch { list.innerHTML = '<li class="muted">The chain could not be read just now. <a href="/registry/">Open the registry</a>.</li>'; }
 }
 (window.requestIdleCallback || setTimeout)(records, { timeout: 3000 });
+
+// Hero: Nest writes in this tab. The engine and the 5 MB model load only on the first click.
+{
+  let W = null, ready = false, wait = null; const form = $('hask'), out = $('hout'), note = $('hnote'), go = $('hgo'), pr = $('hpr');
+  const busy = b => { go.disabled = b; go.textContent = b ? '…' : 'Write'; };
+  const write = () => { const start = pr.value.trim() || pr.placeholder; wait = start; out.textContent = start; W.postMessage({ type: 'write', prompt: start, chat: false, max: 70, temperature: .7, seed: (Math.random() * 1e6) | 0, id: 'hero' }); };
+  form.onsubmit = e => {
+    e.preventDefault(); if (go.disabled) return; busy(true);
+    if (ready) return write();
+    out.textContent = 'Loading Nest into this tab…';
+    W = new Worker('/js/try-worker.js', { type: 'module' });
+    W.onmessage = ({ data: d }) => {
+      if (d.type === 'progress') out.textContent = d.total > 1 ? `Loading Nest: ${(d.got / 1e6).toFixed(1)} of ${(d.total / 1e6).toFixed(1)} MB` : 'Loading Nest…';
+      else if (d.type === 'loaded') { ready = true; write(); }
+      else if (d.type === 'text' && d.id === 'hero') out.textContent = wait + d.text;
+      else if (d.type === 'wrote' && d.id === 'hero') { out.textContent = wait + d.text; busy(false); note.innerHTML = `${d.tokens} tokens in ${d.seconds.toFixed(1)} s, written by Nest in this tab. It only knows children's stories, so far. <a href="/try/">Teach it your own text</a>.`; }
+      else if (d.type === 'error') { out.textContent = 'Something went wrong: ' + d.message; busy(false); }
+    };
+    W.onerror = ev => { out.textContent = 'The engine could not start in this browser: ' + (ev.message || 'unknown error'); busy(false); };
+    W.postMessage({ type: 'load', source: 'nest' });
+  };
+}
