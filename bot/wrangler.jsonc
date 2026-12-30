@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // The Vramnest Telegram bot. Deploy: wrangler deploy (from this folder). Guide: README.md
+  "name": "vramnest-bot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // every 15 minutes: sends the posts in src/schedule.js when their time comes (UTC)
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "GROUP": "vramnest",
+    "BOT_USERNAME": "vramnest_bot",
+    // fill these in at launch, then wrangler deploy again; empty means "not out yet"
+    "TICKER": "",
+    "CA": "",
+    "BUY": "",
+    "SUPABASE_URL": "https://ioavpqkpjobqbcdpeuuo.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_h-Xr7esQ7PpnJ7P8VOGCnQ_OmJFhX1w"
+  },
+  "observability": { "enabled": true }
+}
